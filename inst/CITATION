@@ -1,17 +1,20 @@
-key <- paste0("R-", meta$Package)
-year <- sub("-.*", "", meta$Date)
+
+year <- sub('.*(2[[:digit:]]{3})-.*', '\\1', meta$Date, perl = TRUE)
+if (length(year) == 0) year = format(Sys.Date(), '%Y')
+vers = paste('R package version', meta$Version)
 note <- sprintf("R package version %s", meta$Version)
 doi <- "10.5281/zenodo.11217931"
-title <- paste0(meta$Package, ": ", meta$Title)
+title <- gsub("~!|\\_", "", meta$Title)
 
 citHeader("To cite guri in publications use:")
-bibentry(bibtype = "Manual",
-         key = key,
-         title = title,
-         author = person(given = "Pablo",
-                         family = "Serrati",
-                         comment = c(ORCID = "0000-0001-5300-2243")),
-         year = year,
-         note = note,
-         doi  = doi
-         )
+bibentry(
+  'Manual',
+  title = title,
+  author = person(given = "Pablo",
+                  family = "Serrati",
+                  comment = c(ORCID = "0000-0001-5300-2243")),
+  year = year,
+  note = vers,
+  doi  = doi,
+  url = strsplit(meta$URL, ',')[[1]][1]
+ )
