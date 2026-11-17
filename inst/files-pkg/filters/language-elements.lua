@@ -64,7 +64,7 @@ local custom_titles = {
 
 local dic_date = {
     en = {received = 'Received', accepted = 'Accepted',   epub = 'Published online'},
-    es = {received = 'Recibido', accepted = 'Aceptado',   epub = 'Publicacdo en línea'},
+    es = {received = 'Recibido', accepted = 'Aceptado',   epub = 'Publicado en línea'},
     pt = {received = 'Recebido', accepted = 'Aceito',     epub = 'Publicado on-line'},
     fr = {received = 'Reçu',     accepted = 'Accepté',    epub = 'Publié en ligne'},
     it = {received = 'Ricevuto', accepted = 'Accettato',  epub = 'Pubblicato in linea'},
