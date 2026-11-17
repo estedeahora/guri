@@ -6,3 +6,12 @@
 ^figures$
 ^docs$
 codemeta.json
+
+^\.vscode$
+^\.luarc.json$
+^\.guri$
+^example$
+^\.positai$
+^\.claude$
+^\.project$
+^AGENTS\.md$
