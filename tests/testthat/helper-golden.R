@@ -191,12 +191,13 @@ golden_report <- function(reference, actual, run, approved) {
   table
 }
 
-golden_run <- function(root = getwd(), pandoc_dir = Sys.getenv("GURI_TEST_PANDOC", "")) {
+golden_run <- function(root = getwd(), pandoc_dir = Sys.getenv("GURI_TEST_PANDOC", ""),
+                       load_source = TRUE) {
   root <- normalizePath(root, winslash = "/", mustWork = TRUE)
   if (nzchar(pandoc_dir))
     pandoc_dir <- normalizePath(pandoc_dir, winslash = "/", mustWork = TRUE)
   input <- golden_inputs(root)
-  pkgload::load_all(root, quiet = TRUE, helpers = FALSE)
+  if (load_source) pkgload::load_all(root, quiet = TRUE, helpers = FALSE)
   previous <- rmarkdown::find_pandoc()
   on.exit(rmarkdown::find_pandoc(dir = previous$dir, cache = FALSE), add = TRUE)
   if (nzchar(pandoc_dir)) withr::local_envvar(RSTUDIO_PANDOC = pandoc_dir)

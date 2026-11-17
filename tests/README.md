@@ -33,7 +33,17 @@ Agregar casos por comportamiento en `tests/testthat/test-*.R`. Para errores nuev
 
 ## Comparación integral
 
-Desde la raíz del paquete, en R:
+Se puede ejecutar la edición completa desde `testthat` en una copia del repositorio. Activala desde la raíz del paquete:
+
+```r
+withr::with_envvar(c(GURI_RUN_GOLDEN = "true"),
+  testthat::test_local(filter = "integration")
+)
+```
+
+Si hace falta seleccionar Pandoc 3.5, agregá `GURI_TEST_PANDOC = "C:/ruta/a/carpeta-con-pandoc"` dentro del vector de variables. Podés usar el mismo comando y las mismas variables en GitHub Actions con Pandoc y TinyTeX preparados. Una diferencia hace fallar la prueba y el mensaje indica dónde está el informe. CRAN y la suite rápida omiten la conversión completa.
+
+Para comparar y revisar una edición desde R, también podés ejecutar:
 
 ```r
 source("tests/golden/run.R")
