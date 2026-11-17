@@ -21,10 +21,10 @@ Imports:
     readxl,
     rmarkdown,
     rstudioapi,
-    stringr,
+    stringr (>= 1.5.0),
     tinytex,
     utils,
     xml2
 Depends: 
-    R (>= 2.10)
+    R (>= 4.1.0)
 LazyData: true

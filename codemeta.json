@@ -14,7 +14,7 @@
     "name": "R",
     "url": "https://r-project.org"
   },
-  "runtimePlatform": "R version 4.4.1 (2024-06-14 ucrt)",
+  "runtimePlatform": "R (>= 4.1.0)",
   "author": [
     {
       "@type": "Person",
@@ -143,6 +143,7 @@
       "@type": "SoftwareApplication",
       "identifier": "stringr",
       "name": "stringr",
+      "version": ">= 1.5.0",
       "provider": {
         "@id": "https://cran.r-project.org",
         "@type": "Organization",
@@ -184,9 +185,8 @@
       "@type": "SoftwareApplication",
       "identifier": "R",
       "name": "R",
-      "version": ">= 2.10"
-    },
-    "SystemRequirements": null
+      "version": ">= 4.1.0"
+    }
   },
   "fileSize": "887.567KB",
   "citation": [
