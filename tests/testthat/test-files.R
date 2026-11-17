@@ -1,0 +1,41 @@
+test_that("el inventario excluye carpetas auxiliares y subcarpetas", {
+  issue <- withr::local_tempdir()
+  dirs <- c("art101_texto", "art201_otro", "_output", "doi_register",
+            "artABC_invalido", "otros/art301_anidado")
+  for (dir in dirs) dir.create(file.path(issue, dir), recursive = TRUE)
+  found <- guri_list_articles(issue)
+  expect_setequal(found$id, c("art101", "art201"))
+  expect_true(all(dir.exists(found$path)))
+  expect_error(guri_list_articles(file.path(issue, "no-existe")), "does not exist")
+})
+
+test_that("la limpieza conserva originales y separa productos y auxiliares", {
+  article <- withr::local_tempdir()
+  inputs <- c("art101.docx", "art101.yaml", "art101_credit.xlsx")
+  temp <- c("art101.md", "art101.tex", "art101_app1.md", "art101_credit.csv",
+            "art101_crossref.xml", "art101_biblio.json", "art101_AST.native")
+  outputs <- c("art101.html", "art101.pdf", "art101.xml")
+  for (file in c(inputs, temp, outputs, "log-md.log"))
+    writeLines(paste("contenido de", file), file.path(article, file))
+  dir.create(file.path(article, "float"))
+  writeLines("tabla de entrada", file.path(article, "float", "TAB_01.html"))
+  original <- tools::md5sum(file.path(article, inputs))
+  guri_clean_files(article, "art101", verbose = TRUE)
+  expect_equal(tools::md5sum(file.path(article, inputs)), original)
+  expect_setequal(list.files(file.path(article, "_temp")), temp)
+  expect_setequal(list.files(file.path(article, "_output")), outputs)
+  expect_true(file.exists(file.path(article, "_log", "log-md.log")))
+  expect_equal(readLines(file.path(article, "float", "TAB_01.html")), "tabla de entrada")
+})
+
+test_that("la configuración distingue revista y repositorio", {
+  withr::local_dir(withr::local_tempdir())
+  expect_null(read_guri_file())
+  write_guri_file(repository = TRUE, journal = "revista-a, revista-b")
+  config <- read_guri_file()
+  expect_true(config$repository)
+  expect_identical(config$journals_list, c("revista-a", "revista-b"))
+  write_guri_file(repository = FALSE, force = TRUE)
+  expect_false(read_guri_file()$repository)
+  expect_null(read_guri_file()$journals_list)
+})
