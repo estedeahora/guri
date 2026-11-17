@@ -27,7 +27,8 @@
 
 ## Minor improvements and bug fixes
 
-* Desarrollar
+* Se fija Pandoc 3.5 como versión del conversor, manteniendo la plantilla LaTeX activa. Se contrastó con 3.4 mediante dos ejemplos del paquete, con generación de Markdown, HTML, JATS, Crossref, LaTeX y PDF.
+* El ensayo de plantilla modular se conserva como experimental en data-raw/templates/latex_3-5 y no se distribuye ni se activa con este cambio.
 
 # guri 1.1.0
 
