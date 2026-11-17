@@ -37,7 +37,7 @@ guri_convert <- function(art_path, art_id,
 
   opt_gral <- c(opt_gral,
                 paste0("--metadata=config_path:", file.path(program_path, "filters")),
-                paste0("--metadata=GURI_VERSION:", guri_version))
+                paste0("--metadata=GURI_VERSION:", utils::packageVersion("guri")))
 
   if(verbose){
     opt_gral <- c(opt_gral, paste0("--log=log-", output, ".log"))

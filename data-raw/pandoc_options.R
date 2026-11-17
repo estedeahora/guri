@@ -7,7 +7,5 @@ pandoc_options <- lapply(sheets, \(.x) readxl::read_excel(data_excel, sheet = .x
 names(pandoc_options) <- sheets
 
 pandoc_req <- "3.5"
-guri_version <- "1.0.0"
-
-usethis::use_data(pandoc_options, guri_version, pandoc_req,
+usethis::use_data(pandoc_options, pandoc_req,
                   overwrite = TRUE, internal = TRUE)
