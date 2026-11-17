@@ -1,4 +1,4 @@
-# guri (development version)
+# guri 1.0.0.9000 (en desarrollo hacia 1.1.0)
 
 ## Breaking changes
 
