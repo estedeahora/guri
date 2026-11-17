@@ -1,0 +1,38 @@
+\hypersetup{
+$if(title-meta)$
+  pdftitle={$title-meta$},
+$endif$
+$if(author)$
+  pdfauthor={$for(author)$$author.name$$sep$, $endfor$},
+$endif$
+  pdfsubject={$journal.title$$if(volume)$ - Volume: $volume$ $endif$$if(issue)$ - Issue: $issue$ $endif$ ($date.year$)$if(article.elocation-id)$ $article.elocation-id$$endif$$if(article.doi)$ doi: $article.doi$$endif$},
+$if(lang)$
+  pdflang={$lang$},
+$endif$
+  pdfinfo={
+$if(article.doi)$
+    DOI={$article.doi$},
+$endif$
+$if(abstract)$
+    abstract={$abstract$},
+$endif$
+    journal=$journal.title$
+  },
+$-- Define color de links
+$if(keywords)$
+  pdfkeywords={$for(keywords)$$keywords$$sep$, $endfor$},
+$endif$
+$if(colorlinks)$
+  colorlinks=true,
+  linkcolor={$if(linkcolor)$$linkcolor$$else$Maroon$endif$},
+  filecolor={$if(filecolor)$$filecolor$$else$Maroon$endif$},
+  citecolor={$if(citecolor)$$citecolor$$else$Blue$endif$},
+  urlcolor={$if(urlcolor)$$urlcolor$$else$Blue$endif$},
+$else$
+$if(boxlinks)$
+$else$
+  hidelinks,
+$endif$
+$endif$
+  pdfcreator={LaTeX via pandoc $pandoc-version$ \& \textasciitilde!guri\_ $GURI_VERSION$}}
+

@@ -1,0 +1,118 @@
+$passoptions.latex()$
+%%%% Clase del documento y configuraciones generales de apariencia
+\documentclass[
+$if(fontsize)$
+  $fontsize$,%
+$endif$
+$if(papersize)$
+  $papersize$paper,%
+$endif$
+$if(twocolumn)$
+  twocolumn,%
+$endif$
+$for(classoption)$
+  $classoption$$sep$,%
+$endfor$
+]{$documentclass$}%
+$--     % Uso de xcolor
+\usepackage{xcolor} 
+$--     % Definir geometry de la página
+$if(geometry)$
+\usepackage[$for(geometry)$$geometry$$sep$,$endfor$]{geometry}
+$endif$
+$--     % Paquete  para ecuaciones matemáticas
+\usepackage{amsmath,amssymb}
+$--
+$-- section numbering (Define si está activado el conteo de secciones)
+$--
+$if(numbersections)$
+\setcounter{secnumdepth}{$if(secnumdepth)$$secnumdepth$$else$5$endif$}
+$else$
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+$endif$
+$fonts.latex()$
+$common.latex()$
+$for(header-includes)$
+$header-includes$
+$endfor$
+%%% CUSTOM JOURNAL (START)
+$custom_journal.sty()$
+%%% CUSTOM JOURNAL (END)
+$after-header-includes.latex()$
+$hypersetup.latex()$
+
+\begin{document}
+$if(has-frontmatter)$
+\frontmatter
+$endif$
+\maketitle
+$-- Resumen / Abstract
+$if(abstract)$  
+\begin{abstract}
+\nopagebreak
+\noindent{$abstract$}
+
+\nopagebreak
+
+$if(keyword)$
+\noindent{\vspace{4pt}$keyword-title$: \textit{$for(keyword)$$it$$sep$; $endfor$}}.%
+$endif$
+\end{abstract}
+$if(metadata_lang)$
+$for(metadata_lang)$
+\begin{otherlanguage}{$it.lang-babel$}
+\begin{abstract}
+\nopagebreak
+\noindent{$it.abstract$}
+\nopagebreak
+
+$if(it.keyword)$
+\noindent{\vspace{4pt}$it.keyword_title$: \textit{$for(it.keyword)$$it$$sep$; $endfor$}}.%
+$endif$
+\end{abstract}
+\end{otherlanguage}
+$endfor$
+$endif$
+$endif$
+
+$for(include-before)$
+$include-before$
+
+$endfor$
+
+$if(linestretch)$
+\setstretch{$linestretch$}
+$endif$
+$if(has-frontmatter)$
+\mainmatter
+$endif$
+
+$body$
+
+$if(has-frontmatter)$
+\backmatter
+$endif$
+
+$-- Referencias bibliográficas con natbib o biblatex
+$if(natbib)$
+$if(bibliography)$
+$if(biblio-title)$
+$if(has-chapters)$
+\renewcommand\bibname{$biblio-title$}
+$else$
+\renewcommand\refname{$biblio-title$}
+$endif$
+$endif$
+\bibliography{$for(bibliography)$$bibliography$$sep$,$endfor$}
+
+$endif$
+$endif$
+$if(biblatex)$
+\printbibliography$if(biblio-title)$[title=$biblio-title$]$endif$
+
+$endif$
+$for(include-after)$
+$include-after$
+
+$endfor$
+\end{document}
