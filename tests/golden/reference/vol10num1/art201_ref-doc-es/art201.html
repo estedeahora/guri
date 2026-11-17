@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es-ES" xml:lang="es-ES">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.5 & ~!guri_ 1.0.0.9000" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Serrati, Pablo" />
+  <meta name="dcterms.date" content="2023" />
+
+  <title>Documento de referencia para ~!gurí_ (Gestor Unificado de formatos para Revistas de Investigación)</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    .header {
+      text-align: right;
+    }
+      div.abstract {
+        margin: 2em 2em 2em 2em;
+        text-align: left;
+        font-size: 85%;
+      }
+      div.abstract-title {
+        font-weight: bold;
+        padding: 0;
+        margin-bottom: 0.5em;
+      }
+      div.metadata_lang-title {
+        font-size: 1.5em;
+        font-style: italic;
+        padding: 0;
+        margin-bottom: 0.5em;
+      }
+    #book_info {
+      margin: 2em 2em 2em 2em;
+      text-align: left;
+      font-size: 85%;
+      border-bottom: 1px solid #707070;
+      border-top: 1px solid #707070;
+    }
+
+    div.Paratext {
+      margin: 2em 2em 2em 0em;
+      text-align: left;
+      font-size: 85%;
+    }
+    div.guri_attribution {
+      margin: 2em 0em 0em 0em;
+      text-align: left;
+      font-size: 85%;
+      border-left: 1px solid #707070;
+      border-width: 2px;
+      padding: 0em 0em 0em 1em;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    figcaption.extra{
+      font-size: 85%;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: left;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+</head>
+<body>
+<header id="title-block-header">
+<div class="header">
+ 
+  <h3 class="header"><span class="smallcaps">Presentación de la propuesta</span></h3>
+
+<p>~!guri_ {An example journal}.<br/>
+  Vol. 10 Núm. 1 (2023)<br/>
+DOI: <a href="www.doi.org/10.1234/guri.v10i1_a201">10.1234/guri.v10i1_a201</a></p>
+
+</div>
+  
+<h1 class="title">Documento de referencia para ~!gurí_ (Gestor Unificado de formatos para Revistas de Investigación)</h1>
+<p class="author">Pablo <span class="smallcaps">Serrati</span> <sup>a;b</sup> <a href=“https://orcid.org/0000-0001-5300-2243/”><img style="height:1em" src="https://upload.wikimedia.org/wikipedia/commons/0/06/ORCID_iD.svg" alt="ORCID"></a><br><a href="mailto:pabloserrati@gmail.com">pabloserrati@gmail.com</a></p>
+<p><sup>a</sup> Consejo Nacional de Investigaciones Científicas y Técnicas (CONICET), Argentina. <a href="//ror.org/03cqe8w59"><img style="height:1em" src="https://raw.githubusercontent.com/ror-community/ror-logos/main/ror-icon-rgb-16.png" alt="ROR"></a> <br><sup>b</sup> Universidad de Buenos Aires, Facultad de Ciencias Sociales, Instituto de Investigaciones Gino Germani, Argentina. <a href="//ror.org/04tmf0341"><img style="height:1em" src="https://raw.githubusercontent.com/ror-community/ror-logos/main/ror-icon-rgb-16.png" alt="ROR"></a> </p>
+
+<div class="abstract">
+<div class="abstract-title"><span class="smallcaps">Resumen</span></div>
+<p>Este documento describe de modo resumido las características principales de ~!gurí. A su vez ejemplifica con la plantilla modelo de Word el modo en que deben definirse los diferentes bloques dentro del texto.</p>
+<i>Palabras claves:</i> guri; Modelo de plantilla; Ejemplo.
+</div>
+
+<div class="abstract">
+<p></p>
+<div class="metadata_lang-title">Reference Document for ~!gurí_ (Unified Format Manager for Research Journals)</div>
+</div>
+ 
+<p><i>Recibido:</i> 2023/5/2; <i>Aceptado:</i> 2024/1/10; <i>Publicado en línea:</i> 2024/4/22.</p>
+</header>
+
+
+
+<h1 id="descripción-general-de-la-propuesta-heading-1">Descripción general de la propuesta (Heading 1)</h1>
+<p>La herramienta ~!gurí_ <span class="citation">(<a href="#ref-29011">Serrati 2024</a>)</span> es una propuesta que facilita la etapa de producción editorial de revistas científicas, mediante la generación de documentos finales a partir de documentos obtenidos en la etapa de 'corrección de pruebas' en formato `docx`. La propuesta busca resolver las dificultades que atraviesan algunas revistas académicas de acceso diamante para la generación de documentos finales en diferentes formatos de forma consistente, evitando procesos duplicados y altos costos editoriales. Además, toma en cuenta que muchas revistas científicas utilizan como base de sus flujos de trabajos documentos `docx`.</p>
+<figure id="FIG_01">
+<img src="FIG_01.png" alt="FIG_01"/>
+<figcaption>Figura 1. Esquema general de gurí</figcaption>
+<figcaption class="extra"><em>Fuente:</em> Elaboración propia (ver https://github.com/estedeahora/guri).</figcaption>
+</figure>
+<p>La propuesta propone esquematizar y separar los principales elementos que componen un artículo científico. Para ello, para cada artículo, se debe generar un archivo `docx` (generado mediante una plantilla predefinida y con las citas identificadas con Zotero) y un archivo `yaml` con los metadatos del artículo. Opcionalmente, puede brindarse otros archivos con información de la taxonomía CRediT (<a href="https://credit.niso.org/" class="uri">https://credit.niso.org/</a>), elementos flotantes (figuras y tablas) y apéndices. A partir de estos archivos iniciales se genera un archivo intermedio `markdown`, que se utiliza para generar los documentos finales (en formato `pdf`, `html` y `xml`). Por su diseño la propuesta permite una fuerte adaptación y personalización para que pueda ser adaptado a las particularidades y estética de cada revista.</p>
+<p>De forma resumida, podemos señalar que la propuesta de <em>~!gurí_</em> se compone de dos aspectos que trabajan de forma coordinada: un flujo de trabajo y un conjunto de herramientas de programación. Por un lado, la propuesta exige adoptar un <em>flujo de trabajo</em>, que incluye una determinada organización de archivos y carpetas, así como el plantillado de los manuscritos siguiendo un conjunto de reglas predefinidas. Por otra parte, la propuesta se basa en un conjunto de <em>herramientas de programación</em> que se encargan de la creación de los documentos finales en los diferentes formatos. Gran parte de este trabajo se hace con Pandoc (<a href="https://pandoc.org/" class="uri">https://pandoc.org/</a>), que es utilizado 'debajo del capó' para la conversión entre formatos de marcado. Para adaptar Pandoc a las necesidades de la edición académica, se utilizan un conjunto de filtros <em>Lua</em> y <em>plantillas</em> personalizadas. Por su parte, <em>LaTeX</em> (<a href="https://www.latex-project.org/" class="uri">https://www.latex-project.org/</a>) se utiliza para generar los archivos en formato `pdf`. Por último, la propuesta utiliza el lenguaje de programación <em>R</em> para coordinar y 'envolver' todo el proceso, lo cual se realiza mediante el paquete `{guri}`, el cual es la herramienta.</p>
+<h1 id="descripción-de-las-dependencias-de-software-heading-1">Descripción de las dependencias de software (Heading 1)</h1>
+<p>Para el uso de esta herramienta se requiere tener previamente instalado R (<a href="https://cran.r-project.org/" class="uri">https://cran.r-project.org/</a>) (recomendable versión 4.3 o superior), siendo recomendable tener instalado el entorno de desarrollo <em>RStudio</em> (<a href="https://posit.co/products/open-source/rstudio/" class="uri">https://posit.co/products/open-source/rstudio/</a>), el cual facilita el trabajo con R. Si bien para el funcionamiento de la propuesta se utilizan otros programas, el paquete de <em>R</em> <em>{guri}</em> se encarga de la instalación de estas dependencias. En este sentido, como parte de la configuración de {guri}, el paquete instalará Pandoc (<a href="https://pandoc.org/" class="uri">https://pandoc.org/</a>) y una distribución de <em>*LaTeX*</em> denominada <em>tinytex</em> (<a href="https://yihui.org/tinytex/" class="uri">https://yihui.org/tinytex/</a>), la cual tiene una robusta integración con R, facilitando la instalación de los paquetes de LaTeX que hicieran falta.</p>
+<h1 id="ejemplo-de-marcado-y-uso-de-estilos-heading-1">Ejemplo de marcado y uso de estilos (Heading 1)</h1>
+<p>En lo que sigue del documento se describe, de forma práctica, aspectos sobre la preparación de documentos. Una descripción detallada de la propuesta puede encontrarse en la documentación de usuario (ver <a href="https://estedeahora.github.io/guri/" class="uri">https://estedeahora.github.io/guri/</a>).</p>
+<h2 id="descripción-de-la-lógica-de-marcado-heading-2">Descripción de la lógica de marcado (Heading 2)</h2>
+<p>Una vez que haya hecho las configuraciones generales de su revista, deberá dar formato a cada uno de los artículos. Para ello debe utilizar una plantilla de docx (similar a la que se usa en este ejemplo). Para esta tarea debe utilizar los “Estilos” de párrafo y de “caracter” que están predefinidos en la plantilla (dentro de <em>Microsoft Word</em> se encuentran la lista de estilos en la pestaña “Inicio” -&gt; “Estilos”). Es importante remarcar que no se trata de formatear el texto de manera similar a estos estilos, sino de usar los estilos predefinidos. Si usted genera estilos personalizados estos no serán tenidos en cuenta (o se usarán de formas impredecibles).</p>
+<p>En los apartados siguiente se ejemplifican los estilos que soporta ~!gurí_.</p>
+<h2 id="ejemplificación-de-los-principales-bloques-heading-2">Ejemplificación de los principales bloques (Heading 2)</h2>
+<p>Este es un párrafo de estilo normal del cuerpo. Para ellos se debe utilizar “Body Text” o “Texto independiente” (según su configuración regional). Dentro de este párrafo pueden existir diferentes tipos de “estilos de carácter”, como <em>cursiva</em> o <strong>negritas</strong> (aunque esta última no es recomendable por una cuestión estética). También puede incluir tipografías monoespaciadas (por ejemplo, para código informático) utilizando el estilo de caracter <code>Verbatim Char`` o Source code</code> (dependiendo de su configuración de idioma).</p>
+<p>A su vez, puede usar <a href="http://example.com">Hipervínculos o hyperlink</a>, estilos que se formatearan automáticamente si establece una referencia al texto. De igual manera las notas al pie o “Footnote” se formatearán de forma automática si usted genera una nota con <em>Microsoft Word</em>.<a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a></p>
+<p>También puede utilizar: listas (numeradas y no numeradas), bloques de citas, ecuaciones y definiciones y bloques de código. Para hacer una ejemplificación del uso de los diferentes niveles de título, vamos a abordar cada aspecto en un título propio.</p>
+<h3 id="listas-heading-3">Listas (Heading 3)</h3>
+<p>Puede incluir listas numeradas (y listas anidadas) mediante el uso de las funciones de <em>Microsoft Word</em>:</p>
+<ol style="list-style-type: decimal">
+<li><p>Elemento 1</p>
+<ol style="list-style-type: lower-alpha">
+<li><p>Esto es un aspecto del elemento 1</p>
+<ol style="list-style-type: lower-roman">
+<li>Esto es una lista profundamente anidada (no recomendable)</li>
+</ol></li>
+<li><p>Esto es un segundo aspecto del elemento 1</p></li>
+</ol></li>
+<li><p>Elemento 2</p></li>
+</ol>
+<p>También puede incluir listas sin numerar de la siguiente manera:</p>
+<ul>
+<li><p>Esto es una lisa de elementos sin numerar.</p>
+<ul>
+<li><p>Acá la lista está anidada</p></li>
+<li><p>Con dos elementos<br />
+Si desea agregar más de un párrafo dentro de un bullet use el salto de párrafo “blando” (shift + enter)</p></li>
+</ul></li>
+<li><p>Esto es el segundo elemento.</p></li>
+</ul>
+<p>Este es un fragmento de texto normal generado para mostrar cómo se intercalan párrafos de diferente tipo (por lo tanto, utiliza como estilo “Texto independiente” o “Body Text”). El resto del párrafo es sólo texto aleatorio: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam posuere dolor elementum leo feugiat pellentesque vitae porttitor diam. Ut tempus magna et velit suscipit finibus quis quis lacus. Duis euismod velit nec augue porttitor dictum. Vivamus efficitur, lorem eu varius tempus, tortor augue accumsan risus, in lacinia diam leo vel massa. Vivamus tempus sapien ut ante imperdiet ullamcorper.</p>
+<h3 id="bloques-de-texto-o-cita-larga-heading-3">Bloques de texto o cita larga (Heading 3)</h3>
+<p>Es posible utilizar el estilo “Block text” o “Texto de bloque” para identificar un bloque de cita larga como el siguiente:</p>
+<blockquote>
+<p>Esto es una cita larga (o “Block Text”). Habitualmente puede ser una cita de más de 40 palabras de un texto o bien una entrevista. Si usted posee un bloque con varios párrafos, puede mantenerlos “unidos” utilizando “saltos de línea blandos” (en <em>Microsoft Word</em> esto se consigue con shift + enter).<br />
+Esto es un ejemplo de salgo de línea blando.</p>
+<p>Por otra parte, si se trata de diferentes bloques (por ejemplo: diferentes entrevistados), debe colocar un salto de párrafo “duro” (enter). De esta manera, cada bloque será separado por un espacio mayor.</p>
+</blockquote>
+<p>Algo de texto aleatorio para separar: Phasellus vulputate aliquet scelerisque. Nullam vel tellus eget nisi dapibus auctor. Vivamus et dolor ac quam vestibulum iaculis. Curabitur varius elit in pellentesque fermentum. Cras pharetra mi id nibh laoreet vulputate. Integer tristique facilisis sapien ac ornare. Integer pretium ac eros et sollicitudin.</p>
+<h3 id="ecuaciones-fórmulas-y-definiciones-heading-3">Ecuaciones, fórmulas y definiciones (Heading 3)</h3>
+<p>Para incluir una fórmula matemática dentro del texto puede hacerlo mediante el uso del editor de fórmulas de <em>Microsoft Word</em>. Estas pueden estar incluidas dentro del cuerpo del texto con el formato normal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y = a + bx + cx^{2}</annotation></semantics></math> o bien en párrafo aparte:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>x</mi><mo>+</mo><mi>c</mi><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y = a + bx + cx^{2}</annotation></semantics></math></p>
+<p>En algunos casos en los que tenga “definiciones” en párrafo aparte (al estilo matemático) puede utilizar los estilos “Definition Term” (para el nombre de lo que va a definir) y “Definition” (para la definición en sí). Esto sería un ejemplo:</p>
+<dl>
+<dt>Término a definir</dt>
+<dd>
+<p>Esta es la definición del término anterior. La misma explica qué quiere decir lo que definió anteriormente</p>
+</dd>
+</dl>
+<p>Más texto aleatorio: Curabitur nec odio vitae neque viverra ornare non posuere elit. Quisque placerat imperdiet velit, vel consequat nisl vestibulum ac. Fusce vitae velit et velit vestibulum volutpat eu nec eros.</p>
+<h3 id="bloques-de-código-heading-3">Bloques de código (Heading 3)</h3>
+<p>A su vez, puede generar un bloque de código utilizando un párrafo sólo con “Surce code” como se hace a continuación:</p>
+<pre><code>for i in Source_code
+  print (i)
+  print(“hola mundo”)
+end</code></pre>
+<p>Algo de texto aleatorio: Lacinia quis vel eros donec ac odio tempor. Eu turpis egestas pretium aenean pharetra magna ac. Nec nam aliquam sem et. Eu sem integer vitae justo. A pellentesque sit amet porttitor eget dolor. Tortor vitae purus faucibus ornare suspendisse sed nisi lacus sed. Vitae tempus quam pellentesque nec nam aliquam sem. Leo vel fringilla est ullamcorper eget.</p>
+<h2 id="marcador-de-elementos-flotantes-heading-2">Marcador de elementos flotantes (Heading 2)</h2>
+<p>Un aspecto particular de la propuesta es que los elementos flotantes (tablas o figuras) deben ser identificados con marcadores especiales. Para marcar elementos los flotantes debe utilizar el siguiente marcador:</p>
+<figure id="FIG_02">
+<img src="FIG_02.png" alt="FIG_02"/>
+<figcaption>Figura 2. Ejemplo de figura (logo gurí)</figcaption>
+<figcaption class="extra"><em>Fuente:</em> Elaboración propia (ver https://github.com/estedeahora/guri)</figcaption>
+</figure>
+<p>No es necesario que utilice el resaltado, aunque esto puede ayudarle para la edición de documentos. Tenga en cuenta que este marcador utiliza saltos de línea débiles (ctr + enter) entre sus diferentes líneas. Técnicamente es posible todo en una línea, separando los elementos del mismo por un espacio, pero es más difícil de leer. Por otra parte, tenga en cuenta que entre el símbolo igual (“=”) y el contenido del elemento no debe haber ningún espacio (o se producirá un error en el documento final). Si desea hacer referencia a un elemento flotante, puede hacerlo utilizando el siguiente marcador <a href="#FIG_02">Figura 2</a> (nuevamente el resaltado es sólo para simplificar su ubicación durante la tarea y no será visible en la versión final). Tenga en cuenta que esta marca insertará la palabra “Figura” / “Tabla” y el número de la misma, con un hipervínculo a la misma.</p>
+<p>Recuerde que cada una de estas figuras o tablas deben estar en una carpeta con el nombre “float” (dentro de la carpeta del artículo) y deben tener el mismo nombre que indica en el bloque de marcación (en el campo “include”). Este nombre no deberá incluir la extensión de formato del archivo (png, jpg, etc.). Por su parte, si el elemento flotante es una tabla, deberá proveer las mismas en formato tex (para la salida en pdf) y html (usada en la salida xml-jats y html).</p>
+<h2 id="el-uso-de-la-herramienta-de-control-de-cambios-heading-2">El uso de la herramienta de “control de cambios” (Heading 2)</h2>
+<p>Usted puede introducir cambios con la herramienta “control de cambios” de <em>Microsoft Word</em>, de manera que el documento final será</p>
+<h1 id="comentarios-finales">Comentarios finales</h1>
+<p>Tenga en cuenta que este documento no es un manual, sino sólo un ejemplo de cómo puede realizarse la preparación de documentos finales en <em>Microsoft Word</em>. Para una explicación de la instalación, configuración global de su revista y del proceso de preparación de documentos debe leer los documentos disponibles en el repositorio: <a href="https://github.com/estedeahora/guri/tree/main/manual" class="uri">https://github.com/estedeahora/guri/tree/main/manual</a></p>
+<p>Recuerde que este software es distribuido bajo una licencia <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</a>. El software no ofrece garantía de ningún tipo. Se solicita que si su revista utiliza esta herramienta como parte de su proceso editorial agregue el siguiente texto dentro de su página web (habitualmente dentro de la sección de ‘política editorial’) en los diferentes idiomas que utilice en la revista:</p>
+<blockquote>
+<p><em>Español:</em><br />
+Los documentos finales de esta revista fueron generados utilizando <a href="https://github.com/estedeahora/guri">~!guri_</a>.</p>
+<p><em>English:</em><br />
+The final documents of this journal were generated using <a href="https://github.com/estedeahora/guri">~!guri_</a>.</p>
+<p><em>Português:</em><br />
+Os documentos finais desta revista foram gerados usando <a href="https://github.com/estedeahora/guri">~!guri_</a>.</p>
+</blockquote>
+<div id="Credit" class="Paratext">
+<p><strong>Serrati:</strong> Conceptualización (Conceptualization); Curación de datos (Data curation); Análisis formal (Formal Analysis); Adquisición de Financiamiento (Funding acquisition); Investigación (Investigation); Metodología (Methodology); Administración de proyecto (Project administration); Recursos (Resources); Software (Software); Supervisión (Supervision); Validación (Validation); Visualización (Visualization); Redacción - preparación del borrador original (Writing – original draft); Redacción - revisión y edición (Writing – review &amp; editing).</p>
+</div>
+<h1 id="referencias-bibliográficas">Referencias bibliográficas</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="ref-29011" class="csl-entry">
+Serrati, Pablo Santiago. 2024. <span>«~!gurí_»</span>. R. <a href="https://github.com/estedeahora/guri">https://github.com/estedeahora/guri</a>.
+</div>
+</div>
+<div class="footnotes footnotes-end-of-document">
+<hr />
+<ol>
+<li id="fn1"><p>Footnote Text. No es necesario utilice un estilo específico para las notas al pie, sino que podrá usar estilo “Texto independiente”.<a href="#fnref1" class="footnote-back">↩︎</a></p></li>
+</ol>
+</div>
+
+<div class="guri_attribution">
+<p>~!guri_ {An example journal}. Editor de la Revista (Nombre de la Institution Editora de la Revista).<br>
+ISSN-e: 0001-2000.</p>
+  <p><i>Esta obra está bajo una licencia Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License. <a href="https://creativecommons.org/licenses/by-nc/4.0/">(link)</a></i></p>
+
+
+  <p>This documents were generated using <a href="https://github.com/estedeahora/guri">~!guri_</a> 1.0.0.9000 (<a href="https://pandoc.org/">pandoc</a> 3.5).<br/>
+  Este documento gue generado utilizando <a href="https://github.com/estedeahora/guri">~!guri_</a> 1.0.0.9000 (<a href="https://pandoc.org/">pandoc</a> 3.5).</p>  
+</div>
+
+<script>
+  var divAck = document.getElementById("Ack");
+
+  if (divAck) {
+      divAck.insertAdjacentHTML("afterbegin", "<h2></h2>");
+      divAck.innerHTML = "<p>" + divAck.innerHTML + "</p>";
+  }
+
+  var divCredit = document.getElementById("Credit");
+
+  if (divCredit) {
+    divCredit.insertAdjacentHTML("afterbegin", "<h2>CRediT (Contributor Roles Taxonomy)</h2>");
+    divCredit.innerHTML = "<p>" + divCredit.innerHTML + "</p>";
+  }
+
+  var divFunding = document.getElementById("Funding");
+
+  if (divFunding) {
+    divFunding.insertAdjacentHTML("afterbegin", "<h2></h2>");
+    divFunding.innerHTML = "<p>" + divFunding.innerHTML + "</p>";
+  }
+
+  var divCOI = document.getElementById("COI");
+
+  if (divCOI) {
+    divCOI.insertAdjacentHTML("afterbegin", "<h2></h2>");
+    divCOI.innerHTML = "<p>" + divCOI.innerHTML + "</p>";
+  }
+
+  var divData = document.getElementById("Data");
+
+  if (divData) {
+    divData.insertAdjacentHTML("afterbegin", "<h2></h2>");
+    divData.innerHTML = "<p>" + divData.innerHTML + "</p>";
+  }
+  
+</script>
+</body>
+</html>

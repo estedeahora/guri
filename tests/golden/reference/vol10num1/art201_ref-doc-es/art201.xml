@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Publishing DTD v1.3 20210610//EN" "https://jats.nlm.nih.gov/publishing/1.3/JATS-journalpublishing1-3.dtd">
+<article xmlns:ali="http://www.niso.org/schemas/ali/1.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML" dtd-version="1.3" article-type="research-article" xml:lang="es-ES">
+<processing-meta tagset-family="jats" base-tagset="publishing" mathml-version="3.0" table-model="xhtml">
+<restricted-by xlink:href="https://jats4r.org/">jats4r</restricted-by>
+<custom-meta-group content-type="jats-creator"> 
+<custom-meta xlink:href="https://github.com/estedeahora/guri">
+<meta-name>Conversion Vendor</meta-name>
+<meta-value>guri 1.0.0.9000</meta-value>
+</custom-meta>
+</custom-meta-group>
+</processing-meta>
+<front>
+<journal-meta>
+<journal-id></journal-id>
+<journal-title-group>
+<journal-title specific-use="original" xml:lang="es-ES">~!guri_ {An example journal}</journal-title>
+<abbrev-journal-title abbrev-type="publisher">~!guri_</abbrev-journal-title>
+</journal-title-group>
+<issn publication-format="electronic">0001-2000</issn>
+<publisher>
+<publisher-name>Editor de la Revista</publisher-name>
+<publisher-loc>
+<country>Argentina</country>
+<email>publisher@university.edu</email>
+<institution content-type="edu">Nombre de la Institution Editora de la Revista</institution>
+</publisher-loc>
+</publisher>
+</journal-meta>
+<article-meta>
+<article-id pub-id-type="doi">10.1234/guri.v10i1_a201</article-id>
+<article-categories>
+<subj-group subj-group-type="heading">
+<subject>Presentaci&#xF3;n de la propuesta</subject>
+</subj-group>
+</article-categories>
+<title-group>
+<article-title xml:lang="es-ES">Documento de referencia para ~!gur&#xED;_ (Gestor Unificado de formatos para Revistas de Investigaci&#xF3;n)</article-title>
+<trans-title-group>
+<trans-title xml:lang="en">Reference Document for ~!gur&#xED;_ (Unified Format Manager for Research Journals)</trans-title>
+</trans-title-group>
+</title-group>
+<contrib-group>
+<contrib contrib-type="author" corresp="yes">
+<contrib-id contrib-id-type="orcid">0000-0001-5300-2243</contrib-id>
+<name>
+<surname>Serrati</surname>
+<given-names>Pablo</given-names>
+</name>
+<email>pabloserrati@gmail.com</email>
+<xref ref-type="aff" rid="aff-aff1"/>
+<xref ref-type="aff" rid="aff-aff2"/>
+<!--  -->
+<!-- <xref ref-type="corresp" rid="cor-true"><sup>*</sup></xref> -->
+<!--  -->
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Conceptualization" vocab-term-identifier="https://credit.niso.org/contributor-roles/conceptualization/">Conceptualizaci&#xF3;n</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Data curation" vocab-term-identifier="https://credit.niso.org/contributor-roles/data-curation/">Curaci&#xF3;n de datos</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Formal Analysis" vocab-term-identifier="https://credit.niso.org/contributor-roles/formal-analysis/">An&#xE1;lisis formal</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Funding acquisition" vocab-term-identifier="https://credit.niso.org/contributor-roles/funding-acquisition/">Adquisici&#xF3;n de Financiamiento</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Investigation" vocab-term-identifier="https://credit.niso.org/contributor-roles/investigation/">Investigaci&#xF3;n</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Methodology" vocab-term-identifier="https://credit.niso.org/contributor-roles/methodology/">Metodolog&#xED;a</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Project administration" vocab-term-identifier="https://credit.niso.org/contributor-roles/project-administration/">Administraci&#xF3;n de proyecto</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Resources" vocab-term-identifier="https://credit.niso.org/contributor-roles/resources/">Recursos</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Software" vocab-term-identifier="https://credit.niso.org/contributor-roles/software/">Software</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Supervision" vocab-term-identifier="https://credit.niso.org/contributor-roles/supervision/">Supervisi&#xF3;n</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Validation" vocab-term-identifier="https://credit.niso.org/contributor-roles/validation/">Validaci&#xF3;n</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Visualization" vocab-term-identifier="https://credit.niso.org/contributor-roles/visualization/">Visualizaci&#xF3;n</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Writing &#x2013; original draft" vocab-term-identifier="https://credit.niso.org/contributor-roles/writing-original-draft/">Redacci&#xF3;n - preparaci&#xF3;n del borrador original</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Writing &#x2013; review &amp; editing" vocab-term-identifier="https://credit.niso.org/contributor-roles/writing-review-editing/">Redacci&#xF3;n - revisi&#xF3;n y edici&#xF3;n</role>
+</contrib>
+<aff id="aff-aff1">
+<institution-wrap>
+<institution>Consejo Nacional de Investigaciones Cient&#xED;ficas y T&#xE9;cnicas (CONICET)</institution>
+<institution-id institution-id-type="ROR">https://ror.org/03cqe8w59</institution-id>
+</institution-wrap>,
+<country country="AR">Argentina</country>
+</aff>
+<aff id="aff-aff2">
+<institution-wrap>
+<institution>Universidad de Buenos Aires, Facultad de Ciencias Sociales, Instituto de Investigaciones Gino Germani</institution>
+<institution-id institution-id-type="ROR">https://ror.org/04tmf0341</institution-id>
+</institution-wrap>,
+<country country="AR">Argentina</country>
+</aff>
+</contrib-group>
+<pub-date date-type="pub" publication-format="electronic">
+<season>Primavera</season>
+<year>2023</year>
+</pub-date>
+<volume>10</volume>
+<issue>1</issue>
+<elocation-id>a201</elocation-id>
+<history>
+<date date-type="received" publication-format="dd mm yyyy">
+<day>2</day>
+<month>5</month>
+<year>2023</year>
+</date>
+<date date-type="accepted" publication-format="dd mm yyyy">
+<day>10</day>
+<month>1</month>
+<year>2024</year>
+</date>
+<date date-type="epub" publication-format="dd mm yyyy">
+<day>22</day>
+<month>4</month>
+<year>2024</year>
+</date>
+</history>
+<permissions>
+<ali:free_to_read/>
+<license xlink:href="https://creativecommons.org/licenses/by-nc/4.0/">
+<ali:license_ref>https://creativecommons.org/licenses/by-nc/4.0/</ali:license_ref>
+<license-p>Esta obra est&#xE1; bajo una licencia Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</license-p>
+</license>
+</permissions>
+<abstract xml:lang="es-ES">
+<title>Resumen</title>
+<p>Este documento describe de modo resumido las caracter&#xED;sticas principales de ~!gur&#xED;. A su vez ejemplifica con la plantilla modelo de Word el modo en que deben definirse los diferentes bloques dentro del texto.</p>
+</abstract>
+<kwd-group kwd-group-type="author">
+<title>Palabras claves</title>
+<kwd>guri</kwd>
+<kwd>Modelo de plantilla</kwd>
+<kwd>Ejemplo</kwd>
+</kwd-group>
+<kwd-group kwd-group-type="author" xml:lang="en">
+<title>Keywords</title>
+<kwd>guri</kwd>
+<kwd>template model</kwd>
+<kwd>example</kwd>
+</kwd-group>
+<counts>
+<fig-count count="2"/>
+<table-count count="0"/>
+<ref-count count="1"/>
+</counts>
+</article-meta>
+</front>
+<body>
+<sec id="descripci&#xF3;n-general-de-la-propuesta-heading-1">
+  <title>Descripci&#xF3;n general de la propuesta (Heading 1)</title>
+  <p>La herramienta ~!gur&#xED;_ (<xref alt="Serrati 2024" rid="ref-29011" ref-type="bibr">Serrati 2024</xref>) es una propuesta que facilita la etapa de producci&#xF3;n editorial de revistas cient&#xED;ficas, mediante la generaci&#xF3;n de documentos finales a partir de documentos obtenidos en la etapa de 'correcci&#xF3;n de pruebas' en formato `docx`. La propuesta busca resolver las dificultades que atraviesan algunas revistas acad&#xE9;micas de acceso diamante para la generaci&#xF3;n de documentos finales en diferentes formatos de forma consistente, evitando procesos duplicados y altos costos editoriales. Adem&#xE1;s, toma en cuenta que muchas revistas cient&#xED;ficas utilizan como base de sus flujos de trabajos documentos `docx`.</p>
+  <fig id="FIG_01">
+  <label>Figura 1.</label>
+  <caption>
+  <title>Esquema general de gur&#xED;</title></caption>
+  <graphic xlink:href="FIG_01.png">
+  <alt-text>none</alt-text>
+  </graphic>
+  <attrib>Fuente: Elaboraci&#xF3;n propia (ver https://github.com/estedeahora/guri).</attrib>
+  </fig>
+  <p>La propuesta propone esquematizar y separar los principales elementos que componen un art&#xED;culo cient&#xED;fico. Para ello, para cada art&#xED;culo, se debe generar un archivo `docx` (generado mediante una plantilla predefinida y con las citas identificadas con Zotero) y un archivo `yaml` con los metadatos del art&#xED;culo. Opcionalmente, puede brindarse otros archivos con informaci&#xF3;n de la taxonom&#xED;a CRediT (<ext-link ext-link-type="uri" xlink:href="https://credit.niso.org/">https://credit.niso.org/</ext-link>), elementos flotantes (figuras y tablas) y ap&#xE9;ndices. A partir de estos archivos iniciales se genera un archivo intermedio `markdown`, que se utiliza para generar los documentos finales (en formato `pdf`, `html` y `xml`). Por su dise&#xF1;o la propuesta permite una fuerte adaptaci&#xF3;n y personalizaci&#xF3;n para que pueda ser adaptado a las particularidades y est&#xE9;tica de cada revista.</p>
+  <p>De forma resumida, podemos se&#xF1;alar que la propuesta de <italic>~!gur&#xED;_</italic> se compone de dos aspectos que trabajan de forma coordinada: un flujo de trabajo y un conjunto de herramientas de programaci&#xF3;n. Por un lado, la propuesta exige adoptar un <italic>flujo de trabajo</italic>, que incluye una determinada organizaci&#xF3;n de archivos y carpetas, as&#xED; como el plantillado de los manuscritos siguiendo un conjunto de reglas predefinidas. Por otra parte, la propuesta se basa en un conjunto de <italic>herramientas de programaci&#xF3;n</italic> que se encargan de la creaci&#xF3;n de los documentos finales en los diferentes formatos. Gran parte de este trabajo se hace con Pandoc (<ext-link ext-link-type="uri" xlink:href="https://pandoc.org/">https://pandoc.org/</ext-link>), que es utilizado 'debajo del cap&#xF3;' para la conversi&#xF3;n entre formatos de marcado. Para adaptar Pandoc a las necesidades de la edici&#xF3;n acad&#xE9;mica, se utilizan un conjunto de filtros <italic>Lua</italic> y <italic>plantillas</italic> personalizadas. Por su parte, <italic>LaTeX</italic> (<ext-link ext-link-type="uri" xlink:href="https://www.latex-project.org/">https://www.latex-project.org/</ext-link>) se utiliza para generar los archivos en formato `pdf`. Por &#xFA;ltimo, la propuesta utiliza el lenguaje de programaci&#xF3;n <italic>R</italic> para coordinar y 'envolver' todo el proceso, lo cual se realiza mediante el paquete `{guri}`, el cual es la herramienta.</p>
+</sec>
+<sec id="descripci&#xF3;n-de-las-dependencias-de-software-heading-1">
+  <title>Descripci&#xF3;n de las dependencias de software (Heading 1)</title>
+  <p>Para el uso de esta herramienta se requiere tener previamente instalado R (<ext-link ext-link-type="uri" xlink:href="https://cran.r-project.org/">https://cran.r-project.org/</ext-link>) (recomendable versi&#xF3;n 4.3 o superior), siendo recomendable tener instalado el entorno de desarrollo <italic>RStudio</italic> (<ext-link ext-link-type="uri" xlink:href="https://posit.co/products/open-source/rstudio/">https://posit.co/products/open-source/rstudio/</ext-link>), el cual facilita el trabajo con R. Si bien para el funcionamiento de la propuesta se utilizan otros programas, el paquete de <italic>R</italic> <italic>{guri}</italic> se encarga de la instalaci&#xF3;n de estas dependencias. En este sentido, como parte de la configuraci&#xF3;n de {guri}, el paquete instalar&#xE1; Pandoc (<ext-link ext-link-type="uri" xlink:href="https://pandoc.org/">https://pandoc.org/</ext-link>) y una distribuci&#xF3;n de <italic>*LaTeX*</italic> denominada <italic>tinytex</italic> (<ext-link ext-link-type="uri" xlink:href="https://yihui.org/tinytex/">https://yihui.org/tinytex/</ext-link>), la cual tiene una robusta integraci&#xF3;n con R, facilitando la instalaci&#xF3;n de los paquetes de LaTeX que hicieran falta.</p>
+</sec>
+<sec id="ejemplo-de-marcado-y-uso-de-estilos-heading-1">
+  <title>Ejemplo de marcado y uso de estilos (Heading 1)</title>
+  <p>En lo que sigue del documento se describe, de forma pr&#xE1;ctica, aspectos sobre la preparaci&#xF3;n de documentos. Una descripci&#xF3;n detallada de la propuesta puede encontrarse en la&#xA0;documentaci&#xF3;n&#xA0;de usuario (ver <ext-link ext-link-type="uri" xlink:href="https://estedeahora.github.io/guri/">https://estedeahora.github.io/guri/</ext-link>).</p>
+  <sec id="descripci&#xF3;n-de-la-l&#xF3;gica-de-marcado-heading-2">
+    <title>Descripci&#xF3;n de la l&#xF3;gica de marcado (Heading 2)</title>
+    <p>Una vez que haya hecho las configuraciones generales de su revista, deber&#xE1; dar formato a cada uno de los art&#xED;culos. Para ello debe utilizar una plantilla de docx (similar a la que se usa en este ejemplo). Para esta tarea debe utilizar los &#x201C;Estilos&#x201D; de p&#xE1;rrafo y de &#x201C;caracter&#x201D; que est&#xE1;n predefinidos en la plantilla (dentro de <italic>Microsoft Word</italic> se encuentran la lista de estilos en la pesta&#xF1;a &#x201C;Inicio&#x201D; -&gt; &#x201C;Estilos&#x201D;). Es importante remarcar que no se trata de formatear el texto de manera similar a estos estilos, sino de usar los estilos predefinidos. Si usted genera estilos personalizados estos no ser&#xE1;n tenidos en cuenta (o se usar&#xE1;n de formas impredecibles).</p>
+    <p>En los apartados siguiente se ejemplifican los estilos que soporta ~!gur&#xED;_.</p>
+  </sec>
+  <sec id="ejemplificaci&#xF3;n-de-los-principales-bloques-heading-2">
+    <title>Ejemplificaci&#xF3;n de los principales bloques (Heading 2)</title>
+    <p>Este es un p&#xE1;rrafo de estilo normal del cuerpo. Para ellos se debe utilizar &#x201C;Body Text&#x201D; o &#x201C;Texto independiente&#x201D; (seg&#xFA;n su configuraci&#xF3;n regional). Dentro de este p&#xE1;rrafo pueden existir diferentes tipos de &#x201C;estilos de car&#xE1;cter&#x201D;, como <italic>cursiva</italic> o <bold>negritas</bold> (aunque esta &#xFA;ltima no es recomendable por una cuesti&#xF3;n est&#xE9;tica). Tambi&#xE9;n puede incluir tipograf&#xED;as monoespaciadas (por ejemplo, para c&#xF3;digo inform&#xE1;tico) utilizando el estilo de caracter <monospace>Verbatim Char`` o Source code</monospace> (dependiendo de su configuraci&#xF3;n de idioma).</p>
+    <p>A su vez, puede usar <ext-link ext-link-type="uri" xlink:href="http://example.com">Hiperv&#xED;nculos o hyperlink</ext-link>, estilos que se formatearan autom&#xE1;ticamente si establece una referencia al texto. De igual manera las notas al pie o &#x201C;Footnote&#x201D; se formatear&#xE1;n de forma autom&#xE1;tica si usted genera una nota con <italic>Microsoft Word</italic>.<xref ref-type="fn" rid="fn1">1</xref></p>
+    <p>Tambi&#xE9;n puede utilizar: listas (numeradas y no numeradas), bloques de citas, ecuaciones y definiciones y bloques de c&#xF3;digo. Para hacer una ejemplificaci&#xF3;n del uso de los diferentes niveles de t&#xED;tulo, vamos a abordar cada aspecto en un t&#xED;tulo propio.</p>
+    <sec id="listas-heading-3">
+      <title>Listas (Heading 3)</title>
+      <p>Puede incluir listas numeradas (y listas anidadas) mediante el uso de las funciones de <italic>Microsoft Word</italic>:</p>
+      <list list-type="order">
+        <list-item>
+          <p>Elemento 1</p>
+          <list list-type="alpha-lower">
+            <list-item>
+              <p>Esto es un aspecto del elemento 1</p>
+              <list list-type="roman-lower">
+                <list-item>
+                  <p>Esto es una lista profundamente anidada (no recomendable)</p>
+                </list-item>
+              </list>
+            </list-item>
+            <list-item>
+              <p>Esto es un segundo aspecto del elemento 1</p>
+            </list-item>
+          </list>
+        </list-item>
+        <list-item>
+          <p>Elemento 2</p>
+        </list-item>
+      </list>
+      <p>Tambi&#xE9;n puede incluir listas sin numerar de la siguiente manera:</p>
+      <list list-type="bullet">
+        <list-item>
+          <p>Esto es una lisa de elementos sin numerar.</p>
+          <list list-type="bullet">
+            <list-item>
+              <p>Ac&#xE1; la lista est&#xE1; anidada</p>
+            </list-item>
+            <list-item>
+              <p>Con dos elementos
+              Si desea agregar m&#xE1;s de un p&#xE1;rrafo dentro de un bullet use el salto de p&#xE1;rrafo &#x201C;blando&#x201D; (shift + enter)</p>
+            </list-item>
+          </list>
+        </list-item>
+        <list-item>
+          <p>Esto es el segundo elemento.</p>
+        </list-item>
+      </list>
+      <p>Este es un fragmento de texto normal generado para mostrar c&#xF3;mo se intercalan p&#xE1;rrafos de diferente tipo (por lo tanto, utiliza como estilo &#x201C;Texto independiente&#x201D; o &#x201C;Body Text&#x201D;). El resto del p&#xE1;rrafo es s&#xF3;lo texto aleatorio: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam posuere dolor elementum leo feugiat pellentesque vitae porttitor diam. Ut tempus magna et velit suscipit finibus quis quis lacus. Duis euismod velit nec augue porttitor dictum. Vivamus efficitur, lorem eu varius tempus, tortor augue accumsan risus, in lacinia diam leo vel massa. Vivamus tempus sapien ut ante imperdiet ullamcorper.</p>
+    </sec>
+    <sec id="bloques-de-texto-o-cita-larga-heading-3">
+      <title>Bloques de texto o cita larga (Heading 3)</title>
+      <p>Es posible utilizar el estilo &#x201C;Block text&#x201D; o &#x201C;Texto de bloque&#x201D; para identificar un bloque de cita larga como el siguiente:</p>
+      <disp-quote>
+        <p>Esto es una cita larga (o &#x201C;Block Text&#x201D;). Habitualmente puede ser una cita de m&#xE1;s de 40 palabras de un texto o bien una entrevista. Si usted posee un bloque con varios p&#xE1;rrafos, puede mantenerlos &#x201C;unidos&#x201D; utilizando &#x201C;saltos de l&#xED;nea blandos&#x201D; (en <italic>Microsoft Word</italic> esto se consigue con shift + enter).
+        Esto es un ejemplo de salgo de l&#xED;nea blando.</p>
+        <p>Por otra parte, si se trata de diferentes bloques (por ejemplo: diferentes entrevistados), debe colocar un salto de p&#xE1;rrafo &#x201C;duro&#x201D; (enter). De esta manera, cada bloque ser&#xE1; separado por un espacio mayor.</p>
+      </disp-quote>
+      <p>Algo de texto aleatorio para separar: Phasellus vulputate aliquet scelerisque. Nullam vel tellus eget nisi dapibus auctor. Vivamus et dolor ac quam vestibulum iaculis. Curabitur varius elit in pellentesque fermentum. Cras pharetra mi id nibh laoreet vulputate. Integer tristique facilisis sapien ac ornare. Integer pretium ac eros et sollicitudin.</p>
+    </sec>
+    <sec id="ecuaciones-f&#xF3;rmulas-y-definiciones-heading-3">
+      <title>Ecuaciones, f&#xF3;rmulas y definiciones (Heading 3)</title>
+      <p>Para incluir una f&#xF3;rmula matem&#xE1;tica dentro del texto puede hacerlo mediante el uso del editor de f&#xF3;rmulas de <italic>Microsoft Word</italic>. Estas pueden estar incluidas dentro del cuerpo del texto con el formato normal <inline-formula><alternatives>
+      <tex-math><![CDATA[y = a + bx + cx^{2}]]></tex-math>
+      <mml:math display="inline" xmlns:mml="http://www.w3.org/1998/Math/MathML"><mml:mrow><mml:mi>y</mml:mi><mml:mo>=</mml:mo><mml:mi>a</mml:mi><mml:mo>+</mml:mo><mml:mi>b</mml:mi><mml:mi>x</mml:mi><mml:mo>+</mml:mo><mml:mi>c</mml:mi><mml:msup><mml:mi>x</mml:mi><mml:mn>2</mml:mn></mml:msup></mml:mrow></mml:math></alternatives></inline-formula> o bien en p&#xE1;rrafo aparte:</p>
+      <p><disp-formula><alternatives>
+      <tex-math><![CDATA[y = a + bx + cx^{2}]]></tex-math>
+      <mml:math display="block" xmlns:mml="http://www.w3.org/1998/Math/MathML"><mml:mrow><mml:mi>y</mml:mi><mml:mo>=</mml:mo><mml:mi>a</mml:mi><mml:mo>+</mml:mo><mml:mi>b</mml:mi><mml:mi>x</mml:mi><mml:mo>+</mml:mo><mml:mi>c</mml:mi><mml:msup><mml:mi>x</mml:mi><mml:mn>2</mml:mn></mml:msup></mml:mrow></mml:math></alternatives></disp-formula></p>
+      <p>En algunos casos en los que tenga &#x201C;definiciones&#x201D; en p&#xE1;rrafo aparte (al estilo matem&#xE1;tico) puede utilizar los estilos &#x201C;Definition Term&#x201D; (para el nombre de lo que va a definir) y &#x201C;Definition&#x201D; (para la definici&#xF3;n en s&#xED;). Esto ser&#xED;a un ejemplo:</p>
+      <def-list>
+        <def-item>
+          <term>T&#xE9;rmino a definir</term>
+          <def>
+            <p>Esta es la definici&#xF3;n del t&#xE9;rmino anterior. La misma explica qu&#xE9; quiere decir lo que defini&#xF3; anteriormente</p>
+          </def>
+        </def-item>
+      </def-list>
+      <p>M&#xE1;s texto aleatorio: Curabitur nec odio vitae neque viverra ornare non posuere elit. Quisque placerat imperdiet velit, vel consequat nisl vestibulum ac. Fusce vitae velit et velit vestibulum volutpat eu nec eros.</p>
+    </sec>
+    <sec id="bloques-de-c&#xF3;digo-heading-3">
+      <title>Bloques de c&#xF3;digo (Heading 3)</title>
+      <p>A su vez, puede generar un bloque de c&#xF3;digo utilizando un p&#xE1;rrafo s&#xF3;lo con &#x201C;Surce code&#x201D; como se hace a continuaci&#xF3;n:</p>
+      <preformat>for i in Source_code
+  print (i)
+  print(&#x201C;hola mundo&#x201D;)
+end</preformat>
+      <p>Algo de texto aleatorio: Lacinia quis vel eros donec ac odio tempor. Eu turpis egestas pretium aenean pharetra magna ac. Nec nam aliquam sem et. Eu sem integer vitae justo. A pellentesque sit amet porttitor eget dolor. Tortor vitae purus faucibus ornare suspendisse sed nisi lacus sed. Vitae tempus quam pellentesque nec nam aliquam sem. Leo vel fringilla est ullamcorper eget.</p>
+    </sec>
+  </sec>
+  <sec id="marcador-de-elementos-flotantes-heading-2">
+    <title>Marcador de elementos flotantes (Heading 2)</title>
+    <p>Un aspecto particular de la propuesta es que los elementos flotantes (tablas o figuras) deben ser identificados con marcadores especiales. Para marcar elementos los flotantes debe utilizar el siguiente marcador:</p>
+    <fig id="FIG_02">
+    <label>Figura 2.</label>
+    <caption>
+    <title>Ejemplo de figura (logo gur&#xED;)</title></caption>
+    <graphic xlink:href="FIG_02.png">
+    <alt-text>none</alt-text>
+    </graphic>
+    <attrib>Fuente: Elaboraci&#xF3;n propia (ver https://github.com/estedeahora/guri)</attrib>
+    </fig>
+    <p>No es necesario que utilice el resaltado, aunque esto puede ayudarle para la edici&#xF3;n de documentos. Tenga en cuenta que este marcador utiliza saltos de l&#xED;nea d&#xE9;biles (ctr + enter) entre sus diferentes l&#xED;neas. T&#xE9;cnicamente es posible todo en una l&#xED;nea, separando los elementos del mismo por un espacio, pero es m&#xE1;s dif&#xED;cil de leer. Por otra parte, tenga en cuenta que entre el s&#xED;mbolo igual (&#x201C;=&#x201D;) y el contenido del elemento no debe haber ning&#xFA;n espacio (o se producir&#xE1; un error en el documento final). Si desea hacer referencia a un elemento flotante, puede hacerlo utilizando el siguiente marcador <xref alt="Figura 2" rid="FIG_02">Figura 2</xref> (nuevamente el resaltado es s&#xF3;lo para simplificar su ubicaci&#xF3;n durante la tarea y no ser&#xE1; visible en la versi&#xF3;n final). Tenga en cuenta que esta marca insertar&#xE1; la palabra &#x201C;Figura&#x201D; / &#x201C;Tabla&#x201D; y el n&#xFA;mero de la misma, con un hiperv&#xED;nculo a la misma.</p>
+    <p>Recuerde que cada una de estas figuras o tablas deben estar en una carpeta con el nombre &#x201C;float&#x201D; (dentro de la carpeta del art&#xED;culo) y deben tener el mismo nombre que indica en el bloque de marcaci&#xF3;n (en el campo &#x201C;include&#x201D;). Este nombre no deber&#xE1; incluir la extensi&#xF3;n de formato del archivo (png, jpg, etc.). Por su parte, si el elemento flotante es una tabla, deber&#xE1; proveer las mismas en formato tex (para la salida en pdf) y html (usada en la salida xml-jats y html).</p>
+  </sec>
+  <sec id="el-uso-de-la-herramienta-de-control-de-cambios-heading-2">
+    <title>El uso de la herramienta de &#x201C;control de cambios&#x201D; (Heading 2)</title>
+    <p>Usted puede introducir cambios con la herramienta &#x201C;control de cambios&#x201D; de <italic>Microsoft Word</italic>, de manera que el documento final ser&#xE1;</p>
+  </sec>
+</sec>
+<sec id="comentarios-finales">
+  <title>Comentarios finales</title>
+  <p>Tenga en cuenta que este documento no es un manual, sino s&#xF3;lo un ejemplo de c&#xF3;mo puede realizarse la preparaci&#xF3;n de documentos finales en <italic>Microsoft Word</italic>. Para una explicaci&#xF3;n de la instalaci&#xF3;n, configuraci&#xF3;n global de su revista y del proceso de preparaci&#xF3;n de documentos debe leer los documentos disponibles en el repositorio: <ext-link ext-link-type="uri" xlink:href="https://github.com/estedeahora/guri/tree/main/manual">https://github.com/estedeahora/guri/tree/main/manual</ext-link></p>
+  <p>Recuerde que este software es distribuido bajo una licencia&#xA0;<ext-link ext-link-type="uri" xlink:href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</ext-link>. El software no ofrece garant&#xED;a de ning&#xFA;n tipo. Se solicita que si su revista utiliza esta herramienta como parte de su proceso editorial agregue el siguiente texto dentro de su p&#xE1;gina web (habitualmente dentro de la secci&#xF3;n de &#x2018;pol&#xED;tica editorial&#x2019;) en los diferentes idiomas que utilice en la revista:</p>
+  <disp-quote>
+    <p><italic>Espa&#xF1;ol:</italic>
+    Los documentos finales de esta revista fueron generados utilizando&#xA0;<ext-link ext-link-type="uri" xlink:href="https://github.com/estedeahora/guri">~!guri_</ext-link>.</p>
+    <p><italic>English:</italic>
+    The final documents of this journal were generated using&#xA0;<ext-link ext-link-type="uri" xlink:href="https://github.com/estedeahora/guri">~!guri_</ext-link>.</p>
+    <p><italic>Portugu&#xEA;s:</italic>
+    Os documentos finais desta revista foram gerados usando&#xA0;<ext-link ext-link-type="uri" xlink:href="https://github.com/estedeahora/guri">~!guri_</ext-link>.</p>
+  </disp-quote>
+</sec>
+</body>
+<back>
+<ref-list>
+  <title>Referencias bibliogr&#xE1;ficas</title>
+  <ref id="ref-29011">
+    <element-citation publication-type="software">
+      <person-group person-group-type="author">
+        <name><surname>Serrati</surname><given-names>Pablo Santiago</given-names></name>
+      </person-group>
+      <article-title>~!gur&#xED;_</article-title>
+      <year iso-8601-date="2024">2024</year>
+      <uri>https://github.com/estedeahora/guri</uri>
+    </element-citation>
+  </ref>
+</ref-list>
+<fn-group>
+  <fn id="fn1">
+    <label>1</label><p>Footnote Text. No es necesario utilice un estilo espec&#xED;fico para las notas al pie, sino que podr&#xE1; usar estilo &#x201C;Texto independiente&#x201D;.</p>
+  </fn>
+</fn-group>
+</back>
+</article>

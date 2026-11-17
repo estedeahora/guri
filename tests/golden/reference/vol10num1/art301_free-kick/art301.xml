@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Publishing DTD v1.3 20210610//EN" "https://jats.nlm.nih.gov/publishing/1.3/JATS-journalpublishing1-3.dtd">
+<article xmlns:ali="http://www.niso.org/schemas/ali/1.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML" dtd-version="1.3" article-type="research-article" xml:lang="es-ES">
+<processing-meta tagset-family="jats" base-tagset="publishing" mathml-version="3.0" table-model="xhtml">
+<restricted-by xlink:href="https://jats4r.org/">jats4r</restricted-by>
+<custom-meta-group content-type="jats-creator"> 
+<custom-meta xlink:href="https://github.com/estedeahora/guri">
+<meta-name>Conversion Vendor</meta-name>
+<meta-value>guri 1.0.0.9000</meta-value>
+</custom-meta>
+</custom-meta-group>
+</processing-meta>
+<front>
+<journal-meta>
+<journal-id></journal-id>
+<journal-title-group>
+<journal-title specific-use="original" xml:lang="es-ES">~!guri_ {An example journal}</journal-title>
+<abbrev-journal-title abbrev-type="publisher">~!guri_</abbrev-journal-title>
+</journal-title-group>
+<issn publication-format="electronic">0001-2000</issn>
+<publisher>
+<publisher-name>Editor de la Revista</publisher-name>
+<publisher-loc>
+<country>Argentina</country>
+<email>publisher@university.edu</email>
+<institution content-type="edu">Nombre de la Institution Editora de la Revista</institution>
+</publisher-loc>
+</publisher>
+</journal-meta>
+<article-meta>
+<article-id pub-id-type="doi">10.1234/guri.v10i1_a301</article-id>
+<article-categories>
+<subj-group subj-group-type="heading">
+<subject>Dossier</subject>
+</subj-group>
+</article-categories>
+<title-group>
+<article-title xml:lang="es-ES">Ejecuci&#xF3;n de Tiros Libres en F&#xFA;tbol</article-title>
+<subtitle xml:lang="es-ES">Un An&#xE1;lisis Cient&#xED;fico</subtitle>
+<trans-title-group>
+<trans-title xml:lang="en">Free Kicks in Football. A Scientific Analysis</trans-title>
+</trans-title-group>
+</title-group>
+<contrib-group>
+<contrib contrib-type="author" corresp="yes">
+<contrib-id contrib-id-type="orcid">0000-0010-0010-0010</contrib-id>
+<name>
+<surname>Maradona</surname>
+<given-names>Diego Armando</given-names>
+</name>
+<email>d10s@afa.ar</email>
+<xref ref-type="aff" rid="aff-aff1"/>
+<!--  -->
+<!-- <xref ref-type="corresp" rid="cor-true"><sup>*</sup></xref> -->
+<!--  -->
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Conceptualization" vocab-term-identifier="https://credit.niso.org/contributor-roles/conceptualization/">Conceptualizaci&#xF3;n</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Funding acquisition" vocab-term-identifier="https://credit.niso.org/contributor-roles/funding-acquisition/">Adquisici&#xF3;n de Financiamiento</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Resources" vocab-term-identifier="https://credit.niso.org/contributor-roles/resources/">Recursos</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Validation" vocab-term-identifier="https://credit.niso.org/contributor-roles/validation/">Validaci&#xF3;n</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Writing &#x2013; original draft" vocab-term-identifier="https://credit.niso.org/contributor-roles/writing-original-draft/">Redacci&#xF3;n - preparaci&#xF3;n del borrador original</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Writing &#x2013; review &amp; editing" vocab-term-identifier="https://credit.niso.org/contributor-roles/writing-review-editing/">Redacci&#xF3;n - revisi&#xF3;n y edici&#xF3;n</role>
+</contrib>
+<contrib contrib-type="author" corresp="yes">
+<contrib-id contrib-id-type="orcid">0000-0001-2345-6789</contrib-id>
+<name>
+<surname>Messi</surname>
+<given-names>Lionel</given-names>
+</name>
+<email>lmessi@afa.ar</email>
+<xref ref-type="aff" rid="aff-aff1"/>
+<!--  -->
+<!-- <xref ref-type="corresp" rid="cor-true"><sup>*</sup></xref> -->
+<!--  -->
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Data curation" vocab-term-identifier="https://credit.niso.org/contributor-roles/data-curation/">Curaci&#xF3;n de datos</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Resources" vocab-term-identifier="https://credit.niso.org/contributor-roles/resources/">Recursos</role>
+<role vocab="credit" vocab-identifier="https://credit.niso.org/" vocab-term="Visualization" vocab-term-identifier="https://credit.niso.org/contributor-roles/visualization/">Visualizaci&#xF3;n</role>
+</contrib>
+<aff id="aff-aff1">
+<institution-wrap>
+<institution>Selecci&#xF3;n de Futbol Argentina</institution>
+</institution-wrap>,
+<country country="AR">Argentina</country>
+</aff>
+</contrib-group>
+<author-notes>
+<fn fn-type="coi-statement">
+<p>Este texto fue parcialmente generado mediatne el uso de generadores de texto basados en inteligencia artificial.</p>
+</fn>
+</author-notes>
+<pub-date date-type="pub" publication-format="electronic">
+<season>Primavera</season>
+<year>2023</year>
+</pub-date>
+<volume>10</volume>
+<issue>1</issue>
+<elocation-id>a301</elocation-id>
+<history>
+<date date-type="received" publication-format="dd mm yyyy">
+<day>25</day>
+<month>6</month>
+<year>1978</year>
+</date>
+<date date-type="accepted" publication-format="dd mm yyyy">
+<day>29</day>
+<month>6</month>
+<year>1983</year>
+</date>
+<date date-type="epub" publication-format="dd mm yyyy">
+<day>18</day>
+<month>12</month>
+<year>2022</year>
+</date>
+</history>
+<permissions>
+<ali:free_to_read/>
+<license xlink:href="https://creativecommons.org/licenses/by-nc/4.0/">
+<ali:license_ref>https://creativecommons.org/licenses/by-nc/4.0/</ali:license_ref>
+<license-p>Esta obra est&#xE1; bajo una licencia Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</license-p>
+</license>
+</permissions>
+<counts>
+<fig-count count="0"/>
+<table-count count="0"/>
+<ref-count count="0"/>
+</counts>
+</article-meta>
+</front>
+<body>
+<sec id="introducci&#xF3;n">
+  <title>Introducci&#xF3;n</title>
+  <p>El f&#xFA;tbol es uno de los deportes m&#xE1;s populares y apreciados en todo el mundo. Entre las numerosas habilidades que un jugador de f&#xFA;tbol debe dominar, la ejecuci&#xF3;n de tiros libres se destaca como un aspecto crucial del juego. La capacidad de convertir un tiro libre en un gol puede cambiar el curso de un partido y llevar a la victoria a un equipo. En este art&#xED;culo, exploraremos los aspectos cient&#xED;ficos detr&#xE1;s de la ejecuci&#xF3;n de tiros libres en f&#xFA;tbol, bas&#xE1;ndonos en investigaciones previas publicadas en revistas cient&#xED;ficas especializadas.</p>
+</sec>
+<sec id="mec&#xE1;nica-de-la-ejecuci&#xF3;n-de-tiros-libres">
+  <title>Mec&#xE1;nica de la Ejecuci&#xF3;n de Tiros Libres</title>
+  <p>La ejecuci&#xF3;n de tiros libres en el f&#xFA;tbol es una habilidad fundamental que requiere una comprensi&#xF3;n profunda de la mec&#xE1;nica detr&#xE1;s de cada disparo. La mec&#xE1;nica adecuada de la ejecuci&#xF3;n de tiros libres en f&#xFA;tbol ha sido objeto de numerosos estudios cient&#xED;ficos. Seg&#xFA;n el trabajo de Garc&#xED;a et al.&#xA0;(2019) en la &quot;Revista de Biomec&#xE1;nica Deportiva&quot;, la biomec&#xE1;nica de un tiro libre exitoso se basa en una combinaci&#xF3;n de factores, incluyendo la posici&#xF3;n del pie de apoyo, el &#xE1;ngulo de inclinaci&#xF3;n del cuerpo, la velocidad de la pelota y la direcci&#xF3;n de la mirada del jugador.</p>
+  <list list-type="order">
+    <list-item>
+      <p><italic>Posici&#xF3;n del Pie de Apoyo:</italic> La posici&#xF3;n del pie de apoyo es esencial para garantizar la estabilidad y la precisi&#xF3;n en el momento del disparo. Un pie de apoyo colocado correctamente permite al jugador mantener el equilibrio y generar la potencia adecuada para el tiro.</p>
+    </list-item>
+    <list-item>
+      <p><italic>&#xC1;ngulo de Inclinaci&#xF3;n del Cuerpo:</italic> El &#xE1;ngulo de inclinaci&#xF3;n del cuerpo del jugador tambi&#xE9;n influye en la trayectoria de la pelota. Un &#xE1;ngulo de inclinaci&#xF3;n adecuado puede determinar si la pelota pasa por encima de la barrera o si se curva alrededor de ella.</p>
+    </list-item>
+    <list-item>
+      <p><italic>Velocidad de la Pelota:</italic> La velocidad con la que se golpea la pelota es un factor cr&#xED;tico. Investigaciones sugieren que la velocidad adecuada puede evitar que el portero tenga tiempo suficiente para reaccionar y bloquear el tiro (Garc&#xED;a et al., 2019).</p>
+    </list-item>
+    <list-item>
+      <p><italic>Direcci&#xF3;n de la Mirada del Jugador:</italic> La direcci&#xF3;n de la mirada del jugador influye en la precisi&#xF3;n del disparo. Fijar la mirada en un punto espec&#xED;fico de la porter&#xED;a puede ayudar al jugador a apuntar con mayor precisi&#xF3;n.</p>
+    </list-item>
+  </list>
+</sec>
+<sec id="influencia-de-la-superficie-del-campo">
+  <title>Influencia de la Superficie del Campo</title>
+  <p>La superficie del campo de juego tambi&#xE9;n ha sido objeto de investigaci&#xF3;n en relaci&#xF3;n con la ejecuci&#xF3;n de tiros libres. En un estudio reciente publicado en la &quot;Revista de Ciencias del Deporte y la Tecnolog&#xED;a&quot; (Smith y Johnson, 2021), se analiz&#xF3; c&#xF3;mo la superficie del campo afecta la trayectoria de la pelota durante un tiro libre. Los resultados sugieren que la superficie del campo puede influir significativamente en la distancia y la curvatura de la pelota.</p>
+  <p>El campo de juego en el f&#xFA;tbol no siempre es uniforme, y la superficie del campo puede variar. Investigaciones recientes, como el estudio de Smith y Johnson (2021) en la &quot;Revista de Ciencias del Deporte y la Tecnolog&#xED;a&quot;, han examinado c&#xF3;mo la superficie del campo afecta la ejecuci&#xF3;n de tiros libres.</p>
+  <p>La superficie del campo puede influir en la distancia y la curvatura de la pelota durante un tiro libre. Superficies m&#xE1;s duras pueden permitir que la pelota ruede m&#xE1;s r&#xE1;pido y se mantenga m&#xE1;s baja, mientras que superficies m&#xE1;s blandas pueden afectar la velocidad y la trayectoria de la pelota. Comprender c&#xF3;mo la superficie del campo interact&#xFA;a con la mec&#xE1;nica de los tiros libres es fundamental para los jugadores y entrenadores.</p>
+</sec>
+<sec id="entrenamiento-espec&#xED;fico">
+  <title>Entrenamiento Espec&#xED;fico</title>
+  <p>El entrenamiento espec&#xED;fico para tiros libres es un tema importante en la literatura cient&#xED;fica. En un art&#xED;culo de revisi&#xF3;n de la &quot;Revista de Entrenamiento Deportivo Avanzado&quot; (Mart&#xED;nez, 2018), se destac&#xF3; la importancia de la pr&#xE1;ctica constante y la retroalimentaci&#xF3;n para mejorar la precisi&#xF3;n y la potencia de los tiros libres. Adem&#xE1;s, se sugiere que el entrenamiento de la concentraci&#xF3;n mental puede aumentar la efectividad de los tiros libres, como se menciona en el estudio de L&#xF3;pez et al.&#xA0;(2020) en la &quot;Revista de Psicolog&#xED;a del Deporte&quot;.</p>
+  <p>El entrenamiento espec&#xED;fico para tiros libres es una parte esencial del desarrollo de las habilidades de un jugador. Como se destaca en el art&#xED;culo de revisi&#xF3;n de Mart&#xED;nez (2018) en la &quot;Revista de Entrenamiento Deportivo Avanzado&quot;, el entrenamiento de tiros libres debe ser meticuloso y enfocado en aspectos espec&#xED;ficos.</p>
+  <p>Se recomienda la pr&#xE1;ctica constante y la retroalimentaci&#xF3;n para mejorar la precisi&#xF3;n y la potencia de los tiros libres. Adem&#xE1;s, el entrenamiento de la concentraci&#xF3;n mental es una estrategia importante para aumentar la efectividad de los tiros libres, como se menciona en el estudio de L&#xF3;pez et al.&#xA0;(2020) en la &quot;Revista de Psicolog&#xED;a del Deporte&quot;.</p>
+</sec>
+<sec id="factores-psicol&#xF3;gicos">
+  <title>Factores Psicol&#xF3;gicos</title>
+  <p>La ejecuci&#xF3;n de tiros libres en situaciones de alta presi&#xF3;n durante un partido tambi&#xE9;n ha sido objeto de investigaci&#xF3;n psicol&#xF3;gica. En el art&#xED;culo de la &quot;Revista de Psicolog&#xED;a del Rendimiento Deportivo&quot; de Rodr&#xED;guez (2017), se exploran las estrategias mentales utilizadas por los jugadores para mantener la concentraci&#xF3;n y la calma durante un tiro libre importante.</p>
+  <p>Los factores psicol&#xF3;gicos desempe&#xF1;an un papel crucial en la ejecuci&#xF3;n de tiros libres, especialmente en situaciones de alta presi&#xF3;n durante un partido. En el art&#xED;culo de la &quot;Revista de Psicolog&#xED;a del Rendimiento Deportivo&quot; de Rodr&#xED;guez (2017), se exploran las estrategias mentales utilizadas por los jugadores para mantener la concentraci&#xF3;n y la calma durante un tiro libre importante.</p>
+  <p>Los aspectos psicol&#xF3;gicos, como la autoconfianza, la visualizaci&#xF3;n y la gesti&#xF3;n del estr&#xE9;s, son fundamentales para garantizar un rendimiento &#xF3;ptimo en situaciones de tiro libre.</p>
+</sec>
+<sec id="conclusiones">
+  <title>Conclusiones</title>
+  <p>En conclusi&#xF3;n, la ejecuci&#xF3;n de tiros libres en f&#xFA;tbol es un tema complejo que involucra aspectos biomec&#xE1;nicos, f&#xED;sicos y psicol&#xF3;gicos. La investigaci&#xF3;n cient&#xED;fica en este campo ha proporcionado valiosos conocimientos sobre la mec&#xE1;nica, la influencia de la superficie del campo, el entrenamiento y los factores psicol&#xF3;gicos que influyen en la precisi&#xF3;n y efectividad de los tiros libres. Estos estudios han contribuido significativamente al desarrollo y la mejora de las habilidades de ejecuci&#xF3;n de tiros libres en el f&#xFA;tbol, y contin&#xFA;an siendo una fuente importante de informaci&#xF3;n para entrenadores y jugadores en todo el mundo.</p>
+  <p>En resumen, la ejecuci&#xF3;n de tiros libres en f&#xFA;tbol es una habilidad compleja que involucra aspectos biomec&#xE1;nicos, f&#xED;sicos y psicol&#xF3;gicos. La investigaci&#xF3;n cient&#xED;fica en este campo ha proporcionado conocimientos valiosos sobre la mec&#xE1;nica, la influencia de la superficie del campo, el entrenamiento espec&#xED;fico y los factores psicol&#xF3;gicos que influyen en la precisi&#xF3;n y efectividad de los tiros libres. Estos estudios han contribuido significativamente al desarrollo y la mejora de las habilidades de ejecuci&#xF3;n de tiros libres en el f&#xFA;tbol y contin&#xFA;an siendo una fuente importante de informaci&#xF3;n para entrenadores y jugadores en todo el mundo.</p>
+</sec>
+</body>
+<back>
+</back>
+</article>

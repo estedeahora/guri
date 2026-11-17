@@ -12,7 +12,9 @@ docs/articles/*.qmd
 .vscode/*
 
 .guri
-example/*
+# La revista de ejemplo en la raíz y las ejecuciones de prueba son regenerables.
+/example/
+tests/golden/runs/
 /.luarc.json
 
 inst/files-pkg/template/*.scielo

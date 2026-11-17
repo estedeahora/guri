@@ -1,0 +1,2 @@
+# Conservar exactamente los productos del estándar de oro.
+/tests/golden/reference/** -text -whitespace
