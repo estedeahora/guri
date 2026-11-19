@@ -122,7 +122,7 @@ guri_outputs <- function(art_id,
     ui_abort("The specified folder does not exist (",
              "{.path ", path_issue, "}.) ",
              "Check the `journal` and `issue` parameters.")
-  }else if(!file.exists(fs::path(path_issue, "_issue.yaml"))){
+  }else if(!fs::file_exists(fs::path(path_issue, "_issue.yaml"))){
     ui_abort("It is necessary that '_issue.yaml' exist in the issue folder.")
   }
 
