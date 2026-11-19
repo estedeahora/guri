@@ -21,6 +21,7 @@ $if(description-meta)$
   <meta name="description" content="$description-meta$" />
 $endif$
   <title>$if(title-prefix)$$title-prefix$ – $endif$$pagetitle$$if(subtitle_es)$. $subtitle_es$$endif$</title>
+  ${ index_metadata.html() }
   <style>
     $styles.html()$
   </style>
@@ -102,7 +103,7 @@ $endfor$
 <p>$journal.title$.$if(journal.publisher-name)$ $journal.publisher-name$$endif$$if(journal.publisher-loc.institution)$ ($journal.publisher-loc.institution$)$endif$.<br>
 $if(journal.pissn)$ISSN: $journal.pissn$. $endif$$if(journal.eissn)$ISSN-e: $journal.eissn$.$endif$</p>
 $if(license)$
-  <p><i>$license.text$. <a href="$license.link$">(link)</a></i></p>
+  <p><i>$license.text$ <a href="$license.link$">(link)</a></i></p>
 $endif$
 
 

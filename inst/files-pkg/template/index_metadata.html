@@ -1,0 +1,118 @@
+<!--
+    ================================================
+    METADATA: Highwire Press — Google Scholar
+    ================================================
+-->
+<meta name="citation_title" content="$if(title-prefix)$$title-prefix$ $endif$$pagetitle$$if(subtitle_es)$. $subtitle_es$$endif$">
+$if(article.doi)$
+<meta name="citation_doi" content="$article.doi$">
+$endif$
+<meta name="citation_journal_title" content="$journal.title$">
+$if(journal.pissn)$
+<meta name="citation_issn" content="$journal.pissn$">
+$endif$
+$if(journal.eissn)$
+<meta name="citation_issn" content="$journal.eissn$">
+$endif$
+$if(volume)$
+<meta name="citation_volume" content="$volume$">
+$endif$
+$if(issue)$
+<meta name="citation_issue" content="$issue$">
+$endif$
+$if(date.year)$
+<meta name="citation_publication_date" content="$date.year$$if(date.month)$/$date.month$$if(date.day)$/$date.day$$endif$$endif$">
+<meta name="citation_year" content="$date.year$">
+$endif$
+<meta name="citation_language" content="$lang$">
+$if(licence.free_to_read)$
+<meta name="citation_fulltext_world_readable" content="$licence.free_to_read$"> 
+$endif$
+$if(author)$
+$for(author)$
+<meta name="citation_author" content="$it.surname$, $it.given-names$">
+$if(it.orcid)$
+<meta name="citation_author_orcid" content="https://orcid.org/$it.orcid$">
+$endif$
+$if(it.email)$
+<meta name="citation_author_email" content="$it.email$">
+$endif$
+$endfor$
+$endif$
+$if(abstract)$
+<meta name="citation_abstract" content="$abstract$">
+$endif$
+$if(keyword)$
+$for(keyword)$
+<meta name="citation_keywords" content="$it$">
+$endfor$
+$endif$
+$if(article.heading)$
+<meta name="citation_section" content="$article.heading$">
+$endif$
+$if(journal.publisher-name)$
+<meta name="citation_publisher" content="$if(journal.publisher-name)$$journal.publisher-name$$endif$$if(journal.publisher-loc.institution)$ -- $journal.publisher-loc.institution$$endif$">
+$endif$
+<!--
+    ================================================
+    METADATA: Dublin Core (DC)
+    ================================================
+-->
+<meta name="DC.source" content="$journal.title$$if(volume)$ Vol. $volume$$endif$$if(issue)$, No. $issue$$endif$$if(article.fpage)$, $article.fpage$-$article.lpage$$else$$if(article.id)$, Art. $article.elocation-id$$endif$$endif$">
+<meta name="DC.title" content="$if(title-prefix)$$title-prefix$ $endif$$pagetitle$$if(subtitle_es)$. $subtitle_es$$endif$">
+<meta name="DC.language" content="$lang$">
+<meta name="DC.type" content="Text">
+<meta name="DC.format" content="text/html">
+$if(journal.publisher-name)$
+<meta name="DC.publisher" content="$if(journal.publisher-name)$$journal.publisher-name$$endif$$if(journal.publisher-loc.institution)$, $journal.publisher-loc.institution$$endif$">
+$endif$
+$if(article.doi)$
+<meta name="DC.identifier" content="https://doi.org/$article.doi$">
+$endif$
+<meta name="DC.date" content="$date.year$">
+$if(license)$
+<meta name="DC.rights" content="$license.link$">
+$endif$
+$if(abstract)$
+<meta name="DC.description" content="$abstract$">
+$endif$
+$if(keyword)$
+$for(keyword)$
+<meta name="DC.subject" content="$it$">
+$endfor$
+$endif$
+$if(author)$
+$for(author)$
+<meta name="DC.creator" content="$it.surname$, $it.given-names$">
+$endfor$
+$endif$
+$-- $if(references)$
+$-- $for(references)$
+$-- $if(it.DOI)$
+$-- <meta name="dcterms.references" content="https://doi.org/$it.DOI$">
+$-- $endif$
+$-- $endfor$
+$-- $endif$
+<!--
+    ================================================
+    METADATA: Open Graph + Twitter Cards
+    ================================================
+-->
+<meta property="og:type" content="article">
+<meta property="og:title" content="$if(title-prefix)$$title-prefix$ $endif$$pagetitle$$if(subtitle_es)$. $subtitle_es$$endif$">
+<meta property="og:site_name" content="$journal.title$">
+<meta property="og:locale" content="$lang$">
+$if(abstract)$
+<meta property="og:description" content="$abstract$">
+$endif$
+$-- <!-- <meta property="og:url" content="url-html"> -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="$if(title-prefix)$$title-prefix$ $endif$$pagetitle$$if(subtitle_es)$. $subtitle_es$$endif$">
+$if(abstract)$
+<meta name="twitter:description" content="$abstract$">
+$endif$
+<!--
+   ================================================
+   END METADATA
+   ================================================
+-->
