@@ -59,6 +59,21 @@ resultado <- golden_run(pandoc_dir = "C:/ruta/a/carpeta-con-pandoc")
 
 También se puede definir `GURI_TEST_PANDOC` o ejecutar `Rscript tests/golden/run.R check "C:/ruta/a/carpeta-con-pandoc"`. Necesita los paquetes de `Imports` y `Suggests` y las dependencias habituales de `guri_outputs()`, incluido TinyTeX. Usa la infraestructura existente del paquete; el lanzador no ejecuta `guri_install()`.
 
+### Validación de JATS
+
+La prueba integral comprueba que cada XML se pueda leer y que su raíz sea `article`. Para verificar también su estructura, descomprimí el [XSD oficial de JATS Publishing 1.3 con MathML 2](https://public.nlm.nih.gov/projects/jats/publishing/1.3/xsd/JATS-Publishing-1-3-MathML2-XSD.zip) y conservá juntos los archivos del ZIP. Es la versión que declara la plantilla actual.
+
+```r
+withr::with_envvar(c(
+  GURI_RUN_GOLDEN = "true",
+  GURI_TEST_JATS_XSD = "C:/ruta/al/esquema/JATS-journalpublishing1-3.xsd"
+), testthat::test_local(filter = "integration"))
+```
+
+También podés pasar `jats_xsd` a `golden_run()`. La comprobación usa `xml2`, que ya es una dependencia de guri, con el esquema local. Si un XML incumple el esquema, la prueba falla e indica el artículo y el error. Las reglas específicas de PMC y las recomendaciones de JATS4R se pueden revisar por separado.
+
+### Resultados
+
 Cada ejecución tiene su carpeta en `tests/golden/runs/`:
 
 - `example/`: copia de las entradas de `inst/files-pkg/example`, sin salidas anteriores. También se copia la configuración `.guri` de la raíz cuando existe.
@@ -85,7 +100,7 @@ guri::guri_outputs(
 
 La prueba prepara la copia y deja que guri seleccione y procese los artículos con sus comprobaciones, CRediT, metadatos, filtros, plantillas, anexos, compilación PDF y organización final. No sustituye conversores ni llama directamente a Pandoc para convertir. Selecciona temporalmente el mismo ejecutable para las comprobaciones del paquete y su conversor interno.
 
-Exige que `guri_outputs()` informe éxito para todos los artículos y que existan sus PDF. Los PDF se conservan en la copia generada; por ahora se comparan únicamente los 14 productos textuales. Comprueba que el XML se pueda leer y tenga raíz `article`; no valida todavía la DTD o el esquema JATS. También se generan Crossref, bibliografía y AST, aún sin compararlos.
+Exige que `guri_outputs()` informe éxito para todos los artículos y que existan sus PDF. Los PDF se conservan en la copia generada; por ahora se comparan únicamente los 14 productos textuales. Las comprobaciones del XML se describen en [Validación de JATS](#validación-de-jats). También se generan Crossref, bibliografía y AST, aún sin compararlos.
 
 Códigos del comando: `0` coincide con referencia aprobada; `1` hay diferencias; `2` la referencia está pendiente de aprobación; `3` error o generación incompleta. En R se devuelve ese código en `resultado$status`, sin cerrar la sesión.
 
@@ -126,6 +141,6 @@ Versionar la revista de ejemplo en `inst/files-pkg/example` y el estándar de or
 
 `.Rbuildignore` mantiene `tests/golden` fuera del paquete distribuido. La prueba integral se ejecuta desde una copia del repositorio; las pruebas rápidas sí viajan con el paquete. Una revista `example` que se genere manualmente en la raíz queda ignorada; las referencias de prueba se guardan en `tests`. `.gitattributes` conserva los bytes de las referencias para que la conversión automática CRLF/LF de Git no invalide sus huellas.
 
-Para ampliar: casos mínimos de errores de filtros y metadatos; validación JATS contra su esquema; revisión visual de PDF con herramientas fijadas; versiones lingüísticas principal/traducción cuando exista ese contrato. Agregar cada caso al implementar o corregir ese comportamiento, sin convertir el ejemplo grande en la única prueba.
+Para ampliar: casos mínimos de errores de filtros y metadatos; revisión visual de PDF con herramientas fijadas; versiones lingüísticas principal/traducción cuando exista ese contrato. Agregar cada caso al implementar o corregir ese comportamiento, sin convertir el ejemplo grande en la única prueba.
 
 Criterios usados: [Testing basics](https://r-pkgs.org/testing-basics.html), [Designing your test suite](https://r-pkgs.org/testing-design.html) y [Advanced testing techniques](https://r-pkgs.org/testing-advanced.html): pruebas independientes, archivos de entrada explícitos, trabajo en copias y revisión de las referencias.

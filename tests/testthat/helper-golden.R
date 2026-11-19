@@ -122,7 +122,7 @@ golden_code <- function(root) {
   golden_hashes(root, sort(files))
 }
 
-golden_collect <- function(journal, articles, target) {
+golden_collect <- function(journal, articles, target, jats_schema = NULL) {
   required <- character()
   for (article in articles) {
     id <- sub("_.*", "", article)
@@ -148,11 +148,17 @@ golden_collect <- function(journal, articles, target) {
     if (grepl("\\.xml$", file)) {
       xml <- xml2::read_xml(file.path(target, file), options = "NONET")
       if (xml2::xml_name(xml) != "article") stop("No es un artículo JATS: ", file)
+      if (!is.null(jats_schema)) {
+        valid <- xml2::xml_validate(xml, jats_schema)
+        if (!isTRUE(valid))
+          stop("XML fuera del esquema JATS (", file, ").\n",
+               paste(attr(valid, "errors"), collapse = "\n"), call. = FALSE)
+      }
     }
   }
 }
 
-golden_report <- function(reference, actual, run, approved) {
+golden_report <- function(reference, actual, run, approved, jats_xsd = NULL) {
   table <- golden_compare(reference, actual)
   review <- file.path(run, "review")
   for (file in table$file) {
@@ -180,7 +186,9 @@ golden_report <- function(reference, actual, run, approved) {
     "Generación: guri::guri_outputs(art_id = 'all', issue = 'vol10num1', journal = 'example').",
     "La entrada pública usa los conversores, filtros, plantillas y compilación PDF de guri.",
     "Se comparan MD, LaTeX, HTML y JATS; el PDF se genera, sin comparación visual.",
-    "La validación completa del esquema JATS sigue pendiente.", "",
+    if (is.null(jats_xsd)) "JATS: se comprobó la lectura del XML y su elemento raíz." else
+      paste0("Los XML generados pasaron la validación JATS con ", jats_xsd, "."),
+    "",
     "Esta comparación editorial es independiente de las pruebas unitarias.", "",
     "| Archivo | Resultado |", "| --- | --- |",
     paste0("| ", table$file, " | ", table$status, " |"), "",
@@ -192,10 +200,12 @@ golden_report <- function(reference, actual, run, approved) {
 }
 
 golden_run <- function(root = getwd(), pandoc_dir = Sys.getenv("GURI_TEST_PANDOC", ""),
-                       load_source = TRUE) {
+                       load_source = TRUE, jats_xsd = Sys.getenv("GURI_TEST_JATS_XSD", "")) {
   root <- normalizePath(root, winslash = "/", mustWork = TRUE)
   if (nzchar(pandoc_dir))
     pandoc_dir <- normalizePath(pandoc_dir, winslash = "/", mustWork = TRUE)
+  jats_schema <- if (nzchar(jats_xsd))
+    xml2::read_xml(normalizePath(jats_xsd, winslash = "/", mustWork = TRUE), options = "NONET")
   input <- golden_inputs(root)
   if (load_source) pkgload::load_all(root, quiet = TRUE, helpers = FALSE)
   previous <- rmarkdown::find_pandoc()
@@ -226,6 +236,7 @@ golden_run <- function(root = getwd(), pandoc_dir = Sys.getenv("GURI_TEST_PANDOC
                      doi_batch = FALSE, verbose = TRUE, clean_files = TRUE),
     inputs = golden_hashes(input$path, input$files),
     code = golden_code(root))
+  if (!is.null(jats_schema)) manifest$jats_xsd <- basename(jats_xsd)
   manifest_path <- file.path(run, "run.yaml")
   yaml::write_yaml(manifest, manifest_path)
   withr::local_dir(run)
@@ -250,7 +261,7 @@ golden_run <- function(root = getwd(), pandoc_dir = Sys.getenv("GURI_TEST_PANDOC
         any(file.info(file.path(journal, pdfs))$size == 0))
       stop("Faltan PDF de la ejecución completa de guri_outputs.")
     manifest$pdfs <- golden_hashes(journal, pdfs)
-    golden_collect(journal, input$articles, file.path(run, "actual"))
+    golden_collect(journal, input$articles, file.path(run, "actual"), jats_schema)
     if (!identical(manifest$inputs,
                    golden_hashes(input$path, input$files)))
       stop("Las entradas originales cambiaron durante la prueba.")
@@ -271,7 +282,7 @@ golden_run <- function(root = getwd(), pandoc_dir = Sys.getenv("GURI_TEST_PANDOC
     stop("La referencia no coincide con reference.yaml; revisar antes de comparar.")
   approved <- isTRUE(ref$approved)
   table <- golden_report(file.path(base, "reference"), file.path(run, "actual"),
-                          run, approved)
+                          run, approved, jats_xsd = manifest$jats_xsd)
   status <- if (!approved) 2L else if (all(table$status == "igual")) 0L else 1L
   message("Resultado: ", basename(run), "; código ", status,
           ". Informe: ", file.path(run, "report.md"))
