@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doi_batch xmlns="http://www.crossref.org/schema/5.3.0" version="5.3.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:jats="http://www.ncbi.nlm.nih.gov/JATS1" xmlns:ai="http://www.crossref.org/AccessIndicators.xsd" xmlns:fr="http://www.crossref.org/fundref.xsd" xsi:schemaLocation="http://www.crossref.org/schema/5.3.0 https://www.crossref.org/schemas/crossref5.3.0.xsd" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+<head>
+<doi_batch_id>~!guri__1795119787</doi_batch_id>
+<timestamp>1795119787</timestamp>
+<depositor>
+<depositor_name>Joe Depositor</depositor_name>
+<email_address>joe@depositor.com</email_address>
+</depositor>
+<registrant>University Registrant</registrant>
+</head>
+<body>
+<journal>
+<journal_metadata> 
+<full_title>~!guri_ {An example journal}</full_title>
+<abbrev_title>~!guri_</abbrev_title>   
+<issn media_type="electronic">0001-2000</issn>
+</journal_metadata>
+<journal_issue>
+<publication_date media_type="online">
+<year>2023</year>
+</publication_date>
+<journal_volume><volume>10</volume></journal_volume>
+<issue>1</issue>
+</journal_issue>
+<journal_article language="la" publication_type="full_text" reference_distribution_opts="any">
+<titles>
+<title>Lorem ipsum</title>
+<subtitle>Duis aute irure dolor</subtitle>
+</titles>
+<contributors>
+<person_name sequence="first" contributor_role="author">
+<given_name>Marcus Tullius</given_name>
+<surname>Cicero</surname>
+<affiliations>
+<institution>
+<institution_name>Ancient Rome</institution_name>
+<institution_id type="ror">https://ror.org/01abc2z98</institution_id>
+<institution_place>Italia</institution_place>
+</institution>
+<institution>
+<institution_name>Platonic Academy</institution_name>
+<institution_id type="ror">https://ror.org/45fje4n94</institution_id>
+<institution_place>Grecia</institution_place>
+</institution>
+</affiliations>
+<ORCID authenticated="true">https://orcid.org/0000-0000-1234-5678</ORCID>
+</person_name>
+</contributors>
+<jats:abstract>
+<jats:p xml:lang="la">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</jats:p>
+</jats:abstract>
+<jats:abstract>
+<jats:p xml:lang="en">It is important to take care of the patient, to be followed by the client, but at the same time they will be affected by some great pains and sufferings. For to come to the smallest detail, no one should practice any kind of work unless he derives some benefit from it. Do not be angry with the pain in the rebuke, in the pleasure he wants to be a hair from the pain, let him run away from the pain. Unless they are blinded by lust, they do not come forth; they are in fault who abandon their duties and soften their hearts, that is, their labors.</jats:p>
+</jats:abstract>
+<jats:abstract>
+<jats:p xml:lang="es">Es importante cuidar al paciente, ser seguido por el cliente, pero al mismo tiempo se ver&#xE1;n afectados por algunos grandes dolores y sufrimientos. Para llegar al m&#xE1;s m&#xED;nimo detalle, nadie debe practicar ning&#xFA;n tipo de trabajo a menos que obtenga alg&#xFA;n beneficio de &#xE9;l. No se enfaden con el dolor en la reprimenda, en el placer quiere ser un pelo del dolor, que huya del dolor. A menos que est&#xE9;n cegados por la lujuria, no salen adelante; est&#xE1;n en falta quienes abandonan sus deberes y ablandan sus corazones, es decir, sus labores.</jats:p>
+</jats:abstract>
+<publication_date media_type="online">
+<year>2023</year>
+</publication_date>
+<publisher_item>
+<item_number item_number_type="article_number">a101</item_number>
+</publisher_item>
+<ai:program name="AccessIndicators">
+<ai:free_to_read/>
+<ai:license_ref applies_to="vor">https://creativecommons.org/licenses/by-nc/4.0/</ai:license_ref>
+</ai:program>
+<doi_data>
+<doi>10.1234/guri.v10i1_a101</doi>
+<timestamp>1795119787</timestamp>
+<resource content_version="vor">https://publicaciones.uba.ar/index.php/guri/article/view/4581</resource>
+<collection property="crawler-based">
+<item crawler="iParadigms">
+<resource>https://publicaciones.uba.ar/index.php/guri/article/viewFile/4581/pdf</resource>
+</item>
+</collection>
+<collection property="crawler-based">
+<item crawler="iParadigms">
+<resource>https://publicaciones.uba.ar/index.php/guri/article/4581/OTHER-CUSTOM-URL</resource>
+</item>
+</collection>
+<collection property="crawler-based">
+<item crawler="iParadigms">
+<resource>https://publicaciones.uba.ar/index.php/guri/article/viewFile/4581/4589</resource>
+</item>
+</collection>
+<collection property="text-mining">
+<item>
+<resource mime_type="application/pdf">https://publicaciones.uba.ar/index.php/guri/article/viewFile/4581/pdf</resource>
+</item>
+<item>
+<resource mime_type="application/xml">https://publicaciones.uba.ar/index.php/guri/article/viewFile/4581/4589</resource>
+</item>
+</collection>
+</doi_data>
+<citation_list>
+<citation key="ref=27676">
+<author>Cicero</author>
+<cYear>1998</cYear>
+<volume_title>Cicero De Finibus Bonorum Et Malorum</volume_title>
+<unstructured_citation>Cicero, Marcus Tullius. 1998. Cicero De Finibus Bonorum Et Malorum. Clarendon Press.</unstructured_citation>
+</citation>
+</citation_list>
+</journal_article>
+</journal>
+</body>
+</doi_batch>

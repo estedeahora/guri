@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doi_batch xmlns="http://www.crossref.org/schema/5.3.0" version="5.3.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:jats="http://www.ncbi.nlm.nih.gov/JATS1" xmlns:ai="http://www.crossref.org/AccessIndicators.xsd" xmlns:fr="http://www.crossref.org/fundref.xsd" xsi:schemaLocation="http://www.crossref.org/schema/5.3.0 https://www.crossref.org/schemas/crossref5.3.0.xsd" xmlns:mml="http://www.w3.org/1998/Math/MathML">
+<head>
+<doi_batch_id>~!guri__1795119819</doi_batch_id>
+<timestamp>1795119819</timestamp>
+<depositor>
+<depositor_name>Joe Depositor</depositor_name>
+<email_address>joe@depositor.com</email_address>
+</depositor>
+<registrant>University Registrant</registrant>
+</head>
+<body>
+<journal>
+<journal_metadata> 
+<full_title>~!guri_ {An example journal}</full_title>
+<abbrev_title>~!guri_</abbrev_title>   
+<issn media_type="electronic">0001-2000</issn>
+</journal_metadata>
+<journal_issue>
+<publication_date media_type="online">
+<year>2023</year>
+</publication_date>
+<journal_volume><volume>10</volume></journal_volume>
+<issue>1</issue>
+</journal_issue>
+<journal_article language="es" publication_type="full_text" reference_distribution_opts="any">
+<titles>
+<title>Documento de referencia para ~!gur&#xED;_ (Gestor Unificado de formatos para Revistas de Investigaci&#xF3;n)</title>
+</titles>
+<contributors>
+<person_name sequence="first" contributor_role="author">
+<given_name>Pablo</given_name>
+<surname>Serrati</surname>
+<affiliations>
+<institution>
+<institution_name>Consejo Nacional de Investigaciones Cient&#xED;ficas y T&#xE9;cnicas (CONICET)</institution_name>
+<institution_id type="ror">https://ror.org/03cqe8w59</institution_id>
+<institution_place>Argentina</institution_place>
+</institution>
+<institution>
+<institution_name>Universidad de Buenos Aires, Facultad de Ciencias Sociales, Instituto de Investigaciones Gino Germani</institution_name>
+<institution_id type="ror">https://ror.org/04tmf0341</institution_id>
+<institution_place>Argentina</institution_place>
+</institution>
+</affiliations>
+<ORCID authenticated="true">https://orcid.org/0000-0001-5300-2243</ORCID>
+</person_name>
+</contributors>
+<jats:abstract>
+<jats:p xml:lang="es">Este documento describe de modo resumido las caracter&#xED;sticas principales de ~!gur&#xED;. A su vez ejemplifica con la plantilla modelo de Word el modo en que deben definirse los diferentes bloques dentro del texto.</jats:p>
+</jats:abstract>
+<publication_date media_type="online">
+<year>2023</year>
+</publication_date>
+<publisher_item>
+<item_number item_number_type="article_number">a201</item_number>
+</publisher_item>
+<ai:program name="AccessIndicators">
+<ai:free_to_read/>
+<ai:license_ref applies_to="vor">https://creativecommons.org/licenses/by-nc/4.0/</ai:license_ref>
+</ai:program>
+<doi_data>
+<doi>10.1234/guri.v10i1_a201</doi>
+<timestamp>1795119819</timestamp>
+<resource content_version="vor">https://publicaciones.uba.ar/index.php/guri/article/view/3578</resource>
+<collection property="crawler-based">
+<item crawler="iParadigms">
+<resource>https://publicaciones.uba.ar/index.php/guri/article/viewFile/3578/pdf</resource>
+</item>
+</collection>
+<collection property="crawler-based">
+<item crawler="iParadigms">
+<resource>https://publicaciones.uba.ar/index.php/guri/article/viewFile/3578/html</resource>
+</item>
+</collection>
+<collection property="crawler-based">
+<item crawler="iParadigms">
+<resource>https://publicaciones.uba.ar/index.php/guri/article/viewFile/3578/8477</resource>
+</item>
+</collection>
+<collection property="text-mining">
+<item>
+<resource mime_type="application/pdf">https://publicaciones.uba.ar/index.php/guri/article/viewFile/3578/pdf</resource>
+</item>
+<item>
+<resource mime_type="application/xml">https://publicaciones.uba.ar/index.php/guri/article/viewFile/3578/8477</resource>
+</item>
+</collection>
+</doi_data>
+<citation_list>
+<citation key="ref=29011">
+<author>Serrati</author>
+<cYear>2024</cYear>
+<unstructured_citation>Serrati, Pablo Santiago. 2024. &#xAB;~!gur&#xED;_&#xBB;. R. https://github.com/estedeahora/guri.</unstructured_citation>
+</citation>
+</citation_list>
+</journal_article>
+</journal>
+</body>
+</doi_batch>

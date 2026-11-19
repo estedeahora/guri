@@ -162,3 +162,48 @@ test_that("la prueba usa sus entradas y excluye productos aunque exista otra rev
     "vol10num1/art101_caso/float/TAB_01.tex"))
   expect_true(all(file.exists(file.path(input$path, input$files))))
 })
+
+test_that("Crossref tolera las marcas generadas y detecta cambios editoriales", {
+  ref <- withr::local_tempdir()
+  out <- withr::local_tempdir()
+  name <- "art101_crossref.xml"
+  original <- c("<doi_batch><head>", "<doi_batch_id>revista_123</doi_batch_id>",
+                "<timestamp>123</timestamp>", "</head><body>", "<doi>10.1234/123</doi>",
+                "<timestamp>123</timestamp>", "</body></doi_batch>")
+  newer <- original
+  newer[c(2, 3, 6)] <- sub("123", "456", newer[c(2, 3, 6)], fixed = TRUE)
+  writeLines(original, file.path(ref, name))
+  writeLines(newer, file.path(out, name))
+  expect_identical(golden_compare(ref, out)$status, "igual")
+
+  newer[5] <- "<doi>10.1234/456</doi>"
+  writeLines(newer, file.path(out, name))
+  expect_identical(golden_compare(ref, out)$status, "cambió")
+})
+
+test_that("el AST ignora el orden de atributos y detecta cambios de estructura", {
+  ref <- withr::local_tempdir()
+  out <- withr::local_tempdir()
+  name <- "art101_AST.native"
+  base <- 'Div ( "FIG_01" , [ "FIG" ] , [ ( "note" , "" ), ( "source" , "autor" ) ] )'
+  reordered <- c('Div ( "FIG_01"', ' , [ "FIG" ]',
+                 ' , [ ( "source" , "autor" ), ( "note" , "" ) ] )')
+  writeLines(c(base, "[ Para [ Str \"Texto\" ] ]"), file.path(ref, name))
+  writeLines(c(reordered, "[ Para [ Str \"Texto\" ] ]"), file.path(out, name))
+  expect_identical(golden_compare(ref, out)$status, "igual")
+
+  writeLines(c(reordered, "[ BlockQuote [ Para [ Str \"Texto\" ] ] ]"), file.path(out, name))
+  expect_identical(golden_compare(ref, out)$status, "cambió")
+  writeLines(c(sub("autor", "otra fuente", reordered, fixed = TRUE),
+               "[ Para [ Str \"Texto\" ] ]"), file.path(out, name))
+  expect_identical(golden_compare(ref, out)$status, "cambió")
+})
+
+
+test_that("las huellas se verifican por ruta, aunque se enumeren en otro orden", {
+  hashes <- list("art101_AST.native" = "hash1", "art101_app1.md" = "hash2")
+  expect_true(golden_same_hashes(hashes, rev(hashes)))
+  expect_false(golden_same_hashes(hashes, hashes[-1]))
+  expect_false(golden_same_hashes(hashes, list("art101_AST.native" = "otro",
+                                             "art101_app1.md" = "hash2")))
+})

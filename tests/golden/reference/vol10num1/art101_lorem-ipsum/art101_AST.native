@@ -1,0 +1,2263 @@
+[ Header
+    1
+    ( "dolor-sit-amet" , [] , [] )
+    [ Str "Dolor" , Space , Str "sit" , Space , Str "amet" ]
+, Para
+    [ Str "Lorem"
+    , Space
+    , Str "ipsum"
+    , Space
+    , Str "dolor"
+    , Space
+    , Str "sit"
+    , Space
+    , Str "amet,"
+    , Space
+    , Str "consectetur"
+    , Space
+    , Str "adipiscing"
+    , Space
+    , Str "elit."
+    , Space
+    , Str "Mauris"
+    , Space
+    , Str "accumsan"
+    , Space
+    , Str "lectus"
+    , Space
+    , Str "non"
+    , Space
+    , Str "sem"
+    , Space
+    , Str "interdum"
+    , Space
+    , Str "condimentum."
+    , Space
+    , Str "Nam"
+    , Space
+    , Str "at"
+    , Space
+    , Str "tincidunt"
+    , Space
+    , Str "sem."
+    , Space
+    , Str "Ut"
+    , Space
+    , Str "cursus"
+    , Space
+    , Str "massa"
+    , Space
+    , Str "sagittis"
+    , Space
+    , Str "porta"
+    , Space
+    , Str "placerat."
+    , Space
+    , Str "Sed"
+    , Space
+    , Str "consectetur"
+    , Space
+    , Str "diam"
+    , Space
+    , Str "est,"
+    , Space
+    , Str "ac"
+    , Space
+    , Str "sodales"
+    , Space
+    , Str "felis"
+    , Space
+    , Str "condimentum"
+    , Space
+    , Str "et."
+    , Space
+    , Str "Fusce"
+    , Space
+    , Str "ut"
+    , Space
+    , Str "eros"
+    , Space
+    , Str "a"
+    , Space
+    , Str "massa"
+    , Space
+    , Str "molestie"
+    , Space
+    , Str "vestibulum."
+    , Space
+    , Str "Donec"
+    , Space
+    , Str "blandit,"
+    , Space
+    , Str "augue"
+    , Space
+    , Str "non"
+    , Space
+    , Str "tempor"
+    , Space
+    , Str "laoreet,"
+    , Space
+    , Str "nisl"
+    , Space
+    , Str "velit"
+    , Space
+    , Str "cursus"
+    , Space
+    , Str "ante,"
+    , Space
+    , Str "vitae"
+    , Space
+    , Str "lobortis"
+    , Space
+    , Str "quam"
+    , Space
+    , Str "diam"
+    , Space
+    , Str "nec"
+    , Space
+    , Str "leo."
+    , Space
+    , Str "In"
+    , Space
+    , Str "id"
+    , Space
+    , Str "nisi"
+    , Space
+    , Str "eget"
+    , Space
+    , Str "eros"
+    , Space
+    , Str "lobortis"
+    , Space
+    , Str "condimentum."
+    , Space
+    , Str "Aenean"
+    , Space
+    , Str "a"
+    , Space
+    , Str "luctus"
+    , Space
+    , Str "quam."
+    , Space
+    , Str "Mauris"
+    , Space
+    , Str "at"
+    , Space
+    , Str "vulputate"
+    , Space
+    , Str "nibh."
+    , Space
+    , Str "Vivamus"
+    , Space
+    , Str "ultrices"
+    , Space
+    , Str "ligula"
+    , Space
+    , Str "velit,"
+    , Space
+    , Str "in"
+    , Space
+    , Str "volutpat"
+    , Space
+    , Str "tortor"
+    , Space
+    , Str "ullamcorper"
+    , Space
+    , Str "rhoncus:"
+    ]
+, BlockQuote
+    [ Para
+        [ Str "Proin"
+        , Space
+        , Str "molestie"
+        , Space
+        , Str "enim"
+        , Space
+        , Str "est,"
+        , Space
+        , Str "et"
+        , Space
+        , Str "tempor"
+        , Space
+        , Str "est"
+        , Space
+        , Str "malesuada"
+        , Space
+        , Str "posuere."
+        , Space
+        , Str "Nullam"
+        , Space
+        , Str "gravida,"
+        , Space
+        , Str "justo"
+        , Space
+        , Str "et"
+        , Space
+        , Str "aliquam"
+        , Space
+        , Str "fermentum,"
+        , Space
+        , Str "est"
+        , Space
+        , Str "dolor"
+        , Space
+        , Str "tincidunt"
+        , Space
+        , Str "arcu,"
+        , Space
+        , Str "vitae"
+        , Space
+        , Str "accumsan"
+        , Space
+        , Str "lectus"
+        , Space
+        , Str "eros"
+        , Space
+        , Str "et"
+        , Space
+        , Str "est."
+        , Space
+        , Str "In"
+        , Space
+        , Str "laoreet"
+        , Space
+        , Str "est"
+        , Space
+        , Str "ut"
+        , Space
+        , Str "velit"
+        , Space
+        , Str "bibendum"
+        , Space
+        , Str "iaculis."
+        , Space
+        , Str "Quisque"
+        , Space
+        , Str "et"
+        , Space
+        , Str "dignissim"
+        , Space
+        , Str "est,"
+        , Space
+        , Str "pharetra"
+        , Space
+        , Str "tempus"
+        , Space
+        , Str "diam"
+        , Space
+        , Cite
+            [ Citation
+                { citationId = "27676"
+                , citationPrefix = []
+                , citationSuffix =
+                    [ Str ","
+                    , Space
+                    , Str "page"
+                    , Space
+                    , Str "3-5"
+                    , Space
+                    , Str ","
+                    , Space
+                    , Str "45"
+                    , Space
+                    , Str "BCE"
+                    ]
+                , citationMode = NormalCitation
+                , citationNoteNum = 2
+                , citationHash = 0
+                }
+            ]
+            [ Str "("
+            , Link
+                ( "" , [] , [] )
+                [ Str "Cicero" , Space , Str "1998" ]
+                ( "#ref-27676" , "" )
+            , Str ","
+            , Space
+            , Str "page"
+            , Space
+            , Str "3-5"
+            , Space
+            , Str ","
+            , Space
+            , Str "45"
+            , Space
+            , Str "BCE)"
+            ]
+        , Str "."
+        ]
+    ]
+, Para
+    [ Str "Pellentesque"
+    , Space
+    , Str "habitant"
+    , Space
+    , Str "morbi"
+    , Space
+    , Str "tristique"
+    , Space
+    , Str "senectus"
+    , Space
+    , Str "et"
+    , Space
+    , Str "netus"
+    , Space
+    , Str "et"
+    , Space
+    , Str "malesuada"
+    , Space
+    , Str "fames"
+    , Space
+    , Str "ac"
+    , Space
+    , Str "turpis"
+    , Space
+    , Str "egestas."
+    , Space
+    , Str "Quisque"
+    , Space
+    , Str "eu"
+    , Space
+    , Str "ante"
+    , Space
+    , Str "tortor."
+    , Space
+    , Str "Morbi"
+    , Space
+    , Str "vel"
+    , Space
+    , Str "tellus"
+    , Space
+    , Str "fringilla,"
+    , Space
+    , Str "ultrices"
+    , Space
+    , Str "nisi"
+    , Space
+    , Str "sit"
+    , Space
+    , Str "amet,"
+    , Space
+    , Str "ornare"
+    , Space
+    , Str "velit."
+    , Space
+    , Str "Nunc"
+    , Space
+    , Str "rhoncus"
+    , Space
+    , Str "metus"
+    , Space
+    , Str "a"
+    , Space
+    , Str "massa"
+    , Space
+    , Str "venenatis"
+    , Space
+    , Str "mollis."
+    , Space
+    , Str "Aliquam"
+    , Space
+    , Str "erat"
+    , Space
+    , Str "volutpat."
+    , Space
+    , Str "Nam"
+    , Space
+    , Str "dui"
+    , Space
+    , Str "neque,"
+    , Space
+    , Str "aliquet"
+    , Space
+    , Str "a"
+    , Space
+    , Str "tempus"
+    , Space
+    , Str "eget,"
+    , Space
+    , Str "condimentum"
+    , Space
+    , Str "id"
+    , Space
+    , Str "libero."
+    , Space
+    , Str "Ut"
+    , Space
+    , Str "tincidunt"
+    , Space
+    , Str "metus"
+    , Space
+    , Str "erat,"
+    , Space
+    , Str "eget"
+    , Space
+    , Str "feugiat"
+    , Space
+    , Str "nibh"
+    , Space
+    , Str "vestibulum"
+    , Space
+    , Str "nec."
+    , Space
+    , Str "Maecenas"
+    , Space
+    , Str "nec"
+    , Space
+    , Str "quam"
+    , Space
+    , Str "a"
+    , Space
+    , Str "neque"
+    , Space
+    , Str "imperdiet"
+    , Space
+    , Str "bibendum"
+    , Space
+    , Str "eu"
+    , Space
+    , Str "eu"
+    , Space
+    , Str "risus."
+    , Space
+    , Str "Pellentesque"
+    , Space
+    , Str "habitant"
+    , Space
+    , Str "morbi"
+    , Space
+    , Str "tristique"
+    , Space
+    , Str "senectus"
+    , Space
+    , Str "et"
+    , Space
+    , Str "netus"
+    , Space
+    , Str "et"
+    , Space
+    , Str "malesuada"
+    , Space
+    , Str "fames"
+    , Space
+    , Str "ac"
+    , Space
+    , Str "turpis"
+    , Space
+    , Str "egestas."
+    , Space
+    , Str "Sed"
+    , Space
+    , Str "sed"
+    , Space
+    , Str "eros"
+    , Space
+    , Str "venenatis,"
+    , Space
+    , Str "consequat"
+    , Space
+    , Str "nunc"
+    , Space
+    , Str "eu,"
+    , Space
+    , Str "semper"
+    , Space
+    , Str "neque."
+    , Space
+    , Str "Donec"
+    , Space
+    , Str "auctor"
+    , Space
+    , Str "facilisis"
+    , Space
+    , Str "metus"
+    , Space
+    , Str "et"
+    , Space
+    , Str "rhoncus."
+    , Space
+    , Str "Vestibulum"
+    , Space
+    , Str "tempus"
+    , Space
+    , Str "tellus"
+    , Space
+    , Str "sed"
+    , Space
+    , Str "interdum"
+    , Space
+    , Str "posuere."
+    , Space
+    , Str "Nulla"
+    , Space
+    , Str "bibendum"
+    , Space
+    , Str "fringilla"
+    , Space
+    , Str "nulla,"
+    , Space
+    , Str "sit"
+    , Space
+    , Str "amet"
+    , Space
+    , Str "tempus"
+    , Space
+    , Str "sem"
+    , Space
+    , Str "porttitor"
+    , Space
+    , Str "nec."
+    , Space
+    , Str "Phasellus"
+    , Space
+    , Str "varius"
+    , Space
+    , Str "at"
+    , Space
+    , Str "tellus"
+    , Space
+    , Str "vitae"
+    , Space
+    , Str "sagittis."
+    , Space
+    , Str "Ut"
+    , Space
+    , Str "rhoncus"
+    , Space
+    , Str "neque"
+    , Space
+    , Str "non"
+    , Space
+    , Str "est"
+    , Space
+    , Str "aliquet"
+    , Space
+    , Str "feugiat."
+    , Space
+    , Str "Nullam"
+    , Space
+    , Str "condimentum"
+    , Space
+    , Str "luctus"
+    , Space
+    , Str "congue."
+    ]
+, Para
+    [ Math
+        DisplayMath "E = \\sqrt{p^{2}c^{2} + m^{2}c^{4} = mc^{2}}"
+    ]
+, Para
+    [ Str "Phasellus"
+    , Space
+    , Str "ultricies"
+    , Space
+    , Str "nulla"
+    , Space
+    , Str "sed"
+    , Space
+    , Str "erat"
+    , Space
+    , Str "molestie"
+    , Space
+    , Str "mattis:"
+    , Space
+    , Math
+        InlineMath
+        "P\\left( \\left. \\ A \\right|B \\right) = \\frac{P\\left( \\left. \\ B \\right|A \\right)P(A)}{P(B)}"
+    , Space
+    , Str "."
+    , Space
+    , Str "In"
+    , Space
+    , Str "congue"
+    , Space
+    , Str "tortor"
+    , Space
+    , Str "id"
+    , Space
+    , Str "venenatis"
+    , Space
+    , Str "luctus."
+    , Space
+    , Str "Nulla"
+    , Space
+    , Str "a"
+    , Space
+    , Str "nulla"
+    , Space
+    , Str "vitae"
+    , Space
+    , Str "dolor"
+    , Space
+    , Str "porttitor"
+    , Space
+    , Str "porttitor"
+    , Space
+    , Str "quis"
+    , Space
+    , Str "sed"
+    , Space
+    , Str "urna."
+    , Space
+    , Str "Curabitur"
+    , Space
+    , Str "at"
+    , Space
+    , Str "nisi"
+    , Space
+    , Str "et"
+    , Space
+    , Str "eros"
+    , Space
+    , Str "viverra"
+    , Space
+    , Str "porta"
+    , Space
+    , Str "quis"
+    , Space
+    , Str "eget"
+    , Space
+    , Str "neque."
+    , Space
+    , Str "Donec"
+    , Space
+    , Str "at"
+    , Space
+    , Str "ante"
+    , Space
+    , Str "rhoncus,"
+    , Space
+    , Str "iaculis"
+    , Space
+    , Str "diam"
+    , Space
+    , Str "eget,"
+    , Space
+    , Str "egestas"
+    , Space
+    , Str "urna."
+    , Space
+    , Str "Sed"
+    , Space
+    , Str "turpis"
+    , Space
+    , Str "tortor,"
+    , Space
+    , Str "facilisis"
+    , Space
+    , Str "vel"
+    , Space
+    , Str "neque"
+    , Space
+    , Str "eget,"
+    , Space
+    , Str "placerat"
+    , Space
+    , Str "bibendum"
+    , Space
+    , Str "leo."
+    , Space
+    , Str "Mauris"
+    , Space
+    , Str "nec"
+    , Space
+    , Str "diam"
+    , Space
+    , Str "sed"
+    , Space
+    , Str "nisi"
+    , Space
+    , Str "cursus"
+    , Space
+    , Str "condimentum."
+    , Space
+    , Str "Suspendisse"
+    , Space
+    , Str "suscipit"
+    , Space
+    , Str "turpis"
+    , Space
+    , Str "eu"
+    , Space
+    , Str "magna"
+    , Space
+    , Str "fringilla,"
+    , Space
+    , Str "id"
+    , Space
+    , Str "cursus"
+    , Space
+    , Str "tortor"
+    , Space
+    , Str "dignissim."
+    , Space
+    , Str "Duis"
+    , Space
+    , Str "nisi"
+    , Space
+    , Str "lorem,"
+    , Space
+    , Str "facilisis"
+    , Space
+    , Str "id"
+    , Space
+    , Str "tincidunt"
+    , Space
+    , Str "ac,"
+    , Space
+    , Str "elementum"
+    , Space
+    , Str "quis"
+    , Space
+    , Str "risus"
+    , Space
+    , Str "Marcus"
+    , Space
+    , Str "Tullius"
+    , Space
+    , Str "Cicero"
+    , Space
+    , Cite
+        [ Citation
+            { citationId = "27676"
+            , citationPrefix = []
+            , citationSuffix = []
+            , citationMode = SuppressAuthor
+            , citationNoteNum = 3
+            , citationHash = 0
+            }
+        ]
+        [ Str "("
+        , Link ( "" , [] , [] ) [ Str "1998" ] ( "#ref-27676" , "" )
+        , Str ")"
+        ]
+    , Str "."
+    ]
+, Header
+    1
+    ( "lorem-ipsum" , [] , [] )
+    [ Str "Lorem" , Space , Str "ipsum" ]
+, Para
+    [ Str "Mauris"
+    , Space
+    , Str "suscipit"
+    , Space
+    , Str "mattis"
+    , Space
+    , Str "lacinia."
+    , Space
+    , Str "Donec"
+    , Space
+    , Str "a"
+    , Space
+    , Str "augue"
+    , Space
+    , Str "felis."
+    , Space
+    , Str "Fusce"
+    , Space
+    , Str "imperdiet"
+    , Space
+    , Str "rutrum"
+    , Space
+    , Str "nibh,"
+    , Space
+    , Str "non"
+    , Space
+    , Str "elementum"
+    , Space
+    , Str "urna"
+    , Space
+    , Str "malesuada"
+    , Space
+    , Str "eu."
+    , Space
+    , Str "Phasellus"
+    , Space
+    , Str "dolor"
+    , Space
+    , Str "mauris,"
+    , Space
+    , Str "molestie"
+    , Space
+    , Str "et"
+    , Space
+    , Str "augue"
+    , Space
+    , Str "a,"
+    , Space
+    , Str "luctus"
+    , Space
+    , Str "posuere"
+    , Space
+    , Str "quam."
+    , Space
+    , Str "Nulla"
+    , Space
+    , Str "ut"
+    , Space
+    , Str "quam"
+    , Space
+    , Str "velit."
+    , Space
+    , Str "Donec"
+    , Space
+    , Str "euismod,"
+    , Space
+    , Str "massa"
+    , Space
+    , Str "vitae"
+    , Space
+    , Str "tristique"
+    , Space
+    , Str "bibendum,"
+    , Space
+    , Str "metus"
+    , Space
+    , Str "lorem"
+    , Space
+    , Str "euismod"
+    , Space
+    , Str "lacus,"
+    , Space
+    , Str "id"
+    , Space
+    , Str "hendrerit"
+    , Space
+    , Str "enim"
+    , Space
+    , Str "nulla"
+    , Space
+    , Str "et"
+    , Space
+    , Str "lectus."
+    , Space
+    , Str "Cras"
+    , Space
+    , Str "sit"
+    , Space
+    , Str "amet"
+    , Space
+    , Str "eros"
+    , Space
+    , Str "feugiat"
+    , Space
+    , Str "nibh"
+    , Space
+    , Str "ultricies"
+    , Space
+    , Str "luctus"
+    , Space
+    , Str "at"
+    , Space
+    , Str "et"
+    , Space
+    , Str "nisl."
+    , Space
+    , Str "Nunc"
+    , Space
+    , Str "in"
+    , Space
+    , Str "tincidunt"
+    , Space
+    , Str "elit."
+    , Space
+    , Str "Maecenas"
+    , Space
+    , Str "sit"
+    , Space
+    , Str "amet"
+    , Space
+    , Str "sem"
+    , Space
+    , Str "et"
+    , Space
+    , Str "justo"
+    , Space
+    , Str "fermentum"
+    , Space
+    , Str "pharetra."
+    , Space
+    , Str "Duis"
+    , Space
+    , Str "venenatis"
+    , Space
+    , Str "aliquet"
+    , Space
+    , Str "arcu"
+    , Space
+    , Str "sed"
+    , Space
+    , Str "maximus."
+    , Space
+    , Str "Suspendisse"
+    , Space
+    , Str "venenatis"
+    , Space
+    , Str "justo"
+    , Space
+    , Str "sed"
+    , Space
+    , Str "ipsum"
+    , Space
+    , Str "volutpat"
+    , Space
+    , Str "dictum."
+    , Space
+    , Str "Duis"
+    , Space
+    , Str "dapibus,"
+    , Space
+    , Str "dui"
+    , Space
+    , Str "vel"
+    , Space
+    , Str "viverra"
+    , Space
+    , Str "semper,"
+    , Space
+    , Str "sapien"
+    , Space
+    , Str "metus"
+    , Space
+    , Str "placerat"
+    , Space
+    , Str "diam,"
+    , Space
+    , Str "non"
+    , Space
+    , Str "ornare"
+    , Space
+    , Str "dolor"
+    , Space
+    , Str "arcu"
+    , Space
+    , Str "quis"
+    , Space
+    , Str "massa."
+    , Space
+    , Str "Nam"
+    , Space
+    , Str "ac"
+    , Space
+    , Str "rhoncus"
+    , Space
+    , Str "nisi."
+    ]
+, CodeBlock
+    ( "FIG_01"
+    , [ "FIG" ]
+    , [ ( "title" , "Lorem ipsum example" )
+      , ( "note"
+        , "Wikipedia says: \8220Lorem ipsum is typically a corrupted version of De finibus bonorum et malorum, a 1st-century BC text by the Roman statesman and philosopher Cicero, with words altered, added, and removed to make it nonsensical and improper Latin. The first two words themselves are a truncation of dolorem ipsum.\8221"
+        )
+      , ( "source"
+        , "Marcus Tullius Cicero [{}{@27676}{, page 3 , 45 BCE}]{(1998, p. 3, 45 BCE)}."
+        )
+      , ( "fignum" , "1" )
+      , ( "path" , "./float/FIG_01.png" )
+      ]
+    )
+    ""
+, Para
+    [ Str "Etiam"
+    , Space
+    , Str "at"
+    , Space
+    , Str "maximus"
+    , Space
+    , Str "quam."
+    , Space
+    , Str "Nam"
+    , Space
+    , Str "rhoncus,"
+    , Space
+    , Str "odio"
+    , Space
+    , Str "eu"
+    , Space
+    , Str "hendrerit"
+    , Space
+    , Str "iaculis,"
+    , Space
+    , Str "nisi"
+    , Space
+    , Str "massa"
+    , Space
+    , Str "gravida"
+    , Space
+    , Str "ante,"
+    , Space
+    , Str "eget"
+    , Space
+    , Str "tempor"
+    , Space
+    , Str "ante"
+    , Space
+    , Str "libero"
+    , Space
+    , Str "eget"
+    , Space
+    , Str "nisi."
+    , Space
+    , Str "Donec"
+    , Space
+    , Str "fermentum"
+    , Space
+    , Str "diam"
+    , Space
+    , Str "tortor,"
+    , Space
+    , Str "ac"
+    , Space
+    , Str "tempor"
+    , Space
+    , Str "ex"
+    , Space
+    , Str "imperdiet"
+    , Space
+    , Str "tristique."
+    , Space
+    , Str "Nam"
+    , Space
+    , Str "placerat"
+    , Space
+    , Str "lacinia"
+    , Space
+    , Str "arcu,"
+    , Space
+    , Str "sit"
+    , Space
+    , Str "amet"
+    , Space
+    , Str "auctor"
+    , Space
+    , Str "orci"
+    , Space
+    , Str "interdum"
+    , Space
+    , Str "eu."
+    , Space
+    , Str "Maecenas"
+    , Space
+    , Str "sed"
+    , Space
+    , Str "tempus"
+    , Space
+    , Str "dui."
+    , Space
+    , Str "Nullam"
+    , Space
+    , Str "imperdiet,"
+    , Space
+    , Str "arcu"
+    , Space
+    , Str "eget"
+    , Space
+    , Str "finibus"
+    , Space
+    , Str "dignissim,"
+    , Space
+    , Str "sapien"
+    , Space
+    , Str "diam"
+    , Space
+    , Str "feugiat"
+    , Space
+    , Str "lorem,"
+    , Space
+    , Str "at"
+    , Space
+    , Str "mattis"
+    , Space
+    , Str "metus"
+    , Space
+    , Str "sem"
+    , Space
+    , Str "a"
+    , Space
+    , Str "libero."
+    , Space
+    , Str "Vestibulum"
+    , Space
+    , Str "vitae"
+    , Space
+    , Str "pretium"
+    , Space
+    , Str "risus."
+    ]
+, Header
+    2
+    ( "quis-autem-vel-eum-iure-reprehenderit" , [] , [] )
+    [ Str "Quis"
+    , Space
+    , Str "autem"
+    , Space
+    , Str "vel"
+    , Space
+    , Str "eum"
+    , Space
+    , Str "iure"
+    , Space
+    , Str "reprehenderit"
+    ]
+, Para
+    [ Str "Quis"
+    , Space
+    , Str "autem"
+    , Space
+    , Str "vel"
+    , Space
+    , Str "eum"
+    , Space
+    , Str "iure"
+    , Space
+    , Str "reprehenderit,"
+    , Space
+    , Str "qui"
+    , Space
+    , Str "in"
+    , Space
+    , Str "ea"
+    , Space
+    , Str "voluptate"
+    , Space
+    , Str "velit"
+    , Space
+    , Str "esse,"
+    , Space
+    , Str "quam"
+    , Space
+    , Str "nihil"
+    , Space
+    , Str "molestiae"
+    , Space
+    , Str "consequatur,"
+    , Space
+    , Str "vel"
+    , Space
+    , Str "illum,"
+    , Space
+    , Str "qui"
+    , Space
+    , Str "dolorem"
+    , Space
+    , Str "eum"
+    , Space
+    , Str "fugiat,"
+    , Space
+    , Str "quo"
+    , Space
+    , Str "voluptas"
+    , Space
+    , Str "nulla"
+    , Space
+    , Str "pariatur?"
+    , Space
+    , Str "At"
+    , Space
+    , Str "vero"
+    , Space
+    , Str "eos"
+    , Space
+    , Str "et"
+    , Space
+    , Str "accusamus"
+    , Space
+    , Str "et"
+    , Space
+    , Str "iusto"
+    , Space
+    , Str "odio"
+    , Space
+    , Str "dignissimos"
+    , Space
+    , Str "ducimus,"
+    , Space
+    , Str "qui"
+    , Space
+    , Str "blanditiis"
+    , Space
+    , Str "praesentium"
+    , Space
+    , Str "voluptatum"
+    , Space
+    , Str "deleniti"
+    , Space
+    , Str "atque"
+    , Space
+    , Str "corrupti,"
+    , Space
+    , Str "quos"
+    , Space
+    , Str "dolores"
+    , Space
+    , Str "et"
+    , Space
+    , Str "quas"
+    , Space
+    , Str "molestias"
+    , Space
+    , Str "excepturi"
+    , Space
+    , Str "sint,"
+    , Space
+    , Str "obcaecati"
+    , Space
+    , Str "cupiditate"
+    , Space
+    , Str "non"
+    , Space
+    , Str "provident,"
+    , Space
+    , Str "similique"
+    , Space
+    , Str "sunt"
+    , Space
+    , Str "in"
+    , Space
+    , Str "culpa,"
+    , Space
+    , Str "qui"
+    , Space
+    , Str "officia"
+    , Space
+    , Str "deserunt"
+    , Space
+    , Str "mollitia"
+    , Space
+    , Str "animi,"
+    , Space
+    , Str "id"
+    , Space
+    , Str "est"
+    , Space
+    , Str "laborum"
+    , Space
+    , Str "et"
+    , Space
+    , Str "dolorum"
+    , Space
+    , Str "fuga"
+    , Space
+    , Str "("
+    , Link
+        ( "" , [] , [] )
+        [ Str "Descriptio" , Space , Str "2" ]
+        ( "#FIG_02" , "" )
+    , Str ")."
+    ]
+, CodeBlock
+    ( "FIG_02"
+    , [ "FIG" ]
+    , [ ( "title"
+        , "Cicero's statue in the Capitoline Museums in Rome."
+        )
+      , ( "note" , "" )
+      , ( "source" , "Wikipedia (\8220Ciceron\8221)." )
+      , ( "fignum" , "2" )
+      , ( "path" , "./float/FIG_02.jpg" )
+      ]
+    )
+    ""
+, Para
+    [ Str "Fusce"
+    , Space
+    , Str "in"
+    , Space
+    , Str "nisl"
+    , Space
+    , Str "ut"
+    , Space
+    , Str "velit"
+    , Space
+    , Str "ornare"
+    , Space
+    , Str "malesuada."
+    , Space
+    , Str "Etiam"
+    , Space
+    , Str "quis"
+    , Space
+    , Str "mauris"
+    , Space
+    , Str "vitae"
+    , Space
+    , Str "ligula"
+    , Space
+    , Str "pharetra"
+    , Space
+    , Str "condimentum"
+    , Space
+    , Str "ac"
+    , Space
+    , Str "ac"
+    , Space
+    , Str "orci."
+    , Space
+    , Str "Curabitur"
+    , Space
+    , Str "aliquet"
+    , Space
+    , Str "justo"
+    , Space
+    , Str "nec"
+    , Space
+    , Str "quam"
+    , Space
+    , Str "posuere"
+    , Space
+    , Str "consectetur."
+    , Space
+    , Str "Phasellus"
+    , Space
+    , Str "tincidunt"
+    , Space
+    , Str "rutrum"
+    , Space
+    , Str "lectus,"
+    , Space
+    , Str "eget"
+    , Space
+    , Str "viverra"
+    , Space
+    , Str "leo"
+    , Space
+    , Str "imperdiet"
+    , Space
+    , Str "sed."
+    , Space
+    , Str "Aliquam"
+    , Space
+    , Str "vitae"
+    , Space
+    , Str "luctus"
+    , Space
+    , Str "mi."
+    , Space
+    , Str "Maecenas"
+    , Space
+    , Str "a"
+    , Space
+    , Str "nulla"
+    , Space
+    , Str "elementum"
+    , Space
+    , Str "ipsum"
+    , Space
+    , Str "consequat"
+    , Space
+    , Str "scelerisque."
+    , Space
+    , Str "Sed"
+    , Space
+    , Str "in"
+    , Space
+    , Str "mi"
+    , Space
+    , Str "pretium,"
+    , Space
+    , Str "pharetra"
+    , Space
+    , Str "odio"
+    , Space
+    , Str "ac,"
+    , Space
+    , Str "venenatis"
+    , Space
+    , Str "justo."
+    , Space
+    , Str "Proin"
+    , Space
+    , Str "hendrerit"
+    , Space
+    , Str "mattis"
+    , Space
+    , Str "nisl,"
+    , Space
+    , Str "eu"
+    , Space
+    , Str "blandit"
+    , Space
+    , Str "libero"
+    , Space
+    , Str "cursus"
+    , Space
+    , Str "quis."
+    , Space
+    , Str "Donec"
+    , Space
+    , Str "maximus"
+    , Space
+    , Str "volutpat"
+    , Space
+    , Str "arcu,"
+    , Space
+    , Str "quis"
+    , Space
+    , Str "laoreet"
+    , Space
+    , Str "purus"
+    , Space
+    , Str "mollis"
+    , Space
+    , Str "vel."
+    ]
+, Header
+    2
+    ( "praesent-sollicitudin" , [] , [] )
+    [ Str "Praesent" , Space , Str "sollicitudin" ]
+, Para
+    [ Str "Praesent"
+    , Space
+    , Str "sollicitudin"
+    , Space
+    , Str "lectus"
+    , Space
+    , Str "at"
+    , Space
+    , Str "eros"
+    , Space
+    , Str "rutrum"
+    , Space
+    , Str "aliquet."
+    , Space
+    , Str "Aenean"
+    , Space
+    , Str "tempus"
+    , Space
+    , Str "ante"
+    , Space
+    , Str "a"
+    , Space
+    , Str "fermentum"
+    , Space
+    , Str "suscipit."
+    , Space
+    , Str "Integer"
+    , Space
+    , Str "aliquet"
+    , Space
+    , Str "diam"
+    , Space
+    , Str "id"
+    , Space
+    , Str "elit"
+    , Space
+    , Str "pharetra,"
+    , Space
+    , Str "nec"
+    , Space
+    , Str "viverra"
+    , Space
+    , Str "ante"
+    , Space
+    , Str "faucibus."
+    , Space
+    , Str "Nulla"
+    , Space
+    , Str "sit"
+    , Space
+    , Str "amet"
+    , Space
+    , Str "turpis"
+    , Space
+    , Str "enim."
+    , Space
+    , Str "Vestibulum"
+    , Space
+    , Str "et"
+    , Space
+    , Str "pulvinar"
+    , Space
+    , Str "odio."
+    , Space
+    , Str "Vestibulum"
+    , Space
+    , Str "euismod"
+    , Space
+    , Str "ante"
+    , Space
+    , Str "id"
+    , Space
+    , Str "placerat"
+    , Space
+    , Str "varius."
+    , Space
+    , Str "Integer"
+    , Space
+    , Str "ac"
+    , Space
+    , Str "lacus"
+    , Space
+    , Str "nec"
+    , Space
+    , Str "felis"
+    , Space
+    , Str "sagittis"
+    , Space
+    , Str "elementum."
+    , Space
+    , Str "Vestibulum"
+    , Space
+    , Str "arcu"
+    , Space
+    , Str "ipsum,"
+    , Space
+    , Str "eleifend"
+    , Space
+    , Str "eu"
+    , Space
+    , Str "eleifend"
+    , Space
+    , Str "eu,"
+    , Space
+    , Str "vestibulum"
+    , Space
+    , Str "in"
+    , Space
+    , Str "diam."
+    , Space
+    , Str "Nunc"
+    , Space
+    , Str "interdum"
+    , Space
+    , Str "velit"
+    , Space
+    , Str "non"
+    , Space
+    , Str "tellus"
+    , Space
+    , Str "hendrerit"
+    , Space
+    , Str "vehicula."
+    , Space
+    , Str "Aliquam"
+    , Space
+    , Str "sit"
+    , Space
+    , Str "amet"
+    , Space
+    , Str "justo"
+    , Space
+    , Str "ullamcorper"
+    , Space
+    , Str "leo"
+    , Space
+    , Str "tempor"
+    , Space
+    , Str "vulputate."
+    , Space
+    , Str "Donec"
+    , Space
+    , Str "ultricies"
+    , Space
+    , Str "posuere"
+    , Space
+    , Str "odio,"
+    , Space
+    , Str "ac"
+    , Space
+    , Str "cursus"
+    , Space
+    , Str "odio"
+    , Space
+    , Str "mollis"
+    , Space
+    , Str "vel."
+    , Space
+    , Str "Etiam"
+    , Space
+    , Str "nec"
+    , Space
+    , Str "gravida"
+    , Space
+    , Str "sapien."
+    ]
+, Para
+    [ Str "Sed"
+    , Space
+    , Str "condimentum"
+    , Space
+    , Str "diam"
+    , Space
+    , Str "orci,"
+    , Space
+    , Str "eget"
+    , Space
+    , Str "condimentum"
+    , Space
+    , Str "ipsum"
+    , Space
+    , Str "convallis"
+    , Space
+    , Str "quis."
+    , Space
+    , Str "Sed"
+    , Space
+    , Str "ut"
+    , Space
+    , Str "perspiciatis,"
+    , Space
+    , Str "unde"
+    , Space
+    , Str "omnis"
+    , Space
+    , Str "iste"
+    , Space
+    , Str "natus"
+    , Space
+    , Str "error"
+    , Space
+    , Str "sit"
+    , Space
+    , Str "voluptatem"
+    , Space
+    , Str "accusantium"
+    , Space
+    , Str "doloremque"
+    , Space
+    , Str "laudantium,"
+    , Space
+    , Str "totam"
+    , Space
+    , Str "rem"
+    , Space
+    , Str "aperiam"
+    , Space
+    , Str "eaque"
+    , Space
+    , Str "ipsa"
+    , Space
+    , Link
+        ( "" , [] , [] )
+        [ Str "Tabula" , Space , Str "1" ]
+        ( "#TAB_01" , "" )
+    , Str ","
+    , Space
+    , Str "quae"
+    , Space
+    , Str "ab"
+    , Space
+    , Str "illo"
+    , Space
+    , Str "inventore"
+    , Space
+    , Str "veritatis"
+    , Space
+    , Str "et"
+    , Space
+    , Str "quasi"
+    , Space
+    , Str "architecto"
+    , Space
+    , Str "beatae"
+    , Space
+    , Str "vitae"
+    , Space
+    , Str "dicta"
+    , Space
+    , Str "sunt,"
+    , Space
+    , Str "explicabo."
+    ]
+, CodeBlock
+    ( "TAB_01"
+    , [ "TAB" ]
+    , [ ( "title"
+        , "Frequency of occurrence of letters in common English and \"Lorem Ipsum\"."
+        )
+      , ( "note"
+        , "The order of the letter in the frequency distribution is placed in brackets."
+        )
+      , ( "source"
+        , "Own elaboration based on https://rpubs.com/kamerlingh/87951"
+        )
+      , ( "tabnum" , "1" )
+      ]
+    )
+    ""
+, Header
+    1
+    ( "praesent-id-nunc-felis" , [] , [] )
+    [ Str "Praesent"
+    , Space
+    , Str "id"
+    , Space
+    , Str "nunc"
+    , Space
+    , Str "felis"
+    ]
+, Para
+    [ Str "Praesent"
+    , Space
+    , Str "id"
+    , Space
+    , Str "nunc"
+    , Space
+    , Str "felis."
+    , Space
+    , Str "Aenean"
+    , Space
+    , Str "rutrum"
+    , Space
+    , Str "quam"
+    , Space
+    , Str "quis"
+    , Space
+    , Str "leo"
+    , Space
+    , Str "molestie,"
+    , Space
+    , Str "feugiat"
+    , Space
+    , Str "luctus"
+    , Space
+    , Str "arcu"
+    , Space
+    , Str "faucibus."
+    , Space
+    , Str "Lorem"
+    , Space
+    , Str "ipsum"
+    , Space
+    , Str "dolor"
+    , Space
+    , Str "sit"
+    , Space
+    , Str "amet,"
+    , Space
+    , Str "consectetur"
+    , Space
+    , Str "adipiscing"
+    , Space
+    , Str "elit."
+    , Space
+    , Str "Nullam"
+    , Space
+    , Str "mollis"
+    , Space
+    , Str "bibendum"
+    , Space
+    , Str "justo"
+    , Space
+    , Str "consequat"
+    , Space
+    , Str "pharetra."
+    , Space
+    , Str "Mauris"
+    , Space
+    , Str "ornare"
+    , Space
+    , Str "eget"
+    , Space
+    , Str "erat"
+    , Space
+    , Str "eget"
+    , Space
+    , Str "varius."
+    , Space
+    , Str "Phasellus"
+    , Space
+    , Str "lacinia"
+    , Space
+    , Str "congue"
+    , Space
+    , Str "justo."
+    , Space
+    , Str "Sed"
+    , Space
+    , Str "malesuada"
+    , Space
+    , Str "et"
+    , Space
+    , Str "odio"
+    , Space
+    , Str "eget"
+    , Space
+    , Str "sodales."
+    , Space
+    , Str "Etiam"
+    , Space
+    , Str "euismod"
+    , Space
+    , Str "tellus"
+    , Space
+    , Str "orci,"
+    , Space
+    , Str "lacinia"
+    , Space
+    , Str "consequat"
+    , Space
+    , Str "massa"
+    , Space
+    , Str "hendrerit"
+    , Space
+    , Str "elementum."
+    , Space
+    , Str "Praesent"
+    , Space
+    , Str "dolor"
+    , Space
+    , Str "lacus,"
+    , Space
+    , Str "varius"
+    , Space
+    , Str "quis"
+    , Space
+    , Str "pharetra"
+    , Space
+    , Str "ut,"
+    , Space
+    , Str "lobortis"
+    , Space
+    , Str "in"
+    , Space
+    , Str "massa."
+    , Space
+    , Str "Duis"
+    , Space
+    , Str "sit"
+    , Space
+    , Str "amet"
+    , Space
+    , Str "nunc"
+    , Space
+    , Str "ac"
+    , Space
+    , Str "nulla"
+    , Space
+    , Str "convallis"
+    , Space
+    , Str "viverra."
+    , Space
+    , Str "Duis"
+    , Space
+    , Str "fermentum"
+    , Space
+    , Str "justo"
+    , Space
+    , Str "vitae"
+    , Space
+    , Str "erat"
+    , Space
+    , Str "condimentum"
+    , Space
+    , Str "convallis."
+    , Space
+    , Str "Nam"
+    , Space
+    , Str "elementum"
+    , Space
+    , Str "orci"
+    , Space
+    , Str "vel"
+    , Space
+    , Str "lectus"
+    , Space
+    , Str "pulvinar,"
+    , Space
+    , Str "non"
+    , Space
+    , Str "mollis"
+    , Space
+    , Str "erat"
+    , Space
+    , Str "dignissim."
+    , Space
+    , Str "Fusce"
+    , Space
+    , Str "volutpat"
+    , Space
+    , Str "auctor"
+    , Space
+    , Str "libero"
+    , Space
+    , Str "quis"
+    , Space
+    , Str "semper."
+    , Space
+    , Str "Vivamus"
+    , Space
+    , Str "quam"
+    , Space
+    , Str "lorem,"
+    , Space
+    , Str "lobortis"
+    , Space
+    , Str "eget"
+    , Space
+    , Str "porta"
+    , Space
+    , Str "eget,"
+    , Space
+    , Str "volutpat"
+    , Space
+    , Str "vitae"
+    , Space
+    , Str "nibh."
+    ]
+, Para
+    [ Str "Nisi"
+    , Space
+    , Str "porta"
+    , Space
+    , Str "lorem"
+    , Space
+    , Str "mollis"
+    , Space
+    , Str "aliquam"
+    , Space
+    , Str "ut"
+    , Space
+    , Str "porttitor"
+    , Space
+    , Str "leo"
+    , Space
+    , Str "a"
+    , Space
+    , Str "diam."
+    ]
+, Div
+    ( "Credit" , [ "Paratext" ] , [] )
+    [ Para
+        [ Strong [ Str "Cicero:" ]
+        , Space
+        , Str "Conceptualizaci\243n"
+        , Space
+        , Str "(Conceptualization);"
+        , Space
+        , Str "Curaci\243n"
+        , Space
+        , Str "de"
+        , Space
+        , Str "datos"
+        , Space
+        , Str "(Data"
+        , Space
+        , Str "curation);"
+        , Space
+        , Str "An\225lisis"
+        , Space
+        , Str "formal"
+        , Space
+        , Str "(Formal"
+        , Space
+        , Str "Analysis);"
+        , Space
+        , Str "Investigaci\243n"
+        , Space
+        , Str "(Investigation);"
+        , Space
+        , Str "Metodolog\237a"
+        , Space
+        , Str "(Methodology);"
+        , Space
+        , Str "Administraci\243n"
+        , Space
+        , Str "de"
+        , Space
+        , Str "proyecto"
+        , Space
+        , Str "(Project"
+        , Space
+        , Str "administration);"
+        , Space
+        , Str "Recursos"
+        , Space
+        , Str "(Resources);"
+        , Space
+        , Str "Redacci\243n"
+        , Space
+        , Str "-"
+        , Space
+        , Str "preparaci\243n"
+        , Space
+        , Str "del"
+        , Space
+        , Str "borrador"
+        , Space
+        , Str "original"
+        , Space
+        , Str "(Writing"
+        , Space
+        , Str "\8211"
+        , Space
+        , Str "original"
+        , Space
+        , Str "draft);"
+        , Space
+        , Str "Redacci\243n"
+        , Space
+        , Str "-"
+        , Space
+        , Str "revisi\243n"
+        , Space
+        , Str "y"
+        , Space
+        , Str "edici\243n"
+        , Space
+        , Str "(Writing"
+        , Space
+        , Str "\8211"
+        , Space
+        , Str "review"
+        , Space
+        , Str "&"
+        , Space
+        , Str "editing)."
+        ]
+    ]
+, Div
+    ( "Data"
+    , [ "Paratext" ]
+    , [ ( "title" , "Disponibilidad de datos" ) ]
+    )
+    [ Para
+        [ Str "Declaraci\243n"
+        , Space
+        , Str "sobre"
+        , Space
+        , Str "la"
+        , Space
+        , Str "disponibilidad"
+        , Space
+        , Str "de"
+        , Space
+        , Str "datos."
+        ]
+    ]
+, Div
+    ( "Funding"
+    , [ "Paratext" ]
+    , [ ( "title" , "Declaraci\243n de financiamiento" ) ]
+    )
+    [ Para
+        [ Str "Haec"
+        , Space
+        , Str "investigatio"
+        , Space
+        , Str "independenter"
+        , Space
+        , Str "funditur."
+        ]
+    ]
+, Div
+    ( "COI"
+    , [ "Paratext" ]
+    , [ ( "title"
+        , "Declaraci\243n de conflictos de intereses"
+        )
+      ]
+    )
+    [ Para
+        [ Str "Nulla"
+        , Space
+        , Str "certamina"
+        , Space
+        , Str "interest."
+        ]
+    ]
+, Div
+    ( "Ack"
+    , [ "Paratext" ]
+    , [ ( "title" , "Agradecimientos" ) ]
+    )
+    [ Para
+        [ Str "Porta"
+        , Space
+        , Str "phasellus"
+        , Space
+        , Str "natoque"
+        , Space
+        , Str "fusce"
+        , Space
+        , Str "tempus"
+        , Space
+        , Str "aptent"
+        , Space
+        , Str "sem"
+        , Space
+        , Str "fames,"
+        , Space
+        , Str "mattis"
+        , Space
+        , Str "suspendisse"
+        , Space
+        , Str "inceptos"
+        , Space
+        , Str "ligula"
+        , Space
+        , Str "accumsan"
+        , Space
+        , Str "taciti."
+        ]
+    ]
+, Header 1 ( "references" , [] , [] ) [ Str "References" ]
+, Div
+    ( "refs"
+    , [ "references" , "csl-bib-body" , "hanging-indent" ]
+    , [ ( "entry-spacing" , "0" ) ]
+    )
+    [ Div
+        ( "ref-27676" , [ "csl-entry" ] , [] )
+        [ Para
+            [ Str "Cicero,"
+            , Space
+            , Str "Marcus"
+            , Space
+            , Str "Tullius."
+            , Space
+            , Str "1998."
+            , Space
+            , Emph
+                [ Str "Cicero"
+                , Space
+                , Str "De"
+                , Space
+                , Str "Finibus"
+                , Space
+                , Str "Bonorum"
+                , Space
+                , Str "Et"
+                , Space
+                , Str "Malorum"
+                ]
+            , Str "."
+            , Space
+            , Str "Clarendon"
+            , Space
+            , Str "Press."
+            ]
+        ]
+    ]
+, Div
+    ( "apps" , [ "Paratext" ] , [] )
+    [ Div
+        ( "" , [ "app" ] , [] )
+        [ Header
+            1
+            ( "appendix-a-some-clarification" , [] , [] )
+            [ Str "Appendix"
+            , Space
+            , Str "A:"
+            , Space
+            , Str "Some"
+            , Space
+            , Str "clarification"
+            ]
+        , Para
+            [ Str "Quis"
+            , Space
+            , Str "autem"
+            , Space
+            , Str "vel"
+            , Space
+            , Str "eum"
+            , Space
+            , Str "iure"
+            , Space
+            , Str "reprehenderit."
+            ]
+        ]
+    , Div
+        ( "" , [ "app" ] , [] )
+        [ Header
+            1
+            ( "appendix-b-another-thing" , [] , [] )
+            [ Str "Appendix"
+            , Space
+            , Str "B:"
+            , Space
+            , Str "Another"
+            , Space
+            , Str "thing"
+            ]
+        , Para
+            [ Str "Maristella"
+            , Space
+            , Str "Igraine"
+            , Space
+            , Str "\8211"
+            , Space
+            , Str "NGO"
+            , Space
+            , Str "1,"
+            , Space
+            , Str "24/04/2014."
+            ]
+        , Para
+            [ Str "Hiba"
+            , Space
+            , Str "Dubgall"
+            , Space
+            , Str "\8211"
+            , Space
+            , Str "NGO"
+            , Space
+            , Str "2,"
+            , Space
+            , Str "17/4/2014."
+            ]
+        , Para
+            [ Str "Adebola"
+            , Space
+            , Str "Ana\237s"
+            , Space
+            , Str "\8211"
+            , Space
+            , Str "NGO"
+            , Space
+            , Str "3,"
+            , Space
+            , Str "7/5/2014."
+            ]
+        , Para
+            [ Str "Elias"
+            , Space
+            , Str "Audley"
+            , Space
+            , Str "\8211"
+            , Space
+            , Str "Government,"
+            , Space
+            , Str "4/5/2014."
+            ]
+        , Para
+            [ Str "Clitus"
+            , Space
+            , Str "Laurus"
+            , Space
+            , Str "\8211"
+            , Space
+            , Str "NGO"
+            , Space
+            , Str "3,"
+            , Space
+            , Str "16/04/2016."
+            ]
+        , Para
+            [ Str "Santiago"
+            , Space
+            , Str "Rehoboam"
+            , Space
+            , Str "\8211"
+            , Space
+            , Str "Government,"
+            , Space
+            , Str "21/09/2016."
+            ]
+        , Para
+            [ Str "Ana"
+            , Space
+            , Str "Mathildis,"
+            , Space
+            , Str "NGO"
+            , Space
+            , Str "1,"
+            , Space
+            , Str "19/03/2020."
+            ]
+        ]
+    ]
+]

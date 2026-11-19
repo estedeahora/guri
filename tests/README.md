@@ -77,7 +77,7 @@ Cada ejecución tiene su carpeta en `tests/golden/runs/`:
 - `generation.log`: llamada y mensajes del flujo real de guri.
 - `report.md`: tabla de resultados; `run.yaml`: función ejecutada, argumentos, resultado por artículo, versiones y huellas de código/configuración/entradas/productos.
 
-La referencia está en `tests/golden/reference/` y su estado en `reference.yaml`. Detecta archivos modificados, faltantes y nuevos. Exige MD, TeX, HTML y JATS de cada artículo y los Markdown de sus anexos: **14 productos** en los casos actuales. Un error de conversión impide aprobar esa ejecución.
+La referencia está en `tests/golden/reference/` y su estado en `reference.yaml`. Detecta archivos modificados, faltantes y nuevos. Exige Markdown, TeX, HTML, JATS y AST nativo de cada artículo, el XML Crossref de los artículos con DOI y el Markdown de sus anexos. La edición de ejemplo suma **20 productos**. Un error de conversión impide aprobar esa ejecución.
 
 La única entrada de generación es la función pública del paquete, cargado desde este proyecto:
 
@@ -94,7 +94,7 @@ guri::guri_outputs(
 
 La prueba prepara la copia y deja que guri seleccione y procese los artículos con sus comprobaciones, CRediT, metadatos, filtros, plantillas, anexos, compilación PDF y organización final. No sustituye conversores ni llama directamente a Pandoc para convertir. La selección de la versión exacta queda a cargo de `guri_outputs()`, igual que en el flujo editorial.
 
-Exige que `guri_outputs()` informe éxito para todos los artículos y que existan sus PDF. Los PDF se conservan en la copia generada; por ahora se comparan únicamente los 14 productos textuales. Las comprobaciones del XML se describen en [Validación de JATS](#validación-de-jats). También se generan Crossref, bibliografía y AST, aún sin compararlos.
+Exige que `guri_outputs()` informe éxito para todos los artículos y que existan sus PDF. Los PDF y la bibliografía quedan en la copia generada. Se comprueba que el XML de Crossref se pueda leer y que su raíz sea `doi_batch`. La validación del esquema de Crossref se sigue en GURI_0005. Para JATS se puede habilitar la [validación con XSD](#validación-de-jats).
 
 Códigos del comando: `0` coincide con referencia aprobada; `1` hay diferencias; `2` la referencia está pendiente de aprobación; `3` error o generación incompleta. En R se devuelve ese código en `resultado$status`, sin cerrar la sesión.
 
@@ -138,7 +138,8 @@ El comparador tolera solamente estas diferencias:
 
 - BOM inicial y finales de línea CRLF/LF.
 - Ruta técnica `config_path` en el YAML de cabecera de Markdown.
-- Orden de atributos clave-valor en los bloques Markdown de figuras y tablas que genera guri. Se comparan las claves, sus valores, el ID y las clases. Los atributos duplicados se conservan en su orden original.
+- Orden de atributos clave-valor de las figuras y tablas generadas por guri en Markdown y AST. Se comparan las claves, los valores, el ID y las clases. Los atributos duplicados se conservan en su orden original.
+- En Crossref, el valor numérico de `timestamp` y el sufijo temporal de `doi_batch_id`.
 - Números de versión en los campos del generador. En Markdown se reconoce `GURI_VERSION` en la cabecera. En HTML, el metadato `generator` y los créditos generados. En LaTeX, `pdfcreator`. En JATS, el metadato `Conversion Vendor` de guri.
 
 Una cita nueva o eliminada, un título distinto, un cambio de ruta de imagen o una versión mencionada en el texto del artículo son cambios de contenido. Cualquiera de ellos produce una diferencia y, con una referencia aprobada, el comando sale con código `1`.

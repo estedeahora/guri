@@ -1,0 +1,4129 @@
+[ Header
+    1
+    ( "descripci\243n-general-de-la-propuesta-heading-1"
+    , []
+    , []
+    )
+    [ Str "Descripci\243n"
+    , Space
+    , Str "general"
+    , Space
+    , Str "de"
+    , Space
+    , Str "la"
+    , Space
+    , Str "propuesta"
+    , Space
+    , Str "(Heading"
+    , Space
+    , Str "1)"
+    ]
+, Para
+    [ Str "La"
+    , Space
+    , Str "herramienta"
+    , Space
+    , Str "~!gur\237_"
+    , Space
+    , Cite
+        [ Citation
+            { citationId = "29011"
+            , citationPrefix = []
+            , citationSuffix = []
+            , citationMode = NormalCitation
+            , citationNoteNum = 1
+            , citationHash = 0
+            }
+        ]
+        [ Str "("
+        , Link
+            ( "" , [] , [] )
+            [ Str "Serrati" , Space , Str "2024" ]
+            ( "#ref-29011" , "" )
+        , Str ")"
+        ]
+    , Space
+    , Str "es"
+    , Space
+    , Str "una"
+    , Space
+    , Str "propuesta"
+    , Space
+    , Str "que"
+    , Space
+    , Str "facilita"
+    , Space
+    , Str "la"
+    , Space
+    , Str "etapa"
+    , Space
+    , Str "de"
+    , Space
+    , Str "producci\243n"
+    , Space
+    , Str "editorial"
+    , Space
+    , Str "de"
+    , Space
+    , Str "revistas"
+    , Space
+    , Str "cient\237ficas,"
+    , Space
+    , Str "mediante"
+    , Space
+    , Str "la"
+    , Space
+    , Str "generaci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "documentos"
+    , Space
+    , Str "finales"
+    , Space
+    , Str "a"
+    , Space
+    , Str "partir"
+    , Space
+    , Str "de"
+    , Space
+    , Str "documentos"
+    , Space
+    , Str "obtenidos"
+    , Space
+    , Str "en"
+    , Space
+    , Str "la"
+    , Space
+    , Str "etapa"
+    , Space
+    , Str "de"
+    , Space
+    , Str "'correcci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "pruebas'"
+    , Space
+    , Str "en"
+    , Space
+    , Str "formato"
+    , Space
+    , Str "`docx`."
+    , Space
+    , Str "La"
+    , Space
+    , Str "propuesta"
+    , Space
+    , Str "busca"
+    , Space
+    , Str "resolver"
+    , Space
+    , Str "las"
+    , Space
+    , Str "dificultades"
+    , Space
+    , Str "que"
+    , Space
+    , Str "atraviesan"
+    , Space
+    , Str "algunas"
+    , Space
+    , Str "revistas"
+    , Space
+    , Str "acad\233micas"
+    , Space
+    , Str "de"
+    , Space
+    , Str "acceso"
+    , Space
+    , Str "diamante"
+    , Space
+    , Str "para"
+    , Space
+    , Str "la"
+    , Space
+    , Str "generaci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "documentos"
+    , Space
+    , Str "finales"
+    , Space
+    , Str "en"
+    , Space
+    , Str "diferentes"
+    , Space
+    , Str "formatos"
+    , Space
+    , Str "de"
+    , Space
+    , Str "forma"
+    , Space
+    , Str "consistente,"
+    , Space
+    , Str "evitando"
+    , Space
+    , Str "procesos"
+    , Space
+    , Str "duplicados"
+    , Space
+    , Str "y"
+    , Space
+    , Str "altos"
+    , Space
+    , Str "costos"
+    , Space
+    , Str "editoriales."
+    , Space
+    , Str "Adem\225s,"
+    , Space
+    , Str "toma"
+    , Space
+    , Str "en"
+    , Space
+    , Str "cuenta"
+    , Space
+    , Str "que"
+    , Space
+    , Str "muchas"
+    , Space
+    , Str "revistas"
+    , Space
+    , Str "cient\237ficas"
+    , Space
+    , Str "utilizan"
+    , Space
+    , Str "como"
+    , Space
+    , Str "base"
+    , Space
+    , Str "de"
+    , Space
+    , Str "sus"
+    , Space
+    , Str "flujos"
+    , Space
+    , Str "de"
+    , Space
+    , Str "trabajos"
+    , Space
+    , Str "documentos"
+    , Space
+    , Str "`docx`."
+    ]
+, CodeBlock
+    ( "FIG_01"
+    , [ "FIG" ]
+    , [ ( "note" , "" )
+      , ( "source"
+        , "Elaboraci\243n propia (ver https://github.com/estedeahora/guri)."
+        )
+      , ( "title" , "Esquema general de gur\237" )
+      , ( "fignum" , "1" )
+      , ( "path" , "./float/FIG_01.png" )
+      ]
+    )
+    ""
+, Para
+    [ Str "La"
+    , Space
+    , Str "propuesta"
+    , Space
+    , Str "propone"
+    , Space
+    , Str "esquematizar"
+    , Space
+    , Str "y"
+    , Space
+    , Str "separar"
+    , Space
+    , Str "los"
+    , Space
+    , Str "principales"
+    , Space
+    , Str "elementos"
+    , Space
+    , Str "que"
+    , Space
+    , Str "componen"
+    , Space
+    , Str "un"
+    , Space
+    , Str "art\237culo"
+    , Space
+    , Str "cient\237fico."
+    , Space
+    , Str "Para"
+    , Space
+    , Str "ello,"
+    , Space
+    , Str "para"
+    , Space
+    , Str "cada"
+    , Space
+    , Str "art\237culo,"
+    , Space
+    , Str "se"
+    , Space
+    , Str "debe"
+    , Space
+    , Str "generar"
+    , Space
+    , Str "un"
+    , Space
+    , Str "archivo"
+    , Space
+    , Str "`docx`"
+    , Space
+    , Str "(generado"
+    , Space
+    , Str "mediante"
+    , Space
+    , Str "una"
+    , Space
+    , Str "plantilla"
+    , Space
+    , Str "predefinida"
+    , Space
+    , Str "y"
+    , Space
+    , Str "con"
+    , Space
+    , Str "las"
+    , Space
+    , Str "citas"
+    , Space
+    , Str "identificadas"
+    , Space
+    , Str "con"
+    , Space
+    , Str "Zotero)"
+    , Space
+    , Str "y"
+    , Space
+    , Str "un"
+    , Space
+    , Str "archivo"
+    , Space
+    , Str "`yaml`"
+    , Space
+    , Str "con"
+    , Space
+    , Str "los"
+    , Space
+    , Str "metadatos"
+    , Space
+    , Str "del"
+    , Space
+    , Str "art\237culo."
+    , Space
+    , Str "Opcionalmente,"
+    , Space
+    , Str "puede"
+    , Space
+    , Str "brindarse"
+    , Space
+    , Str "otros"
+    , Space
+    , Str "archivos"
+    , Space
+    , Str "con"
+    , Space
+    , Str "informaci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "la"
+    , Space
+    , Str "taxonom\237a"
+    , Space
+    , Str "CRediT"
+    , Space
+    , Str "("
+    , Link
+        ( "" , [ "uri" ] , [] )
+        [ Str "https://credit.niso.org/" ]
+        ( "https://credit.niso.org/" , "" )
+    , Str "),"
+    , Space
+    , Str "elementos"
+    , Space
+    , Str "flotantes"
+    , Space
+    , Str "(figuras"
+    , Space
+    , Str "y"
+    , Space
+    , Str "tablas)"
+    , Space
+    , Str "y"
+    , Space
+    , Str "ap\233ndices."
+    , Space
+    , Str "A"
+    , Space
+    , Str "partir"
+    , Space
+    , Str "de"
+    , Space
+    , Str "estos"
+    , Space
+    , Str "archivos"
+    , Space
+    , Str "iniciales"
+    , Space
+    , Str "se"
+    , Space
+    , Str "genera"
+    , Space
+    , Str "un"
+    , Space
+    , Str "archivo"
+    , Space
+    , Str "intermedio"
+    , Space
+    , Str "`markdown`,"
+    , Space
+    , Str "que"
+    , Space
+    , Str "se"
+    , Space
+    , Str "utiliza"
+    , Space
+    , Str "para"
+    , Space
+    , Str "generar"
+    , Space
+    , Str "los"
+    , Space
+    , Str "documentos"
+    , Space
+    , Str "finales"
+    , Space
+    , Str "(en"
+    , Space
+    , Str "formato"
+    , Space
+    , Str "`pdf`,"
+    , Space
+    , Str "`html`"
+    , Space
+    , Str "y"
+    , Space
+    , Str "`xml`)."
+    , Space
+    , Str "Por"
+    , Space
+    , Str "su"
+    , Space
+    , Str "dise\241o"
+    , Space
+    , Str "la"
+    , Space
+    , Str "propuesta"
+    , Space
+    , Str "permite"
+    , Space
+    , Str "una"
+    , Space
+    , Str "fuerte"
+    , Space
+    , Str "adaptaci\243n"
+    , Space
+    , Str "y"
+    , Space
+    , Str "personalizaci\243n"
+    , Space
+    , Str "para"
+    , Space
+    , Str "que"
+    , Space
+    , Str "pueda"
+    , Space
+    , Str "ser"
+    , Space
+    , Str "adaptado"
+    , Space
+    , Str "a"
+    , Space
+    , Str "las"
+    , Space
+    , Str "particularidades"
+    , Space
+    , Str "y"
+    , Space
+    , Str "est\233tica"
+    , Space
+    , Str "de"
+    , Space
+    , Str "cada"
+    , Space
+    , Str "revista."
+    ]
+, Para
+    [ Str "De"
+    , Space
+    , Str "forma"
+    , Space
+    , Str "resumida,"
+    , Space
+    , Str "podemos"
+    , Space
+    , Str "se\241alar"
+    , Space
+    , Str "que"
+    , Space
+    , Str "la"
+    , Space
+    , Str "propuesta"
+    , Space
+    , Str "de"
+    , Space
+    , Emph [ Str "~!gur\237_" ]
+    , Space
+    , Str "se"
+    , Space
+    , Str "compone"
+    , Space
+    , Str "de"
+    , Space
+    , Str "dos"
+    , Space
+    , Str "aspectos"
+    , Space
+    , Str "que"
+    , Space
+    , Str "trabajan"
+    , Space
+    , Str "de"
+    , Space
+    , Str "forma"
+    , Space
+    , Str "coordinada:"
+    , Space
+    , Str "un"
+    , Space
+    , Str "flujo"
+    , Space
+    , Str "de"
+    , Space
+    , Str "trabajo"
+    , Space
+    , Str "y"
+    , Space
+    , Str "un"
+    , Space
+    , Str "conjunto"
+    , Space
+    , Str "de"
+    , Space
+    , Str "herramientas"
+    , Space
+    , Str "de"
+    , Space
+    , Str "programaci\243n."
+    , Space
+    , Str "Por"
+    , Space
+    , Str "un"
+    , Space
+    , Str "lado,"
+    , Space
+    , Str "la"
+    , Space
+    , Str "propuesta"
+    , Space
+    , Str "exige"
+    , Space
+    , Str "adoptar"
+    , Space
+    , Str "un"
+    , Space
+    , Emph
+        [ Str "flujo" , Space , Str "de" , Space , Str "trabajo" ]
+    , Str ","
+    , Space
+    , Str "que"
+    , Space
+    , Str "incluye"
+    , Space
+    , Str "una"
+    , Space
+    , Str "determinada"
+    , Space
+    , Str "organizaci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "archivos"
+    , Space
+    , Str "y"
+    , Space
+    , Str "carpetas,"
+    , Space
+    , Str "as\237"
+    , Space
+    , Str "como"
+    , Space
+    , Str "el"
+    , Space
+    , Str "plantillado"
+    , Space
+    , Str "de"
+    , Space
+    , Str "los"
+    , Space
+    , Str "manuscritos"
+    , Space
+    , Str "siguiendo"
+    , Space
+    , Str "un"
+    , Space
+    , Str "conjunto"
+    , Space
+    , Str "de"
+    , Space
+    , Str "reglas"
+    , Space
+    , Str "predefinidas."
+    , Space
+    , Str "Por"
+    , Space
+    , Str "otra"
+    , Space
+    , Str "parte,"
+    , Space
+    , Str "la"
+    , Space
+    , Str "propuesta"
+    , Space
+    , Str "se"
+    , Space
+    , Str "basa"
+    , Space
+    , Str "en"
+    , Space
+    , Str "un"
+    , Space
+    , Str "conjunto"
+    , Space
+    , Str "de"
+    , Space
+    , Emph
+        [ Str "herramientas"
+        , Space
+        , Str "de"
+        , Space
+        , Str "programaci\243n"
+        ]
+    , Space
+    , Str "que"
+    , Space
+    , Str "se"
+    , Space
+    , Str "encargan"
+    , Space
+    , Str "de"
+    , Space
+    , Str "la"
+    , Space
+    , Str "creaci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "los"
+    , Space
+    , Str "documentos"
+    , Space
+    , Str "finales"
+    , Space
+    , Str "en"
+    , Space
+    , Str "los"
+    , Space
+    , Str "diferentes"
+    , Space
+    , Str "formatos."
+    , Space
+    , Str "Gran"
+    , Space
+    , Str "parte"
+    , Space
+    , Str "de"
+    , Space
+    , Str "este"
+    , Space
+    , Str "trabajo"
+    , Space
+    , Str "se"
+    , Space
+    , Str "hace"
+    , Space
+    , Str "con"
+    , Space
+    , Str "Pandoc"
+    , Space
+    , Str "("
+    , Link
+        ( "" , [ "uri" ] , [] )
+        [ Str "https://pandoc.org/" ]
+        ( "https://pandoc.org/" , "" )
+    , Str "),"
+    , Space
+    , Str "que"
+    , Space
+    , Str "es"
+    , Space
+    , Str "utilizado"
+    , Space
+    , Str "'debajo"
+    , Space
+    , Str "del"
+    , Space
+    , Str "cap\243'"
+    , Space
+    , Str "para"
+    , Space
+    , Str "la"
+    , Space
+    , Str "conversi\243n"
+    , Space
+    , Str "entre"
+    , Space
+    , Str "formatos"
+    , Space
+    , Str "de"
+    , Space
+    , Str "marcado."
+    , Space
+    , Str "Para"
+    , Space
+    , Str "adaptar"
+    , Space
+    , Str "Pandoc"
+    , Space
+    , Str "a"
+    , Space
+    , Str "las"
+    , Space
+    , Str "necesidades"
+    , Space
+    , Str "de"
+    , Space
+    , Str "la"
+    , Space
+    , Str "edici\243n"
+    , Space
+    , Str "acad\233mica,"
+    , Space
+    , Str "se"
+    , Space
+    , Str "utilizan"
+    , Space
+    , Str "un"
+    , Space
+    , Str "conjunto"
+    , Space
+    , Str "de"
+    , Space
+    , Str "filtros"
+    , Space
+    , Emph [ Str "Lua" ]
+    , Space
+    , Str "y"
+    , Space
+    , Emph [ Str "plantillas" ]
+    , Space
+    , Str "personalizadas."
+    , Space
+    , Str "Por"
+    , Space
+    , Str "su"
+    , Space
+    , Str "parte,"
+    , Space
+    , Emph [ Str "LaTeX" ]
+    , Space
+    , Str "("
+    , Link
+        ( "" , [ "uri" ] , [] )
+        [ Str "https://www.latex-project.org/" ]
+        ( "https://www.latex-project.org/" , "" )
+    , Str ")"
+    , Space
+    , Str "se"
+    , Space
+    , Str "utiliza"
+    , Space
+    , Str "para"
+    , Space
+    , Str "generar"
+    , Space
+    , Str "los"
+    , Space
+    , Str "archivos"
+    , Space
+    , Str "en"
+    , Space
+    , Str "formato"
+    , Space
+    , Str "`pdf`."
+    , Space
+    , Str "Por"
+    , Space
+    , Str "\250ltimo,"
+    , Space
+    , Str "la"
+    , Space
+    , Str "propuesta"
+    , Space
+    , Str "utiliza"
+    , Space
+    , Str "el"
+    , Space
+    , Str "lenguaje"
+    , Space
+    , Str "de"
+    , Space
+    , Str "programaci\243n"
+    , Space
+    , Emph [ Str "R" ]
+    , Space
+    , Str "para"
+    , Space
+    , Str "coordinar"
+    , Space
+    , Str "y"
+    , Space
+    , Str "'envolver'"
+    , Space
+    , Str "todo"
+    , Space
+    , Str "el"
+    , Space
+    , Str "proceso,"
+    , Space
+    , Str "lo"
+    , Space
+    , Str "cual"
+    , Space
+    , Str "se"
+    , Space
+    , Str "realiza"
+    , Space
+    , Str "mediante"
+    , Space
+    , Str "el"
+    , Space
+    , Str "paquete"
+    , Space
+    , Str "`{guri}`,"
+    , Space
+    , Str "el"
+    , Space
+    , Str "cual"
+    , Space
+    , Str "es"
+    , Space
+    , Str "la"
+    , Space
+    , Str "herramienta."
+    ]
+, Header
+    1
+    ( "descripci\243n-de-las-dependencias-de-software-heading-1"
+    , []
+    , []
+    )
+    [ Str "Descripci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "las"
+    , Space
+    , Str "dependencias"
+    , Space
+    , Str "de"
+    , Space
+    , Str "software"
+    , Space
+    , Str "(Heading"
+    , Space
+    , Str "1)"
+    ]
+, Para
+    [ Str "Para"
+    , Space
+    , Str "el"
+    , Space
+    , Str "uso"
+    , Space
+    , Str "de"
+    , Space
+    , Str "esta"
+    , Space
+    , Str "herramienta"
+    , Space
+    , Str "se"
+    , Space
+    , Str "requiere"
+    , Space
+    , Str "tener"
+    , Space
+    , Str "previamente"
+    , Space
+    , Str "instalado"
+    , Space
+    , Str "R"
+    , Space
+    , Str "("
+    , Link
+        ( "" , [ "uri" ] , [] )
+        [ Str "https://cran.r-project.org/" ]
+        ( "https://cran.r-project.org/" , "" )
+    , Str ")"
+    , Space
+    , Str "(recomendable"
+    , Space
+    , Str "versi\243n"
+    , Space
+    , Str "4.3"
+    , Space
+    , Str "o"
+    , Space
+    , Str "superior),"
+    , Space
+    , Str "siendo"
+    , Space
+    , Str "recomendable"
+    , Space
+    , Str "tener"
+    , Space
+    , Str "instalado"
+    , Space
+    , Str "el"
+    , Space
+    , Str "entorno"
+    , Space
+    , Str "de"
+    , Space
+    , Str "desarrollo"
+    , Space
+    , Emph [ Str "RStudio" ]
+    , Space
+    , Str "("
+    , Link
+        ( "" , [ "uri" ] , [] )
+        [ Str "https://posit.co/products/open-source/rstudio/" ]
+        ( "https://posit.co/products/open-source/rstudio/" , "" )
+    , Str "),"
+    , Space
+    , Str "el"
+    , Space
+    , Str "cual"
+    , Space
+    , Str "facilita"
+    , Space
+    , Str "el"
+    , Space
+    , Str "trabajo"
+    , Space
+    , Str "con"
+    , Space
+    , Str "R."
+    , Space
+    , Str "Si"
+    , Space
+    , Str "bien"
+    , Space
+    , Str "para"
+    , Space
+    , Str "el"
+    , Space
+    , Str "funcionamiento"
+    , Space
+    , Str "de"
+    , Space
+    , Str "la"
+    , Space
+    , Str "propuesta"
+    , Space
+    , Str "se"
+    , Space
+    , Str "utilizan"
+    , Space
+    , Str "otros"
+    , Space
+    , Str "programas,"
+    , Space
+    , Str "el"
+    , Space
+    , Str "paquete"
+    , Space
+    , Str "de"
+    , Space
+    , Emph [ Str "R" ]
+    , Space
+    , Emph [ Str "{guri}" ]
+    , Space
+    , Str "se"
+    , Space
+    , Str "encarga"
+    , Space
+    , Str "de"
+    , Space
+    , Str "la"
+    , Space
+    , Str "instalaci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "estas"
+    , Space
+    , Str "dependencias."
+    , Space
+    , Str "En"
+    , Space
+    , Str "este"
+    , Space
+    , Str "sentido,"
+    , Space
+    , Str "como"
+    , Space
+    , Str "parte"
+    , Space
+    , Str "de"
+    , Space
+    , Str "la"
+    , Space
+    , Str "configuraci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "{guri},"
+    , Space
+    , Str "el"
+    , Space
+    , Str "paquete"
+    , Space
+    , Str "instalar\225"
+    , Space
+    , Str "Pandoc"
+    , Space
+    , Str "("
+    , Link
+        ( "" , [ "uri" ] , [] )
+        [ Str "https://pandoc.org/" ]
+        ( "https://pandoc.org/" , "" )
+    , Str ")"
+    , Space
+    , Str "y"
+    , Space
+    , Str "una"
+    , Space
+    , Str "distribuci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Emph [ Str "*LaTeX*" ]
+    , Space
+    , Str "denominada"
+    , Space
+    , Emph [ Str "tinytex" ]
+    , Space
+    , Str "("
+    , Link
+        ( "" , [ "uri" ] , [] )
+        [ Str "https://yihui.org/tinytex/" ]
+        ( "https://yihui.org/tinytex/" , "" )
+    , Str "),"
+    , Space
+    , Str "la"
+    , Space
+    , Str "cual"
+    , Space
+    , Str "tiene"
+    , Space
+    , Str "una"
+    , Space
+    , Str "robusta"
+    , Space
+    , Str "integraci\243n"
+    , Space
+    , Str "con"
+    , Space
+    , Str "R,"
+    , Space
+    , Str "facilitando"
+    , Space
+    , Str "la"
+    , Space
+    , Str "instalaci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "los"
+    , Space
+    , Str "paquetes"
+    , Space
+    , Str "de"
+    , Space
+    , Str "LaTeX"
+    , Space
+    , Str "que"
+    , Space
+    , Str "hicieran"
+    , Space
+    , Str "falta."
+    ]
+, Header
+    1
+    ( "ejemplo-de-marcado-y-uso-de-estilos-heading-1"
+    , []
+    , []
+    )
+    [ Str "Ejemplo"
+    , Space
+    , Str "de"
+    , Space
+    , Str "marcado"
+    , Space
+    , Str "y"
+    , Space
+    , Str "uso"
+    , Space
+    , Str "de"
+    , Space
+    , Str "estilos"
+    , Space
+    , Str "(Heading"
+    , Space
+    , Str "1)"
+    ]
+, Para
+    [ Str "En"
+    , Space
+    , Str "lo"
+    , Space
+    , Str "que"
+    , Space
+    , Str "sigue"
+    , Space
+    , Str "del"
+    , Space
+    , Str "documento"
+    , Space
+    , Str "se"
+    , Space
+    , Str "describe,"
+    , Space
+    , Str "de"
+    , Space
+    , Str "forma"
+    , Space
+    , Str "pr\225ctica,"
+    , Space
+    , Str "aspectos"
+    , Space
+    , Str "sobre"
+    , Space
+    , Str "la"
+    , Space
+    , Str "preparaci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "documentos."
+    , Space
+    , Str "Una"
+    , Space
+    , Str "descripci\243n"
+    , Space
+    , Str "detallada"
+    , Space
+    , Str "de"
+    , Space
+    , Str "la"
+    , Space
+    , Str "propuesta"
+    , Space
+    , Str "puede"
+    , Space
+    , Str "encontrarse"
+    , Space
+    , Str "en"
+    , Space
+    , Str "la\160documentaci\243n\160de"
+    , Space
+    , Str "usuario"
+    , Space
+    , Str "(ver"
+    , Space
+    , Link
+        ( "" , [ "uri" ] , [] )
+        [ Str "https://estedeahora.github.io/guri/" ]
+        ( "https://estedeahora.github.io/guri/" , "" )
+    , Str ")."
+    ]
+, Header
+    2
+    ( "descripci\243n-de-la-l\243gica-de-marcado-heading-2"
+    , []
+    , []
+    )
+    [ Str "Descripci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "la"
+    , Space
+    , Str "l\243gica"
+    , Space
+    , Str "de"
+    , Space
+    , Str "marcado"
+    , Space
+    , Str "(Heading"
+    , Space
+    , Str "2)"
+    ]
+, Para
+    [ Str "Una"
+    , Space
+    , Str "vez"
+    , Space
+    , Str "que"
+    , Space
+    , Str "haya"
+    , Space
+    , Str "hecho"
+    , Space
+    , Str "las"
+    , Space
+    , Str "configuraciones"
+    , Space
+    , Str "generales"
+    , Space
+    , Str "de"
+    , Space
+    , Str "su"
+    , Space
+    , Str "revista,"
+    , Space
+    , Str "deber\225"
+    , Space
+    , Str "dar"
+    , Space
+    , Str "formato"
+    , Space
+    , Str "a"
+    , Space
+    , Str "cada"
+    , Space
+    , Str "uno"
+    , Space
+    , Str "de"
+    , Space
+    , Str "los"
+    , Space
+    , Str "art\237culos."
+    , Space
+    , Str "Para"
+    , Space
+    , Str "ello"
+    , Space
+    , Str "debe"
+    , Space
+    , Str "utilizar"
+    , Space
+    , Str "una"
+    , Space
+    , Str "plantilla"
+    , Space
+    , Str "de"
+    , Space
+    , Str "docx"
+    , Space
+    , Str "(similar"
+    , Space
+    , Str "a"
+    , Space
+    , Str "la"
+    , Space
+    , Str "que"
+    , Space
+    , Str "se"
+    , Space
+    , Str "usa"
+    , Space
+    , Str "en"
+    , Space
+    , Str "este"
+    , Space
+    , Str "ejemplo)."
+    , Space
+    , Str "Para"
+    , Space
+    , Str "esta"
+    , Space
+    , Str "tarea"
+    , Space
+    , Str "debe"
+    , Space
+    , Str "utilizar"
+    , Space
+    , Str "los"
+    , Space
+    , Quoted DoubleQuote [ Str "Estilos" ]
+    , Space
+    , Str "de"
+    , Space
+    , Str "p\225rrafo"
+    , Space
+    , Str "y"
+    , Space
+    , Str "de"
+    , Space
+    , Quoted DoubleQuote [ Str "caracter" ]
+    , Space
+    , Str "que"
+    , Space
+    , Str "est\225n"
+    , Space
+    , Str "predefinidos"
+    , Space
+    , Str "en"
+    , Space
+    , Str "la"
+    , Space
+    , Str "plantilla"
+    , Space
+    , Str "(dentro"
+    , Space
+    , Str "de"
+    , Space
+    , Emph [ Str "Microsoft" , Space , Str "Word" ]
+    , Space
+    , Str "se"
+    , Space
+    , Str "encuentran"
+    , Space
+    , Str "la"
+    , Space
+    , Str "lista"
+    , Space
+    , Str "de"
+    , Space
+    , Str "estilos"
+    , Space
+    , Str "en"
+    , Space
+    , Str "la"
+    , Space
+    , Str "pesta\241a"
+    , Space
+    , Quoted DoubleQuote [ Str "Inicio" ]
+    , Space
+    , Str "->"
+    , Space
+    , Quoted DoubleQuote [ Str "Estilos" ]
+    , Str ")."
+    , Space
+    , Str "Es"
+    , Space
+    , Str "importante"
+    , Space
+    , Str "remarcar"
+    , Space
+    , Str "que"
+    , Space
+    , Str "no"
+    , Space
+    , Str "se"
+    , Space
+    , Str "trata"
+    , Space
+    , Str "de"
+    , Space
+    , Str "formatear"
+    , Space
+    , Str "el"
+    , Space
+    , Str "texto"
+    , Space
+    , Str "de"
+    , Space
+    , Str "manera"
+    , Space
+    , Str "similar"
+    , Space
+    , Str "a"
+    , Space
+    , Str "estos"
+    , Space
+    , Str "estilos,"
+    , Space
+    , Str "sino"
+    , Space
+    , Str "de"
+    , Space
+    , Str "usar"
+    , Space
+    , Str "los"
+    , Space
+    , Str "estilos"
+    , Space
+    , Str "predefinidos."
+    , Space
+    , Str "Si"
+    , Space
+    , Str "usted"
+    , Space
+    , Str "genera"
+    , Space
+    , Str "estilos"
+    , Space
+    , Str "personalizados"
+    , Space
+    , Str "estos"
+    , Space
+    , Str "no"
+    , Space
+    , Str "ser\225n"
+    , Space
+    , Str "tenidos"
+    , Space
+    , Str "en"
+    , Space
+    , Str "cuenta"
+    , Space
+    , Str "(o"
+    , Space
+    , Str "se"
+    , Space
+    , Str "usar\225n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "formas"
+    , Space
+    , Str "impredecibles)."
+    ]
+, Para
+    [ Str "En"
+    , Space
+    , Str "los"
+    , Space
+    , Str "apartados"
+    , Space
+    , Str "siguiente"
+    , Space
+    , Str "se"
+    , Space
+    , Str "ejemplifican"
+    , Space
+    , Str "los"
+    , Space
+    , Str "estilos"
+    , Space
+    , Str "que"
+    , Space
+    , Str "soporta"
+    , Space
+    , Str "~!gur\237_."
+    ]
+, Header
+    2
+    ( "ejemplificaci\243n-de-los-principales-bloques-heading-2"
+    , []
+    , []
+    )
+    [ Str "Ejemplificaci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "los"
+    , Space
+    , Str "principales"
+    , Space
+    , Str "bloques"
+    , Space
+    , Str "(Heading"
+    , Space
+    , Str "2)"
+    ]
+, Para
+    [ Str "Este"
+    , Space
+    , Str "es"
+    , Space
+    , Str "un"
+    , Space
+    , Str "p\225rrafo"
+    , Space
+    , Str "de"
+    , Space
+    , Str "estilo"
+    , Space
+    , Str "normal"
+    , Space
+    , Str "del"
+    , Space
+    , Str "cuerpo."
+    , Space
+    , Str "Para"
+    , Space
+    , Str "ellos"
+    , Space
+    , Str "se"
+    , Space
+    , Str "debe"
+    , Space
+    , Str "utilizar"
+    , Space
+    , Quoted DoubleQuote [ Str "Body" , Space , Str "Text" ]
+    , Space
+    , Str "o"
+    , Space
+    , Quoted
+        DoubleQuote [ Str "Texto" , Space , Str "independiente" ]
+    , Space
+    , Str "(seg\250n"
+    , Space
+    , Str "su"
+    , Space
+    , Str "configuraci\243n"
+    , Space
+    , Str "regional)."
+    , Space
+    , Str "Dentro"
+    , Space
+    , Str "de"
+    , Space
+    , Str "este"
+    , Space
+    , Str "p\225rrafo"
+    , Space
+    , Str "pueden"
+    , Space
+    , Str "existir"
+    , Space
+    , Str "diferentes"
+    , Space
+    , Str "tipos"
+    , Space
+    , Str "de"
+    , Space
+    , Quoted
+        DoubleQuote
+        [ Str "estilos"
+        , Space
+        , Str "de"
+        , Space
+        , Str "car\225cter"
+        ]
+    , Str ","
+    , Space
+    , Str "como"
+    , Space
+    , Emph [ Str "cursiva" ]
+    , Space
+    , Str "o"
+    , Space
+    , Strong [ Str "negritas" ]
+    , Space
+    , Str "(aunque"
+    , Space
+    , Str "esta"
+    , Space
+    , Str "\250ltima"
+    , Space
+    , Str "no"
+    , Space
+    , Str "es"
+    , Space
+    , Str "recomendable"
+    , Space
+    , Str "por"
+    , Space
+    , Str "una"
+    , Space
+    , Str "cuesti\243n"
+    , Space
+    , Str "est\233tica)."
+    , Space
+    , Str "Tambi\233n"
+    , Space
+    , Str "puede"
+    , Space
+    , Str "incluir"
+    , Space
+    , Str "tipograf\237as"
+    , Space
+    , Str "monoespaciadas"
+    , Space
+    , Str "(por"
+    , Space
+    , Str "ejemplo,"
+    , Space
+    , Str "para"
+    , Space
+    , Str "c\243digo"
+    , Space
+    , Str "inform\225tico)"
+    , Space
+    , Str "utilizando"
+    , Space
+    , Str "el"
+    , Space
+    , Str "estilo"
+    , Space
+    , Str "de"
+    , Space
+    , Str "caracter"
+    , Space
+    , Code ( "" , [] , [] ) "Verbatim Char`` o Source code"
+    , Space
+    , Str "(dependiendo"
+    , Space
+    , Str "de"
+    , Space
+    , Str "su"
+    , Space
+    , Str "configuraci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "idioma)."
+    ]
+, Para
+    [ Str "A"
+    , Space
+    , Str "su"
+    , Space
+    , Str "vez,"
+    , Space
+    , Str "puede"
+    , Space
+    , Str "usar"
+    , Space
+    , Link
+        ( "" , [] , [] )
+        [ Str "Hiperv\237nculos"
+        , Space
+        , Str "o"
+        , Space
+        , Str "hyperlink"
+        ]
+        ( "http://example.com" , "" )
+    , Str ","
+    , Space
+    , Str "estilos"
+    , Space
+    , Str "que"
+    , Space
+    , Str "se"
+    , Space
+    , Str "formatearan"
+    , Space
+    , Str "autom\225ticamente"
+    , Space
+    , Str "si"
+    , Space
+    , Str "establece"
+    , Space
+    , Str "una"
+    , Space
+    , Str "referencia"
+    , Space
+    , Str "al"
+    , Space
+    , Str "texto."
+    , Space
+    , Str "De"
+    , Space
+    , Str "igual"
+    , Space
+    , Str "manera"
+    , Space
+    , Str "las"
+    , Space
+    , Str "notas"
+    , Space
+    , Str "al"
+    , Space
+    , Str "pie"
+    , Space
+    , Str "o"
+    , Space
+    , Quoted DoubleQuote [ Str "Footnote" ]
+    , Space
+    , Str "se"
+    , Space
+    , Str "formatear\225n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "forma"
+    , Space
+    , Str "autom\225tica"
+    , Space
+    , Str "si"
+    , Space
+    , Str "usted"
+    , Space
+    , Str "genera"
+    , Space
+    , Str "una"
+    , Space
+    , Str "nota"
+    , Space
+    , Str "con"
+    , Space
+    , Emph [ Str "Microsoft" , Space , Str "Word" ]
+    , Str "."
+    , Note
+        [ Para
+            [ Str "Footnote"
+            , Space
+            , Str "Text."
+            , Space
+            , Str "No"
+            , Space
+            , Str "es"
+            , Space
+            , Str "necesario"
+            , Space
+            , Str "utilice"
+            , Space
+            , Str "un"
+            , Space
+            , Str "estilo"
+            , Space
+            , Str "espec\237fico"
+            , Space
+            , Str "para"
+            , Space
+            , Str "las"
+            , Space
+            , Str "notas"
+            , Space
+            , Str "al"
+            , Space
+            , Str "pie,"
+            , Space
+            , Str "sino"
+            , Space
+            , Str "que"
+            , Space
+            , Str "podr\225"
+            , Space
+            , Str "usar"
+            , Space
+            , Str "estilo"
+            , Space
+            , Quoted
+                DoubleQuote
+                [ Str "Texto" , Space , Str "independiente" ]
+            , Str "."
+            ]
+        ]
+    ]
+, Para
+    [ Str "Tambi\233n"
+    , Space
+    , Str "puede"
+    , Space
+    , Str "utilizar:"
+    , Space
+    , Str "listas"
+    , Space
+    , Str "(numeradas"
+    , Space
+    , Str "y"
+    , Space
+    , Str "no"
+    , Space
+    , Str "numeradas),"
+    , Space
+    , Str "bloques"
+    , Space
+    , Str "de"
+    , Space
+    , Str "citas,"
+    , Space
+    , Str "ecuaciones"
+    , Space
+    , Str "y"
+    , Space
+    , Str "definiciones"
+    , Space
+    , Str "y"
+    , Space
+    , Str "bloques"
+    , Space
+    , Str "de"
+    , Space
+    , Str "c\243digo."
+    , Space
+    , Str "Para"
+    , Space
+    , Str "hacer"
+    , Space
+    , Str "una"
+    , Space
+    , Str "ejemplificaci\243n"
+    , Space
+    , Str "del"
+    , Space
+    , Str "uso"
+    , Space
+    , Str "de"
+    , Space
+    , Str "los"
+    , Space
+    , Str "diferentes"
+    , Space
+    , Str "niveles"
+    , Space
+    , Str "de"
+    , Space
+    , Str "t\237tulo,"
+    , Space
+    , Str "vamos"
+    , Space
+    , Str "a"
+    , Space
+    , Str "abordar"
+    , Space
+    , Str "cada"
+    , Space
+    , Str "aspecto"
+    , Space
+    , Str "en"
+    , Space
+    , Str "un"
+    , Space
+    , Str "t\237tulo"
+    , Space
+    , Str "propio."
+    ]
+, Header
+    3
+    ( "listas-heading-3" , [] , [] )
+    [ Str "Listas" , Space , Str "(Heading" , Space , Str "3)" ]
+, Para
+    [ Str "Puede"
+    , Space
+    , Str "incluir"
+    , Space
+    , Str "listas"
+    , Space
+    , Str "numeradas"
+    , Space
+    , Str "(y"
+    , Space
+    , Str "listas"
+    , Space
+    , Str "anidadas)"
+    , Space
+    , Str "mediante"
+    , Space
+    , Str "el"
+    , Space
+    , Str "uso"
+    , Space
+    , Str "de"
+    , Space
+    , Str "las"
+    , Space
+    , Str "funciones"
+    , Space
+    , Str "de"
+    , Space
+    , Emph [ Str "Microsoft" , Space , Str "Word" ]
+    , Str ":"
+    ]
+, OrderedList
+    ( 1 , Decimal , Period )
+    [ [ Para [ Str "Elemento" , Space , Str "1" ]
+      , OrderedList
+          ( 1 , LowerAlpha , Period )
+          [ [ Para
+                [ Str "Esto"
+                , Space
+                , Str "es"
+                , Space
+                , Str "un"
+                , Space
+                , Str "aspecto"
+                , Space
+                , Str "del"
+                , Space
+                , Str "elemento"
+                , Space
+                , Str "1"
+                ]
+            , OrderedList
+                ( 1 , LowerRoman , Period )
+                [ [ Plain
+                      [ Str "Esto"
+                      , Space
+                      , Str "es"
+                      , Space
+                      , Str "una"
+                      , Space
+                      , Str "lista"
+                      , Space
+                      , Str "profundamente"
+                      , Space
+                      , Str "anidada"
+                      , Space
+                      , Str "(no"
+                      , Space
+                      , Str "recomendable)"
+                      ]
+                  ]
+                ]
+            ]
+          , [ Para
+                [ Str "Esto"
+                , Space
+                , Str "es"
+                , Space
+                , Str "un"
+                , Space
+                , Str "segundo"
+                , Space
+                , Str "aspecto"
+                , Space
+                , Str "del"
+                , Space
+                , Str "elemento"
+                , Space
+                , Str "1"
+                ]
+            ]
+          ]
+      ]
+    , [ Para [ Str "Elemento" , Space , Str "2" ] ]
+    ]
+, Para
+    [ Str "Tambi\233n"
+    , Space
+    , Str "puede"
+    , Space
+    , Str "incluir"
+    , Space
+    , Str "listas"
+    , Space
+    , Str "sin"
+    , Space
+    , Str "numerar"
+    , Space
+    , Str "de"
+    , Space
+    , Str "la"
+    , Space
+    , Str "siguiente"
+    , Space
+    , Str "manera:"
+    ]
+, BulletList
+    [ [ Para
+          [ Str "Esto"
+          , Space
+          , Str "es"
+          , Space
+          , Str "una"
+          , Space
+          , Str "lisa"
+          , Space
+          , Str "de"
+          , Space
+          , Str "elementos"
+          , Space
+          , Str "sin"
+          , Space
+          , Str "numerar."
+          ]
+      , BulletList
+          [ [ Para
+                [ Str "Ac\225"
+                , Space
+                , Str "la"
+                , Space
+                , Str "lista"
+                , Space
+                , Str "est\225"
+                , Space
+                , Str "anidada"
+                ]
+            ]
+          , [ Para
+                [ Str "Con"
+                , Space
+                , Str "dos"
+                , Space
+                , Str "elementos"
+                , LineBreak
+                , Str "Si"
+                , Space
+                , Str "desea"
+                , Space
+                , Str "agregar"
+                , Space
+                , Str "m\225s"
+                , Space
+                , Str "de"
+                , Space
+                , Str "un"
+                , Space
+                , Str "p\225rrafo"
+                , Space
+                , Str "dentro"
+                , Space
+                , Str "de"
+                , Space
+                , Str "un"
+                , Space
+                , Str "bullet"
+                , Space
+                , Str "use"
+                , Space
+                , Str "el"
+                , Space
+                , Str "salto"
+                , Space
+                , Str "de"
+                , Space
+                , Str "p\225rrafo"
+                , Space
+                , Quoted DoubleQuote [ Str "blando" ]
+                , Space
+                , Str "(shift"
+                , Space
+                , Str "+"
+                , Space
+                , Str "enter)"
+                ]
+            ]
+          ]
+      ]
+    , [ Para
+          [ Str "Esto"
+          , Space
+          , Str "es"
+          , Space
+          , Str "el"
+          , Space
+          , Str "segundo"
+          , Space
+          , Str "elemento."
+          ]
+      ]
+    ]
+, Para
+    [ Str "Este"
+    , Space
+    , Str "es"
+    , Space
+    , Str "un"
+    , Space
+    , Str "fragmento"
+    , Space
+    , Str "de"
+    , Space
+    , Str "texto"
+    , Space
+    , Str "normal"
+    , Space
+    , Str "generado"
+    , Space
+    , Str "para"
+    , Space
+    , Str "mostrar"
+    , Space
+    , Str "c\243mo"
+    , Space
+    , Str "se"
+    , Space
+    , Str "intercalan"
+    , Space
+    , Str "p\225rrafos"
+    , Space
+    , Str "de"
+    , Space
+    , Str "diferente"
+    , Space
+    , Str "tipo"
+    , Space
+    , Str "(por"
+    , Space
+    , Str "lo"
+    , Space
+    , Str "tanto,"
+    , Space
+    , Str "utiliza"
+    , Space
+    , Str "como"
+    , Space
+    , Str "estilo"
+    , Space
+    , Quoted
+        DoubleQuote [ Str "Texto" , Space , Str "independiente" ]
+    , Space
+    , Str "o"
+    , Space
+    , Quoted DoubleQuote [ Str "Body" , Space , Str "Text" ]
+    , Str ")."
+    , Space
+    , Str "El"
+    , Space
+    , Str "resto"
+    , Space
+    , Str "del"
+    , Space
+    , Str "p\225rrafo"
+    , Space
+    , Str "es"
+    , Space
+    , Str "s\243lo"
+    , Space
+    , Str "texto"
+    , Space
+    , Str "aleatorio:"
+    , Space
+    , Str "Lorem"
+    , Space
+    , Str "ipsum"
+    , Space
+    , Str "dolor"
+    , Space
+    , Str "sit"
+    , Space
+    , Str "amet,"
+    , Space
+    , Str "consectetur"
+    , Space
+    , Str "adipiscing"
+    , Space
+    , Str "elit."
+    , Space
+    , Str "Aliquam"
+    , Space
+    , Str "posuere"
+    , Space
+    , Str "dolor"
+    , Space
+    , Str "elementum"
+    , Space
+    , Str "leo"
+    , Space
+    , Str "feugiat"
+    , Space
+    , Str "pellentesque"
+    , Space
+    , Str "vitae"
+    , Space
+    , Str "porttitor"
+    , Space
+    , Str "diam."
+    , Space
+    , Str "Ut"
+    , Space
+    , Str "tempus"
+    , Space
+    , Str "magna"
+    , Space
+    , Str "et"
+    , Space
+    , Str "velit"
+    , Space
+    , Str "suscipit"
+    , Space
+    , Str "finibus"
+    , Space
+    , Str "quis"
+    , Space
+    , Str "quis"
+    , Space
+    , Str "lacus."
+    , Space
+    , Str "Duis"
+    , Space
+    , Str "euismod"
+    , Space
+    , Str "velit"
+    , Space
+    , Str "nec"
+    , Space
+    , Str "augue"
+    , Space
+    , Str "porttitor"
+    , Space
+    , Str "dictum."
+    , Space
+    , Str "Vivamus"
+    , Space
+    , Str "efficitur,"
+    , Space
+    , Str "lorem"
+    , Space
+    , Str "eu"
+    , Space
+    , Str "varius"
+    , Space
+    , Str "tempus,"
+    , Space
+    , Str "tortor"
+    , Space
+    , Str "augue"
+    , Space
+    , Str "accumsan"
+    , Space
+    , Str "risus,"
+    , Space
+    , Str "in"
+    , Space
+    , Str "lacinia"
+    , Space
+    , Str "diam"
+    , Space
+    , Str "leo"
+    , Space
+    , Str "vel"
+    , Space
+    , Str "massa."
+    , Space
+    , Str "Vivamus"
+    , Space
+    , Str "tempus"
+    , Space
+    , Str "sapien"
+    , Space
+    , Str "ut"
+    , Space
+    , Str "ante"
+    , Space
+    , Str "imperdiet"
+    , Space
+    , Str "ullamcorper."
+    ]
+, Header
+    3
+    ( "bloques-de-texto-o-cita-larga-heading-3" , [] , [] )
+    [ Str "Bloques"
+    , Space
+    , Str "de"
+    , Space
+    , Str "texto"
+    , Space
+    , Str "o"
+    , Space
+    , Str "cita"
+    , Space
+    , Str "larga"
+    , Space
+    , Str "(Heading"
+    , Space
+    , Str "3)"
+    ]
+, Para
+    [ Str "Es"
+    , Space
+    , Str "posible"
+    , Space
+    , Str "utilizar"
+    , Space
+    , Str "el"
+    , Space
+    , Str "estilo"
+    , Space
+    , Quoted DoubleQuote [ Str "Block" , Space , Str "text" ]
+    , Space
+    , Str "o"
+    , Space
+    , Quoted
+        DoubleQuote
+        [ Str "Texto" , Space , Str "de" , Space , Str "bloque" ]
+    , Space
+    , Str "para"
+    , Space
+    , Str "identificar"
+    , Space
+    , Str "un"
+    , Space
+    , Str "bloque"
+    , Space
+    , Str "de"
+    , Space
+    , Str "cita"
+    , Space
+    , Str "larga"
+    , Space
+    , Str "como"
+    , Space
+    , Str "el"
+    , Space
+    , Str "siguiente:"
+    ]
+, BlockQuote
+    [ Para
+        [ Str "Esto"
+        , Space
+        , Str "es"
+        , Space
+        , Str "una"
+        , Space
+        , Str "cita"
+        , Space
+        , Str "larga"
+        , Space
+        , Str "(o"
+        , Space
+        , Quoted DoubleQuote [ Str "Block" , Space , Str "Text" ]
+        , Str ")."
+        , Space
+        , Str "Habitualmente"
+        , Space
+        , Str "puede"
+        , Space
+        , Str "ser"
+        , Space
+        , Str "una"
+        , Space
+        , Str "cita"
+        , Space
+        , Str "de"
+        , Space
+        , Str "m\225s"
+        , Space
+        , Str "de"
+        , Space
+        , Str "40"
+        , Space
+        , Str "palabras"
+        , Space
+        , Str "de"
+        , Space
+        , Str "un"
+        , Space
+        , Str "texto"
+        , Space
+        , Str "o"
+        , Space
+        , Str "bien"
+        , Space
+        , Str "una"
+        , Space
+        , Str "entrevista."
+        , Space
+        , Str "Si"
+        , Space
+        , Str "usted"
+        , Space
+        , Str "posee"
+        , Space
+        , Str "un"
+        , Space
+        , Str "bloque"
+        , Space
+        , Str "con"
+        , Space
+        , Str "varios"
+        , Space
+        , Str "p\225rrafos,"
+        , Space
+        , Str "puede"
+        , Space
+        , Str "mantenerlos"
+        , Space
+        , Quoted DoubleQuote [ Str "unidos" ]
+        , Space
+        , Str "utilizando"
+        , Space
+        , Quoted
+            DoubleQuote
+            [ Str "saltos"
+            , Space
+            , Str "de"
+            , Space
+            , Str "l\237nea"
+            , Space
+            , Str "blandos"
+            ]
+        , Space
+        , Str "(en"
+        , Space
+        , Emph [ Str "Microsoft" , Space , Str "Word" ]
+        , Space
+        , Str "esto"
+        , Space
+        , Str "se"
+        , Space
+        , Str "consigue"
+        , Space
+        , Str "con"
+        , Space
+        , Str "shift"
+        , Space
+        , Str "+"
+        , Space
+        , Str "enter)."
+        , LineBreak
+        , Str "Esto"
+        , Space
+        , Str "es"
+        , Space
+        , Str "un"
+        , Space
+        , Str "ejemplo"
+        , Space
+        , Str "de"
+        , Space
+        , Str "salgo"
+        , Space
+        , Str "de"
+        , Space
+        , Str "l\237nea"
+        , Space
+        , Str "blando."
+        ]
+    , Para
+        [ Str "Por"
+        , Space
+        , Str "otra"
+        , Space
+        , Str "parte,"
+        , Space
+        , Str "si"
+        , Space
+        , Str "se"
+        , Space
+        , Str "trata"
+        , Space
+        , Str "de"
+        , Space
+        , Str "diferentes"
+        , Space
+        , Str "bloques"
+        , Space
+        , Str "(por"
+        , Space
+        , Str "ejemplo:"
+        , Space
+        , Str "diferentes"
+        , Space
+        , Str "entrevistados),"
+        , Space
+        , Str "debe"
+        , Space
+        , Str "colocar"
+        , Space
+        , Str "un"
+        , Space
+        , Str "salto"
+        , Space
+        , Str "de"
+        , Space
+        , Str "p\225rrafo"
+        , Space
+        , Quoted DoubleQuote [ Str "duro" ]
+        , Space
+        , Str "(enter)."
+        , Space
+        , Str "De"
+        , Space
+        , Str "esta"
+        , Space
+        , Str "manera,"
+        , Space
+        , Str "cada"
+        , Space
+        , Str "bloque"
+        , Space
+        , Str "ser\225"
+        , Space
+        , Str "separado"
+        , Space
+        , Str "por"
+        , Space
+        , Str "un"
+        , Space
+        , Str "espacio"
+        , Space
+        , Str "mayor."
+        ]
+    ]
+, Para
+    [ Str "Algo"
+    , Space
+    , Str "de"
+    , Space
+    , Str "texto"
+    , Space
+    , Str "aleatorio"
+    , Space
+    , Str "para"
+    , Space
+    , Str "separar:"
+    , Space
+    , Str "Phasellus"
+    , Space
+    , Str "vulputate"
+    , Space
+    , Str "aliquet"
+    , Space
+    , Str "scelerisque."
+    , Space
+    , Str "Nullam"
+    , Space
+    , Str "vel"
+    , Space
+    , Str "tellus"
+    , Space
+    , Str "eget"
+    , Space
+    , Str "nisi"
+    , Space
+    , Str "dapibus"
+    , Space
+    , Str "auctor."
+    , Space
+    , Str "Vivamus"
+    , Space
+    , Str "et"
+    , Space
+    , Str "dolor"
+    , Space
+    , Str "ac"
+    , Space
+    , Str "quam"
+    , Space
+    , Str "vestibulum"
+    , Space
+    , Str "iaculis."
+    , Space
+    , Str "Curabitur"
+    , Space
+    , Str "varius"
+    , Space
+    , Str "elit"
+    , Space
+    , Str "in"
+    , Space
+    , Str "pellentesque"
+    , Space
+    , Str "fermentum."
+    , Space
+    , Str "Cras"
+    , Space
+    , Str "pharetra"
+    , Space
+    , Str "mi"
+    , Space
+    , Str "id"
+    , Space
+    , Str "nibh"
+    , Space
+    , Str "laoreet"
+    , Space
+    , Str "vulputate."
+    , Space
+    , Str "Integer"
+    , Space
+    , Str "tristique"
+    , Space
+    , Str "facilisis"
+    , Space
+    , Str "sapien"
+    , Space
+    , Str "ac"
+    , Space
+    , Str "ornare."
+    , Space
+    , Str "Integer"
+    , Space
+    , Str "pretium"
+    , Space
+    , Str "ac"
+    , Space
+    , Str "eros"
+    , Space
+    , Str "et"
+    , Space
+    , Str "sollicitudin."
+    ]
+, Header
+    3
+    ( "ecuaciones-f\243rmulas-y-definiciones-heading-3"
+    , []
+    , []
+    )
+    [ Str "Ecuaciones,"
+    , Space
+    , Str "f\243rmulas"
+    , Space
+    , Str "y"
+    , Space
+    , Str "definiciones"
+    , Space
+    , Str "(Heading"
+    , Space
+    , Str "3)"
+    ]
+, Para
+    [ Str "Para"
+    , Space
+    , Str "incluir"
+    , Space
+    , Str "una"
+    , Space
+    , Str "f\243rmula"
+    , Space
+    , Str "matem\225tica"
+    , Space
+    , Str "dentro"
+    , Space
+    , Str "del"
+    , Space
+    , Str "texto"
+    , Space
+    , Str "puede"
+    , Space
+    , Str "hacerlo"
+    , Space
+    , Str "mediante"
+    , Space
+    , Str "el"
+    , Space
+    , Str "uso"
+    , Space
+    , Str "del"
+    , Space
+    , Str "editor"
+    , Space
+    , Str "de"
+    , Space
+    , Str "f\243rmulas"
+    , Space
+    , Str "de"
+    , Space
+    , Emph [ Str "Microsoft" , Space , Str "Word" ]
+    , Str "."
+    , Space
+    , Str "Estas"
+    , Space
+    , Str "pueden"
+    , Space
+    , Str "estar"
+    , Space
+    , Str "incluidas"
+    , Space
+    , Str "dentro"
+    , Space
+    , Str "del"
+    , Space
+    , Str "cuerpo"
+    , Space
+    , Str "del"
+    , Space
+    , Str "texto"
+    , Space
+    , Str "con"
+    , Space
+    , Str "el"
+    , Space
+    , Str "formato"
+    , Space
+    , Str "normal"
+    , Space
+    , Math InlineMath "y = a + bx + cx^{2}"
+    , Space
+    , Str "o"
+    , Space
+    , Str "bien"
+    , Space
+    , Str "en"
+    , Space
+    , Str "p\225rrafo"
+    , Space
+    , Str "aparte:"
+    ]
+, Para [ Math DisplayMath "y = a + bx + cx^{2}" ]
+, Para
+    [ Str "En"
+    , Space
+    , Str "algunos"
+    , Space
+    , Str "casos"
+    , Space
+    , Str "en"
+    , Space
+    , Str "los"
+    , Space
+    , Str "que"
+    , Space
+    , Str "tenga"
+    , Space
+    , Quoted DoubleQuote [ Str "definiciones" ]
+    , Space
+    , Str "en"
+    , Space
+    , Str "p\225rrafo"
+    , Space
+    , Str "aparte"
+    , Space
+    , Str "(al"
+    , Space
+    , Str "estilo"
+    , Space
+    , Str "matem\225tico)"
+    , Space
+    , Str "puede"
+    , Space
+    , Str "utilizar"
+    , Space
+    , Str "los"
+    , Space
+    , Str "estilos"
+    , Space
+    , Quoted
+        DoubleQuote [ Str "Definition" , Space , Str "Term" ]
+    , Space
+    , Str "(para"
+    , Space
+    , Str "el"
+    , Space
+    , Str "nombre"
+    , Space
+    , Str "de"
+    , Space
+    , Str "lo"
+    , Space
+    , Str "que"
+    , Space
+    , Str "va"
+    , Space
+    , Str "a"
+    , Space
+    , Str "definir)"
+    , Space
+    , Str "y"
+    , Space
+    , Quoted DoubleQuote [ Str "Definition" ]
+    , Space
+    , Str "(para"
+    , Space
+    , Str "la"
+    , Space
+    , Str "definici\243n"
+    , Space
+    , Str "en"
+    , Space
+    , Str "s\237)."
+    , Space
+    , Str "Esto"
+    , Space
+    , Str "ser\237a"
+    , Space
+    , Str "un"
+    , Space
+    , Str "ejemplo:"
+    ]
+, DefinitionList
+    [ ( [ Str "T\233rmino"
+        , Space
+        , Str "a"
+        , Space
+        , Str "definir"
+        ]
+      , [ [ Para
+              [ Str "Esta"
+              , Space
+              , Str "es"
+              , Space
+              , Str "la"
+              , Space
+              , Str "definici\243n"
+              , Space
+              , Str "del"
+              , Space
+              , Str "t\233rmino"
+              , Space
+              , Str "anterior."
+              , Space
+              , Str "La"
+              , Space
+              , Str "misma"
+              , Space
+              , Str "explica"
+              , Space
+              , Str "qu\233"
+              , Space
+              , Str "quiere"
+              , Space
+              , Str "decir"
+              , Space
+              , Str "lo"
+              , Space
+              , Str "que"
+              , Space
+              , Str "defini\243"
+              , Space
+              , Str "anteriormente"
+              ]
+          ]
+        ]
+      )
+    ]
+, Para
+    [ Str "M\225s"
+    , Space
+    , Str "texto"
+    , Space
+    , Str "aleatorio:"
+    , Space
+    , Str "Curabitur"
+    , Space
+    , Str "nec"
+    , Space
+    , Str "odio"
+    , Space
+    , Str "vitae"
+    , Space
+    , Str "neque"
+    , Space
+    , Str "viverra"
+    , Space
+    , Str "ornare"
+    , Space
+    , Str "non"
+    , Space
+    , Str "posuere"
+    , Space
+    , Str "elit."
+    , Space
+    , Str "Quisque"
+    , Space
+    , Str "placerat"
+    , Space
+    , Str "imperdiet"
+    , Space
+    , Str "velit,"
+    , Space
+    , Str "vel"
+    , Space
+    , Str "consequat"
+    , Space
+    , Str "nisl"
+    , Space
+    , Str "vestibulum"
+    , Space
+    , Str "ac."
+    , Space
+    , Str "Fusce"
+    , Space
+    , Str "vitae"
+    , Space
+    , Str "velit"
+    , Space
+    , Str "et"
+    , Space
+    , Str "velit"
+    , Space
+    , Str "vestibulum"
+    , Space
+    , Str "volutpat"
+    , Space
+    , Str "eu"
+    , Space
+    , Str "nec"
+    , Space
+    , Str "eros."
+    ]
+, Header
+    3
+    ( "bloques-de-c\243digo-heading-3" , [] , [] )
+    [ Str "Bloques"
+    , Space
+    , Str "de"
+    , Space
+    , Str "c\243digo"
+    , Space
+    , Str "(Heading"
+    , Space
+    , Str "3)"
+    ]
+, Para
+    [ Str "A"
+    , Space
+    , Str "su"
+    , Space
+    , Str "vez,"
+    , Space
+    , Str "puede"
+    , Space
+    , Str "generar"
+    , Space
+    , Str "un"
+    , Space
+    , Str "bloque"
+    , Space
+    , Str "de"
+    , Space
+    , Str "c\243digo"
+    , Space
+    , Str "utilizando"
+    , Space
+    , Str "un"
+    , Space
+    , Str "p\225rrafo"
+    , Space
+    , Str "s\243lo"
+    , Space
+    , Str "con"
+    , Space
+    , Quoted DoubleQuote [ Str "Surce" , Space , Str "code" ]
+    , Space
+    , Str "como"
+    , Space
+    , Str "se"
+    , Space
+    , Str "hace"
+    , Space
+    , Str "a"
+    , Space
+    , Str "continuaci\243n:"
+    ]
+, CodeBlock
+    ( "" , [] , [] )
+    "for i in Source_code\n  print (i)\n  print(\8220hola mundo\8221)\nend"
+, Para
+    [ Str "Algo"
+    , Space
+    , Str "de"
+    , Space
+    , Str "texto"
+    , Space
+    , Str "aleatorio:"
+    , Space
+    , Str "Lacinia"
+    , Space
+    , Str "quis"
+    , Space
+    , Str "vel"
+    , Space
+    , Str "eros"
+    , Space
+    , Str "donec"
+    , Space
+    , Str "ac"
+    , Space
+    , Str "odio"
+    , Space
+    , Str "tempor."
+    , Space
+    , Str "Eu"
+    , Space
+    , Str "turpis"
+    , Space
+    , Str "egestas"
+    , Space
+    , Str "pretium"
+    , Space
+    , Str "aenean"
+    , Space
+    , Str "pharetra"
+    , Space
+    , Str "magna"
+    , Space
+    , Str "ac."
+    , Space
+    , Str "Nec"
+    , Space
+    , Str "nam"
+    , Space
+    , Str "aliquam"
+    , Space
+    , Str "sem"
+    , Space
+    , Str "et."
+    , Space
+    , Str "Eu"
+    , Space
+    , Str "sem"
+    , Space
+    , Str "integer"
+    , Space
+    , Str "vitae"
+    , Space
+    , Str "justo."
+    , Space
+    , Str "A"
+    , Space
+    , Str "pellentesque"
+    , Space
+    , Str "sit"
+    , Space
+    , Str "amet"
+    , Space
+    , Str "porttitor"
+    , Space
+    , Str "eget"
+    , Space
+    , Str "dolor."
+    , Space
+    , Str "Tortor"
+    , Space
+    , Str "vitae"
+    , Space
+    , Str "purus"
+    , Space
+    , Str "faucibus"
+    , Space
+    , Str "ornare"
+    , Space
+    , Str "suspendisse"
+    , Space
+    , Str "sed"
+    , Space
+    , Str "nisi"
+    , Space
+    , Str "lacus"
+    , Space
+    , Str "sed."
+    , Space
+    , Str "Vitae"
+    , Space
+    , Str "tempus"
+    , Space
+    , Str "quam"
+    , Space
+    , Str "pellentesque"
+    , Space
+    , Str "nec"
+    , Space
+    , Str "nam"
+    , Space
+    , Str "aliquam"
+    , Space
+    , Str "sem."
+    , Space
+    , Str "Leo"
+    , Space
+    , Str "vel"
+    , Space
+    , Str "fringilla"
+    , Space
+    , Str "est"
+    , Space
+    , Str "ullamcorper"
+    , Space
+    , Str "eget."
+    ]
+, Header
+    2
+    ( "marcador-de-elementos-flotantes-heading-2" , [] , [] )
+    [ Str "Marcador"
+    , Space
+    , Str "de"
+    , Space
+    , Str "elementos"
+    , Space
+    , Str "flotantes"
+    , Space
+    , Str "(Heading"
+    , Space
+    , Str "2)"
+    ]
+, Para
+    [ Str "Un"
+    , Space
+    , Str "aspecto"
+    , Space
+    , Str "particular"
+    , Space
+    , Str "de"
+    , Space
+    , Str "la"
+    , Space
+    , Str "propuesta"
+    , Space
+    , Str "es"
+    , Space
+    , Str "que"
+    , Space
+    , Str "los"
+    , Space
+    , Str "elementos"
+    , Space
+    , Str "flotantes"
+    , Space
+    , Str "(tablas"
+    , Space
+    , Str "o"
+    , Space
+    , Str "figuras)"
+    , Space
+    , Str "deben"
+    , Space
+    , Str "ser"
+    , Space
+    , Str "identificados"
+    , Space
+    , Str "con"
+    , Space
+    , Str "marcadores"
+    , Space
+    , Str "especiales."
+    , Space
+    , Str "Para"
+    , Space
+    , Str "marcar"
+    , Space
+    , Str "elementos"
+    , Space
+    , Str "los"
+    , Space
+    , Str "flotantes"
+    , Space
+    , Str "debe"
+    , Space
+    , Str "utilizar"
+    , Space
+    , Str "el"
+    , Space
+    , Str "siguiente"
+    , Space
+    , Str "marcador:"
+    ]
+, CodeBlock
+    ( "FIG_02"
+    , [ "FIG" ]
+    , [ ( "note" , "" )
+      , ( "source"
+        , "Elaboraci\243n propia (ver https://github.com/estedeahora/guri)"
+        )
+      , ( "title" , "Ejemplo de figura (logo gur\237)" )
+      , ( "fignum" , "2" )
+      , ( "path" , "./float/FIG_02.png" )
+      ]
+    )
+    ""
+, Para
+    [ Str "No"
+    , Space
+    , Str "es"
+    , Space
+    , Str "necesario"
+    , Space
+    , Str "que"
+    , Space
+    , Str "utilice"
+    , Space
+    , Str "el"
+    , Space
+    , Str "resaltado,"
+    , Space
+    , Str "aunque"
+    , Space
+    , Str "esto"
+    , Space
+    , Str "puede"
+    , Space
+    , Str "ayudarle"
+    , Space
+    , Str "para"
+    , Space
+    , Str "la"
+    , Space
+    , Str "edici\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "documentos."
+    , Space
+    , Str "Tenga"
+    , Space
+    , Str "en"
+    , Space
+    , Str "cuenta"
+    , Space
+    , Str "que"
+    , Space
+    , Str "este"
+    , Space
+    , Str "marcador"
+    , Space
+    , Str "utiliza"
+    , Space
+    , Str "saltos"
+    , Space
+    , Str "de"
+    , Space
+    , Str "l\237nea"
+    , Space
+    , Str "d\233biles"
+    , Space
+    , Str "(ctr"
+    , Space
+    , Str "+"
+    , Space
+    , Str "enter)"
+    , Space
+    , Str "entre"
+    , Space
+    , Str "sus"
+    , Space
+    , Str "diferentes"
+    , Space
+    , Str "l\237neas."
+    , Space
+    , Str "T\233cnicamente"
+    , Space
+    , Str "es"
+    , Space
+    , Str "posible"
+    , Space
+    , Str "todo"
+    , Space
+    , Str "en"
+    , Space
+    , Str "una"
+    , Space
+    , Str "l\237nea,"
+    , Space
+    , Str "separando"
+    , Space
+    , Str "los"
+    , Space
+    , Str "elementos"
+    , Space
+    , Str "del"
+    , Space
+    , Str "mismo"
+    , Space
+    , Str "por"
+    , Space
+    , Str "un"
+    , Space
+    , Str "espacio,"
+    , Space
+    , Str "pero"
+    , Space
+    , Str "es"
+    , Space
+    , Str "m\225s"
+    , Space
+    , Str "dif\237cil"
+    , Space
+    , Str "de"
+    , Space
+    , Str "leer."
+    , Space
+    , Str "Por"
+    , Space
+    , Str "otra"
+    , Space
+    , Str "parte,"
+    , Space
+    , Str "tenga"
+    , Space
+    , Str "en"
+    , Space
+    , Str "cuenta"
+    , Space
+    , Str "que"
+    , Space
+    , Str "entre"
+    , Space
+    , Str "el"
+    , Space
+    , Str "s\237mbolo"
+    , Space
+    , Str "igual"
+    , Space
+    , Str "("
+    , Quoted DoubleQuote [ Str "=" ]
+    , Str ")"
+    , Space
+    , Str "y"
+    , Space
+    , Str "el"
+    , Space
+    , Str "contenido"
+    , Space
+    , Str "del"
+    , Space
+    , Str "elemento"
+    , Space
+    , Str "no"
+    , Space
+    , Str "debe"
+    , Space
+    , Str "haber"
+    , Space
+    , Str "ning\250n"
+    , Space
+    , Str "espacio"
+    , Space
+    , Str "(o"
+    , Space
+    , Str "se"
+    , Space
+    , Str "producir\225"
+    , Space
+    , Str "un"
+    , Space
+    , Str "error"
+    , Space
+    , Str "en"
+    , Space
+    , Str "el"
+    , Space
+    , Str "documento"
+    , Space
+    , Str "final)."
+    , Space
+    , Str "Si"
+    , Space
+    , Str "desea"
+    , Space
+    , Str "hacer"
+    , Space
+    , Str "referencia"
+    , Space
+    , Str "a"
+    , Space
+    , Str "un"
+    , Space
+    , Str "elemento"
+    , Space
+    , Str "flotante,"
+    , Space
+    , Str "puede"
+    , Space
+    , Str "hacerlo"
+    , Space
+    , Str "utilizando"
+    , Space
+    , Str "el"
+    , Space
+    , Str "siguiente"
+    , Space
+    , Str "marcador"
+    , Space
+    , Link
+        ( "" , [] , [] )
+        [ Str "Figura" , Space , Str "2" ]
+        ( "#FIG_02" , "" )
+    , Space
+    , Str "(nuevamente"
+    , Space
+    , Str "el"
+    , Space
+    , Str "resaltado"
+    , Space
+    , Str "es"
+    , Space
+    , Str "s\243lo"
+    , Space
+    , Str "para"
+    , Space
+    , Str "simplificar"
+    , Space
+    , Str "su"
+    , Space
+    , Str "ubicaci\243n"
+    , Space
+    , Str "durante"
+    , Space
+    , Str "la"
+    , Space
+    , Str "tarea"
+    , Space
+    , Str "y"
+    , Space
+    , Str "no"
+    , Space
+    , Str "ser\225"
+    , Space
+    , Str "visible"
+    , Space
+    , Str "en"
+    , Space
+    , Str "la"
+    , Space
+    , Str "versi\243n"
+    , Space
+    , Str "final)."
+    , Space
+    , Str "Tenga"
+    , Space
+    , Str "en"
+    , Space
+    , Str "cuenta"
+    , Space
+    , Str "que"
+    , Space
+    , Str "esta"
+    , Space
+    , Str "marca"
+    , Space
+    , Str "insertar\225"
+    , Space
+    , Str "la"
+    , Space
+    , Str "palabra"
+    , Space
+    , Quoted DoubleQuote [ Str "Figura" ]
+    , Space
+    , Str "/"
+    , Space
+    , Quoted DoubleQuote [ Str "Tabla" ]
+    , Space
+    , Str "y"
+    , Space
+    , Str "el"
+    , Space
+    , Str "n\250mero"
+    , Space
+    , Str "de"
+    , Space
+    , Str "la"
+    , Space
+    , Str "misma,"
+    , Space
+    , Str "con"
+    , Space
+    , Str "un"
+    , Space
+    , Str "hiperv\237nculo"
+    , Space
+    , Str "a"
+    , Space
+    , Str "la"
+    , Space
+    , Str "misma."
+    ]
+, Para
+    [ Str "Recuerde"
+    , Space
+    , Str "que"
+    , Space
+    , Str "cada"
+    , Space
+    , Str "una"
+    , Space
+    , Str "de"
+    , Space
+    , Str "estas"
+    , Space
+    , Str "figuras"
+    , Space
+    , Str "o"
+    , Space
+    , Str "tablas"
+    , Space
+    , Str "deben"
+    , Space
+    , Str "estar"
+    , Space
+    , Str "en"
+    , Space
+    , Str "una"
+    , Space
+    , Str "carpeta"
+    , Space
+    , Str "con"
+    , Space
+    , Str "el"
+    , Space
+    , Str "nombre"
+    , Space
+    , Quoted DoubleQuote [ Str "float" ]
+    , Space
+    , Str "(dentro"
+    , Space
+    , Str "de"
+    , Space
+    , Str "la"
+    , Space
+    , Str "carpeta"
+    , Space
+    , Str "del"
+    , Space
+    , Str "art\237culo)"
+    , Space
+    , Str "y"
+    , Space
+    , Str "deben"
+    , Space
+    , Str "tener"
+    , Space
+    , Str "el"
+    , Space
+    , Str "mismo"
+    , Space
+    , Str "nombre"
+    , Space
+    , Str "que"
+    , Space
+    , Str "indica"
+    , Space
+    , Str "en"
+    , Space
+    , Str "el"
+    , Space
+    , Str "bloque"
+    , Space
+    , Str "de"
+    , Space
+    , Str "marcaci\243n"
+    , Space
+    , Str "(en"
+    , Space
+    , Str "el"
+    , Space
+    , Str "campo"
+    , Space
+    , Quoted DoubleQuote [ Str "include" ]
+    , Str ")."
+    , Space
+    , Str "Este"
+    , Space
+    , Str "nombre"
+    , Space
+    , Str "no"
+    , Space
+    , Str "deber\225"
+    , Space
+    , Str "incluir"
+    , Space
+    , Str "la"
+    , Space
+    , Str "extensi\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "formato"
+    , Space
+    , Str "del"
+    , Space
+    , Str "archivo"
+    , Space
+    , Str "(png,"
+    , Space
+    , Str "jpg,"
+    , Space
+    , Str "etc.)."
+    , Space
+    , Str "Por"
+    , Space
+    , Str "su"
+    , Space
+    , Str "parte,"
+    , Space
+    , Str "si"
+    , Space
+    , Str "el"
+    , Space
+    , Str "elemento"
+    , Space
+    , Str "flotante"
+    , Space
+    , Str "es"
+    , Space
+    , Str "una"
+    , Space
+    , Str "tabla,"
+    , Space
+    , Str "deber\225"
+    , Space
+    , Str "proveer"
+    , Space
+    , Str "las"
+    , Space
+    , Str "mismas"
+    , Space
+    , Str "en"
+    , Space
+    , Str "formato"
+    , Space
+    , Str "tex"
+    , Space
+    , Str "(para"
+    , Space
+    , Str "la"
+    , Space
+    , Str "salida"
+    , Space
+    , Str "en"
+    , Space
+    , Str "pdf)"
+    , Space
+    , Str "y"
+    , Space
+    , Str "html"
+    , Space
+    , Str "(usada"
+    , Space
+    , Str "en"
+    , Space
+    , Str "la"
+    , Space
+    , Str "salida"
+    , Space
+    , Str "xml-jats"
+    , Space
+    , Str "y"
+    , Space
+    , Str "html)."
+    ]
+, Header
+    2
+    ( "el-uso-de-la-herramienta-de-control-de-cambios-heading-2"
+    , []
+    , []
+    )
+    [ Str "El"
+    , Space
+    , Str "uso"
+    , Space
+    , Str "de"
+    , Space
+    , Str "la"
+    , Space
+    , Str "herramienta"
+    , Space
+    , Str "de"
+    , Space
+    , Quoted
+        DoubleQuote
+        [ Str "control" , Space , Str "de" , Space , Str "cambios" ]
+    , Space
+    , Str "(Heading"
+    , Space
+    , Str "2)"
+    ]
+, Para
+    [ Str "Usted"
+    , Space
+    , Str "puede"
+    , Space
+    , Str "introducir"
+    , Space
+    , Str "cambios"
+    , Space
+    , Str "con"
+    , Space
+    , Str "la"
+    , Space
+    , Str "herramienta"
+    , Space
+    , Quoted
+        DoubleQuote
+        [ Str "control" , Space , Str "de" , Space , Str "cambios" ]
+    , Space
+    , Str "de"
+    , Space
+    , Emph [ Str "Microsoft" , Space , Str "Word" ]
+    , Str ","
+    , Space
+    , Str "de"
+    , Space
+    , Str "manera"
+    , Space
+    , Str "que"
+    , Space
+    , Str "el"
+    , Space
+    , Str "documento"
+    , Space
+    , Str "final"
+    , Space
+    , Str "ser\225"
+    ]
+, Header
+    1
+    ( "comentarios-finales" , [] , [] )
+    [ Str "Comentarios" , Space , Str "finales" ]
+, Para
+    [ Str "Tenga"
+    , Space
+    , Str "en"
+    , Space
+    , Str "cuenta"
+    , Space
+    , Str "que"
+    , Space
+    , Str "este"
+    , Space
+    , Str "documento"
+    , Space
+    , Str "no"
+    , Space
+    , Str "es"
+    , Space
+    , Str "un"
+    , Space
+    , Str "manual,"
+    , Space
+    , Str "sino"
+    , Space
+    , Str "s\243lo"
+    , Space
+    , Str "un"
+    , Space
+    , Str "ejemplo"
+    , Space
+    , Str "de"
+    , Space
+    , Str "c\243mo"
+    , Space
+    , Str "puede"
+    , Space
+    , Str "realizarse"
+    , Space
+    , Str "la"
+    , Space
+    , Str "preparaci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "documentos"
+    , Space
+    , Str "finales"
+    , Space
+    , Str "en"
+    , Space
+    , Emph [ Str "Microsoft" , Space , Str "Word" ]
+    , Str "."
+    , Space
+    , Str "Para"
+    , Space
+    , Str "una"
+    , Space
+    , Str "explicaci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "la"
+    , Space
+    , Str "instalaci\243n,"
+    , Space
+    , Str "configuraci\243n"
+    , Space
+    , Str "global"
+    , Space
+    , Str "de"
+    , Space
+    , Str "su"
+    , Space
+    , Str "revista"
+    , Space
+    , Str "y"
+    , Space
+    , Str "del"
+    , Space
+    , Str "proceso"
+    , Space
+    , Str "de"
+    , Space
+    , Str "preparaci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Str "documentos"
+    , Space
+    , Str "debe"
+    , Space
+    , Str "leer"
+    , Space
+    , Str "los"
+    , Space
+    , Str "documentos"
+    , Space
+    , Str "disponibles"
+    , Space
+    , Str "en"
+    , Space
+    , Str "el"
+    , Space
+    , Str "repositorio:"
+    , Space
+    , Link
+        ( "" , [ "uri" ] , [] )
+        [ Str "https://github.com/estedeahora/guri/tree/main/manual"
+        ]
+        ( "https://github.com/estedeahora/guri/tree/main/manual"
+        , ""
+        )
+    ]
+, Para
+    [ Str "Recuerde"
+    , Space
+    , Str "que"
+    , Space
+    , Str "este"
+    , Space
+    , Str "software"
+    , Space
+    , Str "es"
+    , Space
+    , Str "distribuido"
+    , Space
+    , Str "bajo"
+    , Space
+    , Str "una"
+    , Space
+    , Str "licencia\160"
+    , Link
+        ( "" , [] , [] )
+        [ Str "Creative"
+        , Space
+        , Str "Commons"
+        , Space
+        , Str "Attribution-NonCommercial-ShareAlike"
+        , Space
+        , Str "4.0"
+        , Space
+        , Str "International"
+        , Space
+        , Str "License"
+        ]
+        ( "http://creativecommons.org/licenses/by-nc-sa/4.0/" , "" )
+    , Str "."
+    , Space
+    , Str "El"
+    , Space
+    , Str "software"
+    , Space
+    , Str "no"
+    , Space
+    , Str "ofrece"
+    , Space
+    , Str "garant\237a"
+    , Space
+    , Str "de"
+    , Space
+    , Str "ning\250n"
+    , Space
+    , Str "tipo."
+    , Space
+    , Str "Se"
+    , Space
+    , Str "solicita"
+    , Space
+    , Str "que"
+    , Space
+    , Str "si"
+    , Space
+    , Str "su"
+    , Space
+    , Str "revista"
+    , Space
+    , Str "utiliza"
+    , Space
+    , Str "esta"
+    , Space
+    , Str "herramienta"
+    , Space
+    , Str "como"
+    , Space
+    , Str "parte"
+    , Space
+    , Str "de"
+    , Space
+    , Str "su"
+    , Space
+    , Str "proceso"
+    , Space
+    , Str "editorial"
+    , Space
+    , Str "agregue"
+    , Space
+    , Str "el"
+    , Space
+    , Str "siguiente"
+    , Space
+    , Str "texto"
+    , Space
+    , Str "dentro"
+    , Space
+    , Str "de"
+    , Space
+    , Str "su"
+    , Space
+    , Str "p\225gina"
+    , Space
+    , Str "web"
+    , Space
+    , Str "(habitualmente"
+    , Space
+    , Str "dentro"
+    , Space
+    , Str "de"
+    , Space
+    , Str "la"
+    , Space
+    , Str "secci\243n"
+    , Space
+    , Str "de"
+    , Space
+    , Quoted
+        SingleQuote [ Str "pol\237tica" , Space , Str "editorial" ]
+    , Str ")"
+    , Space
+    , Str "en"
+    , Space
+    , Str "los"
+    , Space
+    , Str "diferentes"
+    , Space
+    , Str "idiomas"
+    , Space
+    , Str "que"
+    , Space
+    , Str "utilice"
+    , Space
+    , Str "en"
+    , Space
+    , Str "la"
+    , Space
+    , Str "revista:"
+    ]
+, BlockQuote
+    [ Para
+        [ Emph [ Str "Espa\241ol:" ]
+        , LineBreak
+        , Str "Los"
+        , Space
+        , Str "documentos"
+        , Space
+        , Str "finales"
+        , Space
+        , Str "de"
+        , Space
+        , Str "esta"
+        , Space
+        , Str "revista"
+        , Space
+        , Str "fueron"
+        , Space
+        , Str "generados"
+        , Space
+        , Str "utilizando\160"
+        , Link
+            ( "" , [] , [] )
+            [ Str "~!guri_" ]
+            ( "https://github.com/estedeahora/guri" , "" )
+        , Str "."
+        ]
+    , Para
+        [ Emph [ Str "English:" ]
+        , LineBreak
+        , Str "The"
+        , Space
+        , Str "final"
+        , Space
+        , Str "documents"
+        , Space
+        , Str "of"
+        , Space
+        , Str "this"
+        , Space
+        , Str "journal"
+        , Space
+        , Str "were"
+        , Space
+        , Str "generated"
+        , Space
+        , Str "using\160"
+        , Link
+            ( "" , [] , [] )
+            [ Str "~!guri_" ]
+            ( "https://github.com/estedeahora/guri" , "" )
+        , Str "."
+        ]
+    , Para
+        [ Emph [ Str "Portugu\234s:" ]
+        , LineBreak
+        , Str "Os"
+        , Space
+        , Str "documentos"
+        , Space
+        , Str "finais"
+        , Space
+        , Str "desta"
+        , Space
+        , Str "revista"
+        , Space
+        , Str "foram"
+        , Space
+        , Str "gerados"
+        , Space
+        , Str "usando\160"
+        , Link
+            ( "" , [] , [] )
+            [ Str "~!guri_" ]
+            ( "https://github.com/estedeahora/guri" , "" )
+        , Str "."
+        ]
+    ]
+, Div
+    ( "Credit" , [ "Paratext" ] , [] )
+    [ Para
+        [ Strong [ Str "Serrati:" ]
+        , Space
+        , Str "Conceptualizaci\243n"
+        , Space
+        , Str "(Conceptualization);"
+        , Space
+        , Str "Curaci\243n"
+        , Space
+        , Str "de"
+        , Space
+        , Str "datos"
+        , Space
+        , Str "(Data"
+        , Space
+        , Str "curation);"
+        , Space
+        , Str "An\225lisis"
+        , Space
+        , Str "formal"
+        , Space
+        , Str "(Formal"
+        , Space
+        , Str "Analysis);"
+        , Space
+        , Str "Adquisici\243n"
+        , Space
+        , Str "de"
+        , Space
+        , Str "Financiamiento"
+        , Space
+        , Str "(Funding"
+        , Space
+        , Str "acquisition);"
+        , Space
+        , Str "Investigaci\243n"
+        , Space
+        , Str "(Investigation);"
+        , Space
+        , Str "Metodolog\237a"
+        , Space
+        , Str "(Methodology);"
+        , Space
+        , Str "Administraci\243n"
+        , Space
+        , Str "de"
+        , Space
+        , Str "proyecto"
+        , Space
+        , Str "(Project"
+        , Space
+        , Str "administration);"
+        , Space
+        , Str "Recursos"
+        , Space
+        , Str "(Resources);"
+        , Space
+        , Str "Software"
+        , Space
+        , Str "(Software);"
+        , Space
+        , Str "Supervisi\243n"
+        , Space
+        , Str "(Supervision);"
+        , Space
+        , Str "Validaci\243n"
+        , Space
+        , Str "(Validation);"
+        , Space
+        , Str "Visualizaci\243n"
+        , Space
+        , Str "(Visualization);"
+        , Space
+        , Str "Redacci\243n"
+        , Space
+        , Str "-"
+        , Space
+        , Str "preparaci\243n"
+        , Space
+        , Str "del"
+        , Space
+        , Str "borrador"
+        , Space
+        , Str "original"
+        , Space
+        , Str "(Writing"
+        , Space
+        , Str "\8211"
+        , Space
+        , Str "original"
+        , Space
+        , Str "draft);"
+        , Space
+        , Str "Redacci\243n"
+        , Space
+        , Str "-"
+        , Space
+        , Str "revisi\243n"
+        , Space
+        , Str "y"
+        , Space
+        , Str "edici\243n"
+        , Space
+        , Str "(Writing"
+        , Space
+        , Str "\8211"
+        , Space
+        , Str "review"
+        , Space
+        , Str "&"
+        , Space
+        , Str "editing)."
+        ]
+    ]
+, Header
+    1
+    ( "referencias-bibliogr\225ficas" , [] , [] )
+    [ Str "Referencias" , Space , Str "bibliogr\225ficas" ]
+, Div
+    ( "refs"
+    , [ "references" , "csl-bib-body" , "hanging-indent" ]
+    , [ ( "entry-spacing" , "0" ) ]
+    )
+    [ Div
+        ( "ref-29011" , [ "csl-entry" ] , [] )
+        [ Para
+            [ Str "Serrati,"
+            , Space
+            , Str "Pablo"
+            , Space
+            , Str "Santiago."
+            , Space
+            , Str "2024."
+            , Space
+            , Span
+                ( "" , [] , [] )
+                [ Str "\171" , Str "~!gur\237_" , Str "\187" ]
+            , Str "."
+            , Space
+            , Str "R."
+            , Space
+            , Link
+                ( "" , [] , [] )
+                [ Str "https://github.com/estedeahora/guri" ]
+                ( "https://github.com/estedeahora/guri" , "" )
+            , Str "."
+            ]
+        ]
+    ]
+]

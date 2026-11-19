@@ -1,11 +1,17 @@
 # Herramientas de pruebas; no forman parte de la API del paquete.
 golden_files <- function(path) {
-  sort(list.files(path, pattern = "\\.(md|tex|html|xml)$",
+  sort(list.files(path, pattern = "(\\.(md|tex|html|xml)|_AST\\.native)$",
                   recursive = TRUE, all.files = TRUE))
 }
 
 golden_hashes <- function(path, files) {
   stats::setNames(as.list(unname(tools::md5sum(file.path(path, files)))), files)
+}
+
+golden_same_hashes <- function(expected, actual) {
+  # A manifest maps paths to hashes; locale-dependent path order is irrelevant.
+  identical(expected[sort(names(expected), method = "radix")],
+            actual[sort(names(actual), method = "radix")])
 }
 
 golden_copy <- function(from, to, files) {
@@ -44,12 +50,39 @@ golden_normalize_versions <- function(text, format) {
   text
 }
 
+golden_normalize_native <- function(text) {
+  quoted <- r"("(?:[^"\\]|\\.)*")"
+  pair <- paste0("\\(\\s*", quoted, "\\s*,\\s*", quoted, "\\s*\\)")
+  # Pandoc can reorder key-value pairs and wrap them differently in figure and table attributes.
+  attrs <- paste0(r"(\(\s*"(FIG|TAB)_[^"]+"\s*,\s*\[\s*"\1"\s*\]\s*,\s*\[\s*)",
+                  pair, "(?:\\s*,\\s*", pair, ")*\\s*\\]\\s*\\)")
+  positions <- gregexpr(attrs, text, perl = TRUE)
+  blocks <- regmatches(text, positions)[[1L]]
+  regmatches(text, positions) <- list(vapply(blocks, function(block) {
+    strings <- regmatches(block, gregexpr(quoted, block, perl = TRUE))[[1L]]
+    keys <- strings[seq.int(3L, length(strings), by = 2L)]
+    if (anyDuplicated(keys)) return(block)
+    values <- strings[seq.int(4L, length(strings), by = 2L)]
+    sorted <- order(keys, method = "radix")
+    pairs <- paste0("( ", keys[sorted], " , ", values[sorted], " )")
+    paste0("( ", strings[1L], " , [ ", strings[2L], " ] , [ ",
+           paste(pairs, collapse = "\n      , "), " ] )")
+  }, character(1)))
+  text
+}
+
 golden_normalize <- function(file) {
   text <- readChar(file, nchars = file.info(file)$size, useBytes = TRUE)
   Encoding(text) <- "UTF-8"
   text <- sub("^\ufeff", "", text)
   text <- gsub("\r\n", "\n", text, fixed = TRUE)
   format <- tools::file_ext(file)
+  if (format == "native") return(golden_normalize_native(text))
+  if (endsWith(file, "_crossref.xml")) {
+    text <- gsub(r"((?m)^(<timestamp>)[0-9]+(</timestamp>)$)", "\\1GENERATED_TIME\\2", text, perl = TRUE)
+    return(sub(r"((?m)^(<doi_batch_id>[^<]*_)[0-9]+(</doi_batch_id>)$)",
+               "\\1GENERATED_TIME\\2", text, perl = TRUE))
+  }
   if (format != "md") return(golden_normalize_versions(text, format))
   final_newline <- endsWith(text, "\n")
   lines <- strsplit(text, "\n", fixed = TRUE)[[1]]
@@ -128,11 +161,14 @@ golden_collect <- function(journal, articles, target, jats_schema = NULL) {
     id <- sub("_.*", "", article)
     path <- file.path(journal, "vol10num1", article)
     appendices <- list.files(path, pattern = paste0("^", id, "_app[0-9]+\\.docx$"))
-    names <- c(paste0(id, c(".md", ".tex", ".html", ".xml")),
+    names <- c(paste0(id, c(".md", ".tex", ".html", ".xml", "_AST.native")),
                sub("\\.docx$", ".md", appendices))
+    md <- file.path(path, "_temp", paste0(id, ".md"))
+    if (file.exists(md) && !is.null(rmarkdown::yaml_front_matter(md)$article$doi))
+      names <- c(names, paste0(id, "_crossref.xml"))
     required <- c(required, file.path("vol10num1", article, names))
     for (dir in c("_temp", "_output")) {
-      pattern <- if (dir == "_temp") "\\.(md|tex)$" else "\\.(html|xml)$"
+      pattern <- if (dir == "_temp") "(\\.(md|tex)|_crossref\\.xml|_AST\\.native)$" else "\\.(html|xml)$"
       generated <- list.files(file.path(path, dir), pattern = pattern)
       for (file in generated) {
         dest <- file.path(target, "vol10num1", article, file)
@@ -147,8 +183,10 @@ golden_collect <- function(journal, articles, target, jats_schema = NULL) {
     if (file.info(file.path(target, file))$size == 0) stop("Producto vacío: ", file)
     if (grepl("\\.xml$", file)) {
       xml <- xml2::read_xml(file.path(target, file), options = "NONET")
-      if (xml2::xml_name(xml) != "article") stop("No es un artículo JATS: ", file)
-      if (!is.null(jats_schema)) {
+      expected <- if (endsWith(file, "_crossref.xml")) "doi_batch" else "article"
+      if (xml2::xml_name(xml) != expected)
+        stop("Raíz XML inesperada en ", file, ". Se esperaba: ", expected)
+      if (expected == "article" && !is.null(jats_schema)) {
         valid <- xml2::xml_validate(xml, jats_schema)
         if (!isTRUE(valid))
           stop("XML fuera del esquema JATS (", file, ").\n",
@@ -185,7 +223,7 @@ golden_report <- function(reference, actual, run, approved, jats_xsd = NULL) {
     "author: guri golden", "tipo: resultado", "---", "", paste("#", status), "",
     "Generación: guri::guri_outputs(art_id = 'all', issue = 'vol10num1', journal = 'example').",
     "La entrada pública usa los conversores, filtros, plantillas y compilación PDF de guri.",
-    "Se comparan MD, LaTeX, HTML y JATS; el PDF se genera, sin comparación visual.",
+    "Se comparan MD, LaTeX, HTML, JATS, Crossref y AST. El PDF se genera sin comparación visual.",
     if (is.null(jats_xsd)) "JATS: se comprobó la lectura del XML y su elemento raíz." else
       paste0("Los XML generados pasaron la validación JATS con ", jats_xsd, "."),
     "",
@@ -252,7 +290,7 @@ golden_run <- function(root = getwd(), pandoc_dir = Sys.getenv("GURI_TEST_PANDOC
       stop("Faltan PDF de la ejecución completa de guri_outputs.")
     manifest$pdfs <- golden_hashes(journal, pdfs)
     golden_collect(journal, input$articles, file.path(run, "actual"), jats_schema)
-    if (!identical(manifest$inputs,
+    if (!golden_same_hashes(manifest$inputs,
                    golden_hashes(input$path, input$files)))
       stop("Las entradas originales cambiaron durante la prueba.")
     NULL
@@ -267,7 +305,7 @@ golden_run <- function(root = getwd(), pandoc_dir = Sys.getenv("GURI_TEST_PANDOC
                                     golden_files(file.path(run, "actual")))
   yaml::write_yaml(manifest, manifest_path)
   ref <- yaml::read_yaml(file.path(base, "reference.yaml"))
-  if (!identical(ref$files, golden_hashes(file.path(base, "reference"),
+  if (!golden_same_hashes(ref$files, golden_hashes(file.path(base, "reference"),
                                          golden_files(file.path(base, "reference")))))
     stop("La referencia no coincide con reference.yaml; revisar antes de comparar.")
   approved <- isTRUE(ref$approved)
@@ -289,12 +327,12 @@ golden_accept <- function(run_id, reviewer, reason, root = getwd()) {
   manifest <- yaml::read_yaml(file.path(run, "run.yaml"))
   actual <- file.path(run, "actual")
   if (!isTRUE(manifest$complete)) stop("No se puede aprobar una generación incompleta.")
-  if (!identical(manifest$outputs, golden_hashes(actual, golden_files(actual))))
+  if (!golden_same_hashes(manifest$outputs, golden_hashes(actual, golden_files(actual))))
     stop("Los productos de la ejecución cambiaron; volver a generar.")
   inputs <- golden_inputs(root)
-  if (!identical(manifest$inputs,
+  if (!golden_same_hashes(manifest$inputs,
                  golden_hashes(inputs$path, inputs$files)) ||
-      !identical(manifest$code, golden_code(root)))
+      !golden_same_hashes(manifest$code, golden_code(root)))
     stop("El código o las entradas cambiaron; volver a generar y revisar.")
   reference <- file.path(base, "reference")
   stale <- setdiff(golden_files(reference), golden_files(actual))

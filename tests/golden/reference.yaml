@@ -1,10 +1,10 @@
 schema: 1
 approved: yes
-approved_at: 2026-11-19T15:25:30-0300
-reviewer: Mantenedor de guri (pedido directo)
-reason: 'Adoptar la salida HTML de d126d6a: metadatos de indexación y ajuste de puntuación
-  en el texto de licencia. Los demás productos coinciden en la comparación.'
-run: 20261119-151245-d1c64e53c53
+approved_at: 2026-11-19T17:24:30-0300
+reviewer: ARQ, por indicación del mantenedor
+reason: Incorporar tres XML de Crossref y tres AST nativos. Los 14 productos que ya
+  tenían referencia coinciden.
+run: 20261119-172231-4ce0c7b361e
 toolchain:
   r: R version 4.6.1 (2026-06-24 ucrt)
   pandoc: '3.5'
@@ -105,24 +105,30 @@ code:
   R/guri_install.R: 08ba5d8333397e09f3e9f230c0fae854
   R/guri_list_articles.R: 3edc47b116b5ebbe1938257c1a4ae76f
   R/guri_make_journal.R: cb6c6f716951441227113b8da71d558e
-  R/guri_outputs.R: 7e7253926772565970c3e2c5047dfb99
+  R/guri_outputs.R: 6d4a5ca0bde85ba71d9db6c4fe4294fb
   R/guri_to_format.R: b8f771a5377ca1bdbaee908f2d443ecf
   R/sysdata.rda: 94d3e5bd88938b86054e426760187318
   R/utils.R: f9ac4704ea917f40372ffbed195768b2
   tests/golden/run.R: f301b7bae8938a00f97ee45450ca4597
-  tests/testthat/helper-golden.R: de3c7a43b2c078866f57c9d9258d0668
+  tests/testthat/helper-golden.R: 91da0891efc4990d732ee64474b524b3
 files:
   vol10num1/art101_lorem-ipsum/art101.html: e57d4f006616f16cb3415c57b1a8ea68
-  vol10num1/art101_lorem-ipsum/art101.md: 52887102799ae2e6a93983a88069097d
+  vol10num1/art101_lorem-ipsum/art101.md: 7688fff47dc0cc284b467767a5898b95
   vol10num1/art101_lorem-ipsum/art101.tex: 6f43f0cbef8fbc08be32507e53a09285
   vol10num1/art101_lorem-ipsum/art101.xml: 0f14c38caf07676961c341578e1ea18d
   vol10num1/art101_lorem-ipsum/art101_app1.md: 3c6ffff2449014fead459b350f5ad9cb
   vol10num1/art101_lorem-ipsum/art101_app2.md: d832cb192179aec8a6605fad2ca53cfb
+  vol10num1/art101_lorem-ipsum/art101_AST.native: 874f07a44e4a38021ef280a066549af8
+  vol10num1/art101_lorem-ipsum/art101_crossref.xml: 06a856b686d0acccae7a3e03e490ea6f
   vol10num1/art201_ref-doc-es/art201.html: c6b134fb6d43e35a41b1fa0baf3ac66b
   vol10num1/art201_ref-doc-es/art201.md: 08b493b377cf84235f0e28ca5514d0db
   vol10num1/art201_ref-doc-es/art201.tex: cce1a1ee15f06bf3e2607d57152eb809
   vol10num1/art201_ref-doc-es/art201.xml: a1c04c8a15a4779b8e361951ff11379b
+  vol10num1/art201_ref-doc-es/art201_AST.native: f5aa82dcc0f3359749013af068de3948
+  vol10num1/art201_ref-doc-es/art201_crossref.xml: aa219e94f72ab1247673eb0a65d434a8
   vol10num1/art301_free-kick/art301.html: dc49c0b461ef887f549595b757a781ad
   vol10num1/art301_free-kick/art301.md: dda50089649ec175a8de6eec4acacf22
   vol10num1/art301_free-kick/art301.tex: a96fa306f5df885a0a9beb76988ae3f7
   vol10num1/art301_free-kick/art301.xml: 90e1b32862d3ef9afea015169f5bebff
+  vol10num1/art301_free-kick/art301_AST.native: bc0b40c2505ec108daf6ba4c2df4590e
+  vol10num1/art301_free-kick/art301_crossref.xml: 49812c2efc4b7e4405cac188175322ba
