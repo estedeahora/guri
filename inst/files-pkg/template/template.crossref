@@ -61,6 +61,7 @@ $if(it.given-names)$
 <given_name>$it.given-names$$if(it.dropping-particle)$ ${it.dropping-particle}$endif$</given_name>
 $endif$
 <surname>$if(it.non-dropping-particle)$${it.non-dropping-particle} $endif$$it.surname$</surname>
+$if(author.institution)$
 <affiliations>
 $for(author.institution)$
 <institution>
@@ -75,6 +76,7 @@ $if(it.country)$<institution_place>$it.country$</institution_place>$endif$
 </institution>
 $endfor$
 </affiliations>
+$endif$
 $if(it.orcid)$
 <ORCID authenticated="true">https://orcid.org/$it.orcid$</ORCID>
 $endif$
