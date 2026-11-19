@@ -1,10 +1,10 @@
 schema: 1
 approved: yes
-approved_at: 2026-11-17T17:14:41-0300
-reviewer: Codex, según la revisión del mantenedor
-reason: Adoptar la edición actual revisada, incluida la cita de Cicero. Reproducida
-  desde la única revista de ejemplo del paquete.
-run: 20261117-171117-5be45471744d
+approved_at: 2026-11-19T15:25:30-0300
+reviewer: Mantenedor de guri (pedido directo)
+reason: 'Adoptar la salida HTML de d126d6a: metadatos de indexación y ajuste de puntuación
+  en el texto de licencia. Los demás productos coinciden en la comparación.'
+run: 20261119-151245-d1c64e53c53
 toolchain:
   r: R version 4.6.1 (2026-06-24 ucrt)
   pandoc: '3.5'
@@ -62,7 +62,7 @@ code:
   inst/files-pkg/filters/article-metadata.lua: 445cf4e6a00211ca181a3f59c60dc9bd
   inst/files-pkg/filters/author-to-canonical.lua: 5a09bdf6b2c98c4b1fdf08f09331de92
   inst/files-pkg/filters/babel-lang.lua: 66995f29bc9d19e41c723c560bf1122d
-  inst/files-pkg/filters/book-info.lua: f6a00bc87b18dd9e4587d266e4aee088
+  inst/files-pkg/filters/book-info.lua: 36761462e20d4b509992ba165f6dbf9b
   inst/files-pkg/filters/continuous-publication.lua: c30927ca299fc05ccc83ec4389beebe8
   inst/files-pkg/filters/country-codes.lua: db7db7127196a21f68feadff103d51d1
   inst/files-pkg/filters/cross-references.lua: a3afc8c9a7f5f403fa4d345f2d1f90e7
@@ -73,23 +73,25 @@ code:
   inst/files-pkg/filters/CSV.lua: 8fb590ecf7beef74f70c454e13dc7419
   inst/files-pkg/filters/doi-builder.lua: 95b0f794f13cef3d2815211882fe8fc4
   inst/files-pkg/filters/include-files.lua: c5c4a07fb4c1cfc5ff6bfab3e1bb5dea
-  inst/files-pkg/filters/include-float-in-format.lua: a3606dadf9e173c4882f4914e3bed232
-  inst/files-pkg/filters/include-float-marks.lua: a738d4af3e777e4e75a1da2e962eb043
-  inst/files-pkg/filters/language-elements.lua: 87dbdad867c7bdeaf98abf262942c5b9
-  inst/files-pkg/filters/metadata-div-before-bib.lua: 9f1f99c10e591a3b72a25ae5562784d3
+  inst/files-pkg/filters/include-float-in-format.lua: 8df8473f7087c9cdd270f429cf64683b
+  inst/files-pkg/filters/include-float-marks.lua: b8afaab62aec6128c03936225cd3041c
+  inst/files-pkg/filters/language-elements.lua: 57885af3bba93b5c7c593db38a803e07
+  inst/files-pkg/filters/metadata-div-before-bib.lua: b54888535a8fe584013c3504189fed9b
   inst/files-pkg/filters/metadata-format-in-text.lua: 784dbe3d368a2e4e6900a3635c4e9141
   inst/files-pkg/filters/paises.csv: fe0dffc63cdaf8e5447f63b8e6cdb942
   inst/files-pkg/filters/unhighlight.lua: 4e014f8e1810c47ed4f7bea04b0f4303
+  inst/files-pkg/filters/valid-doi.lua: 3dc91924b270e9dee4b43318b5a0ae9a
   inst/files-pkg/filters/zotero-translate.lua: e5d47c15c8c9c435ba568df2580c0cc3
   inst/files-pkg/pandoc/html_metadata.yaml: 73930acb8c26cfe3138d290f77da1674
   inst/files-pkg/pandoc/latex_metadata.yaml: 95a1ca11a5c57077dfbeee78ea39d83e
   inst/files-pkg/template/affiliations.jats: 4a99181da07dc1d9109bdebd450064f8
   inst/files-pkg/template/affiliations.scielo: 33664f114575ef9fe950e2605bf9146d
   inst/files-pkg/template/custom_journal.sty: cfa9bef9775e36780ce99fe7b9a49cb9
+  inst/files-pkg/template/index_metadata.html: ad4bc7ea01bb54aabd87778eebf784c8
   inst/files-pkg/template/styles.html: 3ff1f9a28dd6f37e0a698c96bcd0f9c6
-  inst/files-pkg/template/template.crossref: f796e648788f06e57c554a0ae6161942
+  inst/files-pkg/template/template.crossref: 3451484e8a7ca566278e709f68367100
   inst/files-pkg/template/template.epub: 90b21e136978d91086873ea62abf1921
-  inst/files-pkg/template/template.html: c1ee7353373a77fb2e808a776f1e77ec
+  inst/files-pkg/template/template.html: d582c8d02721a09c1ec5c31e6c5d6b03
   inst/files-pkg/template/template.jats_publishing: 9763db37d8433a6ca0839e11c25edfb9
   inst/files-pkg/template/template.latex: 9ff9e9debbc924853967fe63298d90b2
   inst/files-pkg/template/template.scielo: 4d96c29a65afaa361894adffd6939f1d
@@ -105,22 +107,22 @@ code:
   R/guri_make_journal.R: cb6c6f716951441227113b8da71d558e
   R/guri_outputs.R: 7e7253926772565970c3e2c5047dfb99
   R/guri_to_format.R: b8f771a5377ca1bdbaee908f2d443ecf
-  R/sysdata.rda: fe17a76d76190f436e8e7cd8c5d1efae
+  R/sysdata.rda: 94d3e5bd88938b86054e426760187318
   R/utils.R: f9ac4704ea917f40372ffbed195768b2
   tests/golden/run.R: f301b7bae8938a00f97ee45450ca4597
-  tests/testthat/helper-golden.R: 592350c4b15e761483a5e550d21bb5df
+  tests/testthat/helper-golden.R: de3c7a43b2c078866f57c9d9258d0668
 files:
-  vol10num1/art101_lorem-ipsum/art101.html: f1418e3a2286999be674e78db6ee527e
-  vol10num1/art101_lorem-ipsum/art101.md: dca500188fcaaf1bd7083aeaaacb5959
+  vol10num1/art101_lorem-ipsum/art101.html: e57d4f006616f16cb3415c57b1a8ea68
+  vol10num1/art101_lorem-ipsum/art101.md: 52887102799ae2e6a93983a88069097d
   vol10num1/art101_lorem-ipsum/art101.tex: 6f43f0cbef8fbc08be32507e53a09285
   vol10num1/art101_lorem-ipsum/art101.xml: 0f14c38caf07676961c341578e1ea18d
   vol10num1/art101_lorem-ipsum/art101_app1.md: 3c6ffff2449014fead459b350f5ad9cb
   vol10num1/art101_lorem-ipsum/art101_app2.md: d832cb192179aec8a6605fad2ca53cfb
-  vol10num1/art201_ref-doc-es/art201.html: 08338906ce9fc7443bc7ae4500a6b97f
-  vol10num1/art201_ref-doc-es/art201.md: 35a9b4e07432244ab9820b3e300ced14
+  vol10num1/art201_ref-doc-es/art201.html: c6b134fb6d43e35a41b1fa0baf3ac66b
+  vol10num1/art201_ref-doc-es/art201.md: 08b493b377cf84235f0e28ca5514d0db
   vol10num1/art201_ref-doc-es/art201.tex: cce1a1ee15f06bf3e2607d57152eb809
   vol10num1/art201_ref-doc-es/art201.xml: a1c04c8a15a4779b8e361951ff11379b
-  vol10num1/art301_free-kick/art301.html: 8823f3dca0e70e79f16dc6deb5cc6ff3
+  vol10num1/art301_free-kick/art301.html: dc49c0b461ef887f549595b757a781ad
   vol10num1/art301_free-kick/art301.md: dda50089649ec175a8de6eec4acacf22
   vol10num1/art301_free-kick/art301.tex: a96fa306f5df885a0a9beb76988ae3f7
   vol10num1/art301_free-kick/art301.xml: 90e1b32862d3ef9afea015169f5bebff
