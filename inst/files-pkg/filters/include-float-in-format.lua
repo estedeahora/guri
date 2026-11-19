@@ -233,36 +233,60 @@ local function tab_float(label, float_attr)
     -- TODO Es posible unificar este código para los formatos de salida. Posiblemente generando una tabla  común a todos 
     --        los formatos con el contenido del archivo y luego aplicando las midificaciones.
     local longtable_header = false
+    local longtblr = false
+    local landscape = false
+
     for line in fh:lines('L') do
         -- Salida latex
         if format_out == 'latex' then
-            -- (a) Inicio de entorno 'table'/'longtblr'
-            if line:match "\\begin{table}" or line:match "\\begin{longtable}" then
+            -- (a) Inicio de entorno 'table'/'longtblr'/'longtable'
+            if line:match "\\begin{table}" or line:match "\\begin{longtable}" or line:match "\\begin{longtblr}" or line:match "\\begin{landscape}" then
               tabla = true
-              raw_content = raw_content .. line .. 
-                            '\\caption{' .. title .. '}'
+              if line:match "\\begin{landscape}" then
+                landscape = true
+              end
+              
+              raw_content = raw_content .. line
 
               if line:match "\\begin{table}" then 
                 -- 'table' (agregar 'caption' y 'label')
-                raw_content = raw_content .. '\n\n' ..
+                raw_content = raw_content  ..
+                              '\\caption{' .. title .. '}' .. 
+                              '\n\n' ..
                               '\\label{' .. label .. '}\n'
+              elseif line:match "\\begin{longtblr}" then
+                -- 'longtblr' (agregar 'caption', 'label', 'source' y 'note')
+                raw_content = raw_content
+                longtblr = true
               elseif line:match "\\begin{longtable}" then
                 -- 'longtable'
-                raw_content = raw_content .. '\\\\\n\n'
+                raw_content = raw_content  ..
+                              '\\caption{' .. title .. '}' .. 
+                              '\\\\\n\n'
                 longtable_header = true
               end
-            -- (b) Final de entorno 'table'/'longtable'
+            -- (b) Final de entorno 'table'/'longtblr'/'longtable'
             elseif line:match "\\end{table}" or line:match "\\end{longtable}" then
                 tabla = false
                 if line:match "\\end{table}" then
                   -- 'table' (agregar 'source' y 'note')
                   raw_content = raw_content .. source .. note .. line
+                elseif line:match "\\end{longtblr}" then
+                  -- 'longtblr' (no se agrega source y note; debe agregarse en TAB_XX.tex como fila final)
+                  raw_content = raw_content .. line
                 elseif line:match "\\end{longtable}" then
                   -- 'longtable' (no se agrega source y note; debe agregarse en TAB_XX.tex como fila final)
                   raw_content = raw_content .. line
                 end
             -- (c) Contenido de entorno 'table'/'longtable'
-            elseif tabla then
+            elseif tabla or landscape then
+                -- Agregar label y caption a entorno 'longtblr'
+                if longtblr then
+                  line = line:gsub('caption = none', 'caption = {' .. title .. '}')
+                  line = line .. '  label = {' .. label .. '},' .. '\n'
+                  longtblr = false
+                end
+
                 raw_content = raw_content .. line
 
                 -- Agregar '\endhead' al final de cabecera de 'longtable' (utiliza \midrule como marca para saber donde finaliza la cabecera)
@@ -271,6 +295,12 @@ local function tab_float(label, float_attr)
                                 '\\label{' .. label .. '}\\\\\n'
                   longtable_header = false
                 end
+
+                -- Generar cierre de entorno 'landscape' (si existe) 
+                if landscape and line:match "\\end{landscape}" then
+                  landscape = false
+                end
+
             -- (d) Incluir en header (todo lo anterior al entorno 'table'/'longtable')
             else
                 -- Quitar elementos no utilizados
@@ -304,7 +334,8 @@ local function tab_float(label, float_attr)
                                       '<b>', '<bold>'):gsub('</b>', '</bold>'):gsub(
                                       '<strong>', '<bold>'):gsub('</strong>', '</bold>'):gsub(
                                       '<i>', '<italic>'):gsub('</i>', '</italic>'):gsub(
-                                      '<em>', '<italic>'):gsub('</em>', '</italic>')
+                                      '<em>', '<italic>'):gsub('</em>', '</italic>'):gsub(
+                                      '&nbsp;', '&#160;')
 
       raw_content = '<table-wrap id="' .. label .. '">\n' ..
                     '<label>' .. dic_float.TAB .. ' ' .. tabnum .. '.</label>\n' ..
@@ -359,6 +390,11 @@ end
 --         [es] Un objeto Meta modificado al que se le agrega header (si existe).
 
 function lang_dic(meta)
+  -- dic_float = {TAB = 'Tabla',
+  --              FIG = 'Figura',
+  --              SRC = 'Fuente',
+  --              NTE = 'Nota'}
+  
   dic_float = {TAB = stringify(meta.floats['table-title']),
                FIG = stringify(meta.floats['figure-title']),
                SRC = stringify(meta.floats['source-title']),
