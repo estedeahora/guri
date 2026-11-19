@@ -8,7 +8,7 @@
   "codeRepository": "https://github.com/estedeahora/guri",
   "issueTracker": "https://github.com/estedeahora/guri/issues",
   "license": "https://spdx.org/licenses/CC-BY-NC-SA-4.0",
-  "version": "1.0.0.9000",
+  "version": "1.0.0.9001",
   "programmingLanguage": {
     "@type": "ComputerLanguage",
     "name": "R",
@@ -202,7 +202,7 @@
       ],
       "name": "guri: ~!gurí_: Unified Format Manager for Research Journals",
       "identifier": "10.5281/zenodo.11217931",
-      "description": "R package version 1.0.0.9000",
+      "description": "R package version 1.0.0.9001",
       "@id": "https://doi.org/10.5281/zenodo.11217931",
       "sameAs": "https://doi.org/10.5281/zenodo.11217931"
     }

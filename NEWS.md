@@ -1,3 +1,7 @@
+# guri 1.0.0.9001 (en desarrollo hacia 1.1.0)
+
+* Las pruebas de la edición de ejemplo comparan los XML de Crossref y los AST nativos de Pandoc.
+
 # guri 1.0.0.9000 (en desarrollo hacia 1.1.0)
 
 Trabajo de mantenimiento y ampliación de la versión 1.0.0 en producción. El soporte multilingüe forma parte del objetivo de esta versión y sigue pendiente.
