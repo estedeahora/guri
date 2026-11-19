@@ -202,21 +202,15 @@ golden_report <- function(reference, actual, run, approved, jats_xsd = NULL) {
 golden_run <- function(root = getwd(), pandoc_dir = Sys.getenv("GURI_TEST_PANDOC", ""),
                        load_source = TRUE, jats_xsd = Sys.getenv("GURI_TEST_JATS_XSD", "")) {
   root <- normalizePath(root, winslash = "/", mustWork = TRUE)
-  if (nzchar(pandoc_dir))
+  if (nzchar(pandoc_dir)) {
     pandoc_dir <- normalizePath(pandoc_dir, winslash = "/", mustWork = TRUE)
+    withr::local_envvar(RSTUDIO_PANDOC = pandoc_dir)
+  }
   jats_schema <- if (nzchar(jats_xsd))
     xml2::read_xml(normalizePath(jats_xsd, winslash = "/", mustWork = TRUE), options = "NONET")
   input <- golden_inputs(root)
   if (load_source) pkgload::load_all(root, quiet = TRUE, helpers = FALSE)
-  previous <- rmarkdown::find_pandoc()
-  on.exit(rmarkdown::find_pandoc(dir = previous$dir, cache = FALSE), add = TRUE)
-  if (nzchar(pandoc_dir)) withr::local_envvar(RSTUDIO_PANDOC = pandoc_dir)
-  found <- rmarkdown::find_pandoc(
-    dir = if (nzchar(pandoc_dir)) pandoc_dir else NULL, cache = FALSE)
   required <- get("pandoc_req", asNamespace("guri"))
-  if (as.character(found$version) != as.character(required))
-    stop("Se requiere Pandoc ", required, "; encontrado: ", found$version,
-         ". Indicar pandoc_dir o GURI_TEST_PANDOC. No se instala automáticamente.")
   base <- file.path(root, "tests", "golden")
   dir.create(file.path(base, "runs"), recursive = TRUE, showWarnings = FALSE)
   run <- tempfile(paste0(format(Sys.time(), "%Y%m%d-%H%M%S"), "-"),
@@ -226,10 +220,9 @@ golden_run <- function(root = getwd(), pandoc_dir = Sys.getenv("GURI_TEST_PANDOC
   dir.create(file.path(journal, "_config"), recursive = TRUE)
   golden_copy(input$path, journal, input$files)
   if (file.exists(file.path(root, ".guri"))) golden_copy(root, run, ".guri")
-  withr::local_envvar(RSTUDIO_PANDOC = found$dir)
   manifest <- list(schema = 1L, complete = FALSE,
     time = format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"),
-    r = R.version.string, pandoc = as.character(found$version),
+    r = R.version.string, pandoc = required,
     package = as.character(utils::packageVersion("guri")),
     entrypoint = "guri::guri_outputs",
     arguments = list(art_id = "all", issue = "vol10num1", journal = "example",
@@ -246,10 +239,7 @@ golden_run <- function(root = getwd(), pandoc_dir = Sys.getenv("GURI_TEST_PANDOC
     success <- withr::with_output_sink(log, withr::with_message_sink(log, {
       cat("Entrada: guri::guri_outputs\n")
       print(manifest$arguments)
-      # Selección temporal compartida por la comprobación de guri y rmarkdown.
-      # Todas las conversiones, incluido PDF, se ejecutan dentro del paquete.
-      pandoc::with_pandoc_version("rstudio",
-        do.call(guri::guri_outputs, manifest$arguments), rmarkdown = FALSE)
+      do.call(guri::guri_outputs, manifest$arguments)
     }))
     manifest$success <- as.list(success)
     if (length(success) != length(input$articles) || !all(success) ||

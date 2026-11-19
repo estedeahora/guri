@@ -41,7 +41,7 @@ withr::with_envvar(c(GURI_RUN_GOLDEN = "true"),
 )
 ```
 
-Si hace falta seleccionar Pandoc 3.5, agregá `GURI_TEST_PANDOC = "C:/ruta/a/carpeta-con-pandoc"` dentro del vector de variables. Podés usar el mismo comando y las mismas variables en GitHub Actions con Pandoc y TinyTeX preparados. Una diferencia hace fallar la prueba y el mensaje indica dónde está el informe. CRAN y la suite rápida omiten la conversión completa.
+La prueba usa la versión exacta que exige guri. Si ya tenés Pandoc 3.5 en una carpeta que guri no detecta, indicá esa ruta con `GURI_TEST_PANDOC`. Si te falta esa versión, instalala con `guri_install(pandoc = TRUE, tinytex = FALSE)`. Una diferencia hace fallar la prueba y el mensaje indica dónde está el informe. CRAN y la suite rápida omiten la conversión completa.
 
 Para comparar y revisar una edición desde R, también podés ejecutar:
 
@@ -51,13 +51,7 @@ resultado <- golden_run()
 resultado$comparison
 ```
 
-Usa la versión exacta de Pandoc requerida por el paquete, actualmente **3.5**. Si no es la versión detectada:
-
-```r
-resultado <- golden_run(pandoc_dir = "C:/ruta/a/carpeta-con-pandoc")
-```
-
-También se puede definir `GURI_TEST_PANDOC` o ejecutar `Rscript tests/golden/run.R check "C:/ruta/a/carpeta-con-pandoc"`. Necesita los paquetes de `Imports` y `Suggests` y las dependencias habituales de `guri_outputs()`, incluido TinyTeX. Usa la infraestructura existente del paquete; el lanzador no ejecuta `guri_install()`.
+Desde la terminal también podés ejecutar `Rscript tests/golden/run.R check`. Si tenés que indicar la carpeta de Pandoc, usá `golden_run(pandoc_dir = "C:/ruta/a/carpeta-con-pandoc")` en R. La prueba requiere las dependencias habituales de `guri_outputs()`, incluido TinyTeX.
 
 ### Validación de JATS
 
@@ -98,13 +92,29 @@ guri::guri_outputs(
 )
 ```
 
-La prueba prepara la copia y deja que guri seleccione y procese los artículos con sus comprobaciones, CRediT, metadatos, filtros, plantillas, anexos, compilación PDF y organización final. No sustituye conversores ni llama directamente a Pandoc para convertir. Selecciona temporalmente el mismo ejecutable para las comprobaciones del paquete y su conversor interno.
+La prueba prepara la copia y deja que guri seleccione y procese los artículos con sus comprobaciones, CRediT, metadatos, filtros, plantillas, anexos, compilación PDF y organización final. No sustituye conversores ni llama directamente a Pandoc para convertir. La selección de la versión exacta queda a cargo de `guri_outputs()`, igual que en el flujo editorial.
 
 Exige que `guri_outputs()` informe éxito para todos los artículos y que existan sus PDF. Los PDF se conservan en la copia generada; por ahora se comparan únicamente los 14 productos textuales. Las comprobaciones del XML se describen en [Validación de JATS](#validación-de-jats). También se generan Crossref, bibliografía y AST, aún sin compararlos.
 
 Códigos del comando: `0` coincide con referencia aprobada; `1` hay diferencias; `2` la referencia está pendiente de aprobación; `3` error o generación incompleta. En R se devuelve ese código en `resultado$status`, sin cerrar la sesión.
 
+## Revisar una corrida
+
+Desde la raíz del paquete, ejecutá `source("tests/golden/run.R")` y `resultado <- golden_run()`.
+
+1. Abrí el `report.md` de la carpeta que devuelve `resultado$path`. La tabla marca cada producto como igual, cambiado, faltante o nuevo.
+2. Por cada archivo que diga **cambió**, abrí el archivo `.diff` en `review/actual/`, junto a la copia del producto. Para ver el contexto completo en VS Code, compará el mismo archivo en `review/reference/` (anterior) y `review/actual/` (nuevo). Ambas copias usan la misma normalización que el comparador. Para abrir la vista lado a lado desde la terminal de VS Code, usá `code --diff "ruta/al/archivo-anterior" "ruta/al/archivo-nuevo"`.
+3. Si querés ver el HTML o PDF renderizado, abrí los archivos generados en `example/<número>/<artículo>/_output/` dentro de la corrida. Las copias de `review/` son para comparar el código fuente.
+
+### Limpiar corridas anteriores
+
+Al cerrar una revisión, eliminá desde el Explorador las carpetas fechadas de corridas que ya no necesites. Conservá las que estén enlazadas como evidencia y la que todavía debas revisar o aprobar. Si borrás una corrida aprobada, el estándar de oro sigue guardado en `tests/golden/reference/` y `tests/golden/reference.yaml`, pero se pierde el informe de esa corrida.
+
+Revisá el contenido antes de limpiar toda `tests/golden/runs/`. Conservá el esquema JATS local si lo usás para repetir las pruebas. La copia `example-original` y su inventario son archivos de la migración del ejemplo.
+
 ## Aprobar un cambio esperado
+
+Si un cambio intencional modifica los productos de example, regenerarlos con guri y actualizar el estándar de oro como parte del mismo trabajo una vez revisadas las diferencias. Si los productos coinciden, conservar la referencia vigente.
 
 1. Leer `report.md` y los cambios de cada producto. Abrir también el HTML/LaTeX cuando corresponda.
 2. Corregir lo inesperado y volver a generar. La prueba nunca actualiza la referencia por fallar.
