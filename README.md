@@ -86,9 +86,8 @@ Se aceptan solicitudes de extracción, informes de errores y solicitudes de func
 2.  [x] Permitir filtros personalizados.
 3.  [x] Agregar soporte para permitir primer idioma diferente de español.
 4.  [x] Permitir salida para depósito DOI en Crossref.
-5.  [ ] Desarrollar aplicación web para facilitar la generación de archivos yaml.
-6.  [ ] Integrar con OJS.
-7.  [ ] Posibilitar uso desde línea de comando (y luego desde aplicación).
+5.  [ ] Integrar con OJS mediante API-REST.
+6.  [ ] Incorporar requerimientos de *Scielo*.
+7.  [ ] Desarrollar aplicación web para facilitar la generación de archivos yaml.
 8.  [ ] Ofrecer múltiples templates como opción con `guri_make_journal`.
 9.  [ ] Agregar ebook como formato de salida.
-10.  [ ] Incorporar requerimientos de *Scielo*.
