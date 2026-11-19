@@ -64,17 +64,26 @@ guri_outputs <- function(art_id,
                          verbose = TRUE,
                          clean_files = TRUE){
 
-  # CHECK: dependences version (pandoc and tinytex)
-  if(!pandoc::pandoc_version() >= pandoc_req){
-    ui_abort("Upgrade the Pandoc version (", pandoc_req, " or later is required). ",
-             "To upgrade Pandoc run ", col_red("`GURI_install(pandoc = T, tinytex = F)`"),
-             "; or Download manually the latest version from the Pandoc site: ",
-             "{.url https://github.com/jgm/pandoc/releases/latest}")
-  }else if(pandoc::pandoc_version() != pandoc_req){
-    ui_abort("Pandoc version required is ", pandoc_req, " (current version:",
-             pandoc::pandoc_version(), "). Install the required version with ",
-             col_red("`GURI_install(pandoc = T, tinytex = F)`"))
-  }else if(!tinytex::is_tinytex()){
+  # Keep the exact executable selected for all rmarkdown conversions in this call.
+  previous_pandoc <- rmarkdown::find_pandoc()
+  if (previous_pandoc$version != pandoc_req) {
+    on.exit(rmarkdown::find_pandoc(dir = previous_pandoc$dir, cache = FALSE), add = TRUE)
+    required <- numeric_version(pandoc_req)
+    # find_pandoc() also selects the executable used by rmarkdown::pandoc_convert().
+    selected <- rmarkdown::find_pandoc(version = required, cache = FALSE)
+    if (selected$version != required) {
+      dirs <- strsplit(Sys.getenv("PATH"), .Platform$path.sep, fixed = TRUE)[[1L]]
+      if (pandoc::pandoc_is_installed(pandoc_req))
+        dirs <- c(dirs, dirname(pandoc::pandoc_bin(pandoc_req)))
+      selected <- rmarkdown::find_pandoc(dir = unique(dirs), version = required, cache = FALSE)
+    }
+    if (selected$version != required) {
+      ui_abort("Pandoc ", pandoc_req, " is required but was not found. To install it, run ",
+               col_red("`guri_install(pandoc = TRUE, tinytex = FALSE)`"), ".")
+    }
+  }
+
+  if (!tinytex::is_tinytex()) {
     ui_abort("Tinytex (Latex distribution) is not available. To install tinytex",
              "try running ", col_red("`GURI_install(pandoc = F, tinytex = T)`"), ". ",
              "If it doesn't work try ", col_red("'tinytex::install_tinytex()'"), ".")
