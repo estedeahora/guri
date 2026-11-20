@@ -3,13 +3,14 @@
 #' @param art_path A string with the path to the article folder.
 #' @param art_dir A string with the article folder name.
 #' @param art_id A string with the article id.
+#' @param pdf Logical. Compile the generated TeX file to PDF (default `TRUE`).
 #'
 #' @inheritParams guri_outputs
 #'
 #' @return Invisible TRUE.
 
 guri_article <- function(art_path, art_dir, art_id,
-                         verbose = TRUE, clean_files = TRUE){
+                         verbose = TRUE, clean_files = TRUE, pdf = TRUE){
 
   title <- art_dir |> stringr::str_replace_all("_", ": ") |> stringr::str_replace_all("-", " ")
   cli_h1(col_green(paste0("Article ", title)))
@@ -43,18 +44,28 @@ guri_article <- function(art_path, art_dir, art_id,
 
   cli::cli_text(col_yellow("Generating output files..."))
 
-  # CONVERT files to format
-  guri_to_md(art_path, art_id, verbose = verbose)
-  guri_to_jats(art_path, art_id, verbose = verbose)
-  guri_to_html(art_path, art_id, verbose = verbose)
-  guri_to_pdf(art_path, art_id, verbose = verbose)
+  # Generate the main formats.
+  format_messages <- c(
+    md = "Creating markdown file (docx -> md).",
+    jats = "Creating xml-jats file (md -> xml-jats).",
+    html = "Creating html file (md -> html).",
+    tex = "Creating latex file (md -> tex)."
+) |>
+  purrr::iwalk(\(message, output) {
+    guri_to_format(art_path, art_id, output, message, verbose)
+  })
+
+  if (pdf) {
+    guri_compile_pdf(art_path, art_id)
+  }
 
   # Metadata files
   guri_to_crossref(art_path, art_id, verbose = verbose)
   guri_biblio(art_path, art_id)
 
   # Auxiliary files
-  guri_to_AST(art_path, art_id)
+  guri_to_format(art_path, art_id, output = "AST",
+                 message = "Creating AST file (md -> native).")
 
 
   # Cleaning of temporary files, log and output

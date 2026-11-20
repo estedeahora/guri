@@ -4,7 +4,14 @@
 \alias{guri_article}
 \title{Generate the output files for individual article.}
 \usage{
-guri_article(art_path, art_dir, art_id, verbose = TRUE, clean_files = TRUE)
+guri_article(
+  art_path,
+  art_dir,
+  art_id,
+  verbose = TRUE,
+  clean_files = TRUE,
+  pdf = TRUE
+)
 }
 \arguments{
 \item{art_path}{A string with the path to the article folder.}
@@ -19,6 +26,8 @@ guri_article(art_path, art_dir, art_id, verbose = TRUE, clean_files = TRUE)
 \item{clean_files}{Logical. Should the temporary files be deleted and
 reordered in folders after the creation of the final files?. Primarily for
 debugging purposes (default is \code{TRUE}).}
+
+\item{pdf}{Logical. Compile the generated TeX file to PDF (default \code{TRUE}).}
 }
 \value{
 Invisible TRUE.

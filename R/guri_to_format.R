@@ -1,110 +1,39 @@
-#' Converts the corrected manuscript between formats.
+#' Convert a manuscript between formats.
 #'
-#' @description They convert between the different formats required for the
-#' `~!guri_` workflow, applying the appropriate lua filters at each stage and
-#' using the appropriate templates and metadata. The `~!guri_to_md` function
-#' converts between the revised (and formatted) manuscript in `docx` format to
-#' markdown format. The `guri_to_html`, `guri_to_jats` and `guri_to_pdf`
-#' functions convert from the markdown file to `html`, `xml` (xml-jats) and
-#' `pdf` (`tex`) formats, respectively. Last, `guri_to_AST` and `guri_biblio`
-#' are auxiliary functions that generate a file with the Abstract Syntax Tree
-#' (mostly for debugging purposes) and a file with the references used by the
-#' article, respectively.
+#' @description An internal wrapper for [guri_convert()] that reports progress
+#' while generating the requested output.
 #'
 #' @inheritParams guri_article
-#'
-#' @details These functions are, mostly, a wrapper of the internal function
-#' [guri_convert]. The functions are exported primarily for debugging and error
-#' detection purposes. For day-to-day work it is advisable to use the [guri]
-#' function directly, which coordinates the generation of all these formats and
-#' ensures the correct definition of the parameters.
-#'
-#' For the generation of pdf files, LuaTex ([tinytex::lualatex]) is used
-#' internally.
-#'
-#' @return Invisible `TRUE`
+#' @param output Format to generate: `md`, `jats`, `html`, `tex`,
+#'   `crossref` or `AST`.
+#' @param message Progress message for the conversion.
+#' @return Invisible `TRUE` on success. Crossref returns invisible `FALSE`
+#'   when the article has no DOI.
 
-guri_to_md <- function(art_path, art_id, verbose = TRUE){
-
-  cli_process_start(col_yellow("Creating markdown file (docx -> md)."))
-
+guri_to_format <- function(art_path, art_id, output, message, verbose = TRUE){
+  cli_process_start(col_yellow(message))
   guri_convert(art_path = art_path, art_id = art_id,
-               output = "md", verbose = verbose)
+               output = output, verbose = verbose)
+  cli_process_done(msg_done = col_grey(message))
 
-  cli_process_done(msg_done = col_grey("Creating markdown file (docx -> md)."))
-
-  invisible(T)
+  invisible(TRUE)
 }
 
-#' @rdname guri_to_md
+#' @rdname guri_to_format
 
-guri_to_html <- function(art_path, art_id, verbose = TRUE){
+guri_compile_pdf <- function(art_path, art_id){
 
-  cli_process_start(col_yellow("Creating html file (md -> html)."))
+  proj_dir <- setwd(fs::path(fs::path_wd(), art_path))
+  on.exit(setwd(proj_dir), add = TRUE)
 
-  guri_convert(art_path = art_path, art_id = art_id,
-               output = "html", verbose = verbose)
+  cli_process_start(col_yellow("Compiling pdf file (tex -> pdf)."))
+  tinytex::lualatex(fs::path(art_id, ext = "tex"))
+  cli_process_done(msg_done = col_grey("Compiling pdf file (tex -> pdf)."))
 
-  cli_process_done(msg_done = col_grey("Creating html file (md -> html)."))
-
-  invisible(T)
+  invisible(TRUE)
 }
 
-#' @rdname guri_to_md
-
-guri_to_jats <- function(art_path, art_id, verbose = TRUE){
-
-  cli_process_start(col_yellow("Creating xml-jats file (md -> xml-jats)."))
-
-  guri_convert(art_path = art_path, art_id = art_id,
-               output = "jats", verbose = verbose)
-
-  cli_process_done(msg_done = col_grey("Creating xml-jats file (md -> xml-jats)."))
-
-  invisible(T)
-}
-
-#' @rdname guri_to_md
-#' @param pdf Logical. Should the pdf be generated? (default = TRUE)
-
-guri_to_pdf <- function(art_path, art_id, verbose = TRUE, pdf = TRUE){
-
-  # Conversión md -> tex
-
-  cli_process_start(col_yellow("Creating latex file (md -> tex)."))
-
-  guri_convert(art_path = art_path, art_id = art_id,
-               output = "tex", verbose = verbose)
-
-  cli_process_done(msg_done = col_grey("Creating latex file (md -> tex)."))
-
-  # Conversión tex -> pdf
-
-  wdir <- file.path(getwd(), art_path)
-  file_tex    <- paste0(art_id, ".tex")
-
-  proj_dir <- setwd(wdir)
-  on.exit(setwd(proj_dir), add = T)  # Volver a valores por defecto al salir
-
-  # Retener warnings?
-  # if(verbose){
-  # ### tinytex_warn <- options()$tinytex.latexmk.warning
-  # tinytex_warn <- options(tinytex.latexmk.warning = verbose)
-  # on.exit(options(tinytex.latexmk.warning = tinytex_warn))
-  # }
-
-  if(pdf){
-    cli_process_start(col_yellow("Creating pdf file (tex -> pdf)."))
-    tinytex::lualatex(file_tex)
-    cli_process_done(msg_done = col_grey("Creating pdf file (tex -> pdf)."))
-  }
-
-  invisible(T)
-}
-
-# Genera archivo con xml para crossref
-
-#' @rdname guri_to_md
+#' @rdname guri_to_format
 
 guri_to_crossref <- function(art_path, art_id, verbose = TRUE) {
 
@@ -120,60 +49,38 @@ guri_to_crossref <- function(art_path, art_id, verbose = TRUE) {
     return(invisible(F))
   }
 
-  cli_process_start(col_yellow("Creating crossref xml file (md -> xml-crossref)."))
-
-  guri_convert(art_path = art_path, art_id = art_id,
-               output = "crossref", verbose = verbose)
-
-  cli_process_done(msg_done = col_grey("Creating crossref xml file (md -> xml-crossref)."))
-
-  invisible(T)
-}
-
-# Genera archivo con AST
-
-#' @rdname guri_to_md
-
-guri_to_AST <- function(art_path, art_id, verbose = TRUE) {
-
-  cli_process_start(col_yellow("Creating AST file (md -> native)."))
-
-  guri_convert(art_path = art_path, art_id = art_id,
-               output = "AST", verbose = verbose)
-
-  cli_process_done(msg_done = col_grey("Creating AST file (md -> native)."))
-
-  invisible(T)
+  guri_to_format(art_path, art_id, output = "crossref",
+                 message = "Creating crossref xml file (md -> xml-crossref).",
+                 verbose = verbose)
 }
 
 # Genera archivo con bibliografia (en biblatex o csljson)
 
-#' @rdname guri_to_md
+#' @rdname guri_to_format
 #'
-#' @param bib_type description
+#' @param bib_type Bibliography format, `csljson` or `biblatex`.
 
 guri_biblio <- function(art_path, art_id, bib_type = "csljson"){
 
-  cli_process_start(col_yellow("Creating biblio file (md -> ", bib_type, ")."))
-
-  # Archivos de entrada / salida
-  file_input  <- paste0(art_id, ".docx")
-
-  if(bib_type == "csljson"){
-    file_out <- paste0(art_id, "_biblio.json")
-  }else if(bib_type == "biblatex"){
-    file_out <- paste0(art_id, "_biblio.bib")
-  }else{
+  extension <- switch(as.character(bib_type),
+    csljson = "json",
+    biblatex = "bib",
     ui_abort("'bib_type' argument must be 'biblatex' or 'csljson'.")
-  }
+  )
+
+  file_input <- fs::path(art_id, ext = "docx")
+  file_out <- fs::path(paste0(art_id, "_biblio"), ext = extension)
+
+  message <- paste0("Creating biblio file (docx -> ", bib_type, ").")
+  cli_process_start(col_yellow(message))
 
   rmarkdown::pandoc_convert(wd = file.path(getwd(), art_path),
                             input = file_input,
                             from = "docx+citations",
                             output = file_out ,
                             to = bib_type)
-  cli_process_done(msg_done = col_grey("Creating biblio file (md -> ", bib_type, ")."))
+  cli_process_done(msg_done = col_grey(message))
 
-  invisible(T)
+  invisible(TRUE)
 }
 
