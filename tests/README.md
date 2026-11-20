@@ -33,7 +33,7 @@ Agregar casos por comportamiento en `tests/testthat/test-*.R`. Para errores nuev
 
 ## Comparación integral
 
-Se puede ejecutar la edición completa desde `testthat` en una copia del repositorio. Activala desde la raíz del paquete:
+La comparación genera todos los productos de referencia con `pdf = FALSE`. Se ejecuta sobre una copia del ejemplo, desde la raíz del paquete:
 
 ```r
 withr::with_envvar(c(GURI_RUN_GOLDEN = "true"),
@@ -51,7 +51,13 @@ resultado <- golden_run()
 resultado$comparison
 ```
 
-Desde la terminal también podés ejecutar `Rscript tests/golden/run.R check`. Si tenés que indicar la carpeta de Pandoc, usá `golden_run(pandoc_dir = "C:/ruta/a/carpeta-con-pandoc")` en R. La prueba requiere las dependencias habituales de `guri_outputs()`, incluido TinyTeX.
+Desde la terminal también podés ejecutar `Rscript tests/golden/run.R check`. Si tenés que indicar la carpeta de Pandoc, usá `golden_run(pandoc_dir = "C:/ruta/a/carpeta-con-pandoc")` en R. Podés hacer esta comparación sin instalar la distribución TinyTeX.
+
+### Comprobar la compilación de PDF
+
+Usá `Rscript tests/golden/run.R check-pdf` o `golden_run(pdf = TRUE)` desde R. Para ejecutarla desde `testthat`, agregá `GURI_TEST_PDF = "true"` junto a `GURI_RUN_GOLDEN`. Esta corrida usa el comportamiento por defecto de `guri_outputs()`, requiere TinyTeX y verifica que se generen los tres PDF.
+
+Conviene ejecutarla si cambia el TeX de referencia, sus recursos (por ejemplo, figuras) o el entorno LaTeX. Para las comparaciones habituales alcanza con verificar el TeX junto con los otros productos.
 
 ### Validación de JATS
 
@@ -88,13 +94,14 @@ guri::guri_outputs(
   journal = "example",
   doi_batch = FALSE,
   verbose = TRUE,
-  clean_files = TRUE
+  clean_files = TRUE,
+  pdf = FALSE
 )
 ```
 
-La prueba prepara la copia y deja que guri seleccione y procese los artículos con sus comprobaciones, CRediT, metadatos, filtros, plantillas, anexos, compilación PDF y organización final. No sustituye conversores ni llama directamente a Pandoc para convertir. La selección de la versión exacta queda a cargo de `guri_outputs()`, igual que en el flujo editorial.
+La prueba prepara la copia y deja que guri seleccione y procese los artículos con sus comprobaciones, CRediT, metadatos, filtros, plantillas, anexos y organización final. No sustituye conversores ni llama directamente a Pandoc para convertir. La selección de la versión exacta queda a cargo de `guri_outputs()`, igual que en el flujo editorial.
 
-Exige que `guri_outputs()` informe éxito para todos los artículos y que existan sus PDF. Los PDF y la bibliografía quedan en la copia generada. Se comprueba que el XML de Crossref se pueda leer y que su raíz sea `doi_batch`. La validación del esquema de Crossref se sigue en GURI_0005. Para JATS se puede habilitar la [validación con XSD](#validación-de-jats).
+Exige que `guri_outputs()` informe éxito para todos los artículos. La bibliografía y, si se pidió compilarlos, los PDF quedan en la copia generada. Se comprueba que el XML de Crossref se pueda leer y que su raíz sea `doi_batch`. La validación del esquema de Crossref se sigue en GURI_0005. Para JATS se puede habilitar la [validación con XSD](#validación-de-jats).
 
 Códigos del comando: `0` coincide con referencia aprobada; `1` hay diferencias; `2` la referencia está pendiente de aprobación; `3` error o generación incompleta. En R se devuelve ese código en `resultado$status`, sin cerrar la sesión.
 
@@ -104,7 +111,7 @@ Desde la raíz del paquete, ejecutá `source("tests/golden/run.R")` y `resultado
 
 1. Abrí el `report.md` de la carpeta que devuelve `resultado$path`. La tabla marca cada producto como igual, cambiado, faltante o nuevo.
 2. Por cada archivo que diga **cambió**, abrí el archivo `.diff` en `review/actual/`, junto a la copia del producto. Para ver el contexto completo en VS Code, compará el mismo archivo en `review/reference/` (anterior) y `review/actual/` (nuevo). Ambas copias usan la misma normalización que el comparador. Para abrir la vista lado a lado desde la terminal de VS Code, usá `code --diff "ruta/al/archivo-anterior" "ruta/al/archivo-nuevo"`.
-3. Si querés ver el HTML o PDF renderizado, abrí los archivos generados en `example/<número>/<artículo>/_output/` dentro de la corrida. Las copias de `review/` son para comparar el código fuente.
+3. Para ver el HTML o los PDF de una corrida con compilación, abrí los archivos generados en `example/<número>/<artículo>/_output/` dentro de la corrida. Las copias de `review/` son para comparar el código fuente.
 
 ### Limpiar corridas anteriores
 

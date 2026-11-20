@@ -19,6 +19,7 @@
 #' @param clean_files Logical. Should the temporary files be deleted and
 #'   reordered in folders after the creation of the final files?. Primarily for
 #'   debugging purposes (default is `TRUE`).
+#' @param pdf Logical. Compile the generated TeX to PDF (default `TRUE`).
 #'
 #' @details The function generates the output files for each (selected) article
 #'   in the issue folder. If art_id is "all", all articles in the issue folder
@@ -28,7 +29,7 @@
 #' The function generates the following final files for each article:
 #' * `art[id].xml`: a xml-jats file. See: https://jats.nlm.nih.gov/publishing/
 #' * `art[id].html`: a html file with the article content.
-#' * `art[id].pdf`: a pdf file with the article content.
+#' * `art[id].pdf`: a PDF with the article content when `pdf = TRUE`.
 #'
 #' Also, the following auxiliary files are created:
 #' * `art[id].md`: a markdown file with the article content, used as an intermediate
@@ -62,7 +63,8 @@ guri_outputs <- function(art_id,
                          journal = NULL,
                          doi_batch = FALSE,
                          verbose = TRUE,
-                         clean_files = TRUE){
+                         clean_files = TRUE,
+                         pdf = TRUE){
 
   # Keep the exact executable selected for all rmarkdown conversions in this call.
   previous_pandoc <- rmarkdown::find_pandoc()
@@ -83,7 +85,7 @@ guri_outputs <- function(art_id,
     }
   }
 
-  if (!tinytex::is_tinytex()) {
+  if (pdf && !tinytex::is_tinytex()) {
     ui_abort("Tinytex (Latex distribution) is not available. To install tinytex",
              "try running ", col_red("`GURI_install(pandoc = F, tinytex = T)`"), ". ",
              "If it doesn't work try ", col_red("'tinytex::install_tinytex()'"), ".")
@@ -142,15 +144,20 @@ guri_outputs <- function(art_id,
     }
   }
 
+  if (!pdf && verbose) {
+    ui_alert_info("Skipping PDF compilation (pdf = FALSE).")
+  }
+
   success <- purrr::pmap_lgl(article_list,
                              function(path, dir, id,
                                       v = verbose, cf = clean_files){
                                tryCatch(
                                  expr = guri_article(art_path = path,
-                                                    art_dir = dir,
-                                                    art_id = id,
-                                                    verbose = v,
-                                                    clean_files = cf),
+                                                     art_dir = dir,
+                                                     art_id = id,
+                                                     verbose = v,
+                                                     clean_files = cf,
+                                                     pdf = pdf),
                                  error = function(e) {
                                      print(e)
                                      invisible(F)

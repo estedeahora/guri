@@ -196,7 +196,7 @@ golden_collect <- function(journal, articles, target, jats_schema = NULL) {
   }
 }
 
-golden_report <- function(reference, actual, run, approved, jats_xsd = NULL) {
+golden_report <- function(reference, actual, run, approved, jats_xsd = NULL, pdf = FALSE) {
   table <- golden_compare(reference, actual)
   review <- file.path(run, "review")
   for (file in table$file) {
@@ -221,9 +221,9 @@ golden_report <- function(reference, actual, run, approved, jats_xsd = NULL) {
   writeLines(c("---", "title: Comparación de productos de example",
     paste0("date: '", format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"), "'"),
     "author: guri golden", "tipo: resultado", "---", "", paste("#", status), "",
-    "Generación: guri::guri_outputs(art_id = 'all', issue = 'vol10num1', journal = 'example').",
-    "La entrada pública usa los conversores, filtros, plantillas y compilación PDF de guri.",
-    "Se comparan MD, LaTeX, HTML, JATS, Crossref y AST. El PDF se genera sin comparación visual.",
+    "Generación: guri::guri_outputs() sobre una copia de example, con los argumentos de run.yaml.",
+    "Se comparan MD, LaTeX, HTML, JATS, Crossref y AST.",
+    if (pdf) "Se verificó la compilación de los PDF." else "Se omitió la compilación de los PDF.",
     if (is.null(jats_xsd)) "JATS: se comprobó la lectura del XML y su elemento raíz." else
       paste0("Los XML generados pasaron la validación JATS con ", jats_xsd, "."),
     "",
@@ -238,7 +238,8 @@ golden_report <- function(reference, actual, run, approved, jats_xsd = NULL) {
 }
 
 golden_run <- function(root = getwd(), pandoc_dir = Sys.getenv("GURI_TEST_PANDOC", ""),
-                       load_source = TRUE, jats_xsd = Sys.getenv("GURI_TEST_JATS_XSD", "")) {
+                       load_source = TRUE, jats_xsd = Sys.getenv("GURI_TEST_JATS_XSD", ""),
+                       pdf = FALSE) {
   root <- normalizePath(root, winslash = "/", mustWork = TRUE)
   if (nzchar(pandoc_dir)) {
     pandoc_dir <- normalizePath(pandoc_dir, winslash = "/", mustWork = TRUE)
@@ -267,6 +268,7 @@ golden_run <- function(root = getwd(), pandoc_dir = Sys.getenv("GURI_TEST_PANDOC
                      doi_batch = FALSE, verbose = TRUE, clean_files = TRUE),
     inputs = golden_hashes(input$path, input$files),
     code = golden_code(root))
+  if (!pdf) manifest$arguments$pdf <- FALSE
   if (!is.null(jats_schema)) manifest$jats_xsd <- basename(jats_xsd)
   manifest_path <- file.path(run, "run.yaml")
   yaml::write_yaml(manifest, manifest_path)
@@ -285,10 +287,14 @@ golden_run <- function(root = getwd(), pandoc_dir = Sys.getenv("GURI_TEST_PANDOC
       stop("guri_outputs no completó todos los artículos; revisar generation.log.")
     pdfs <- file.path("vol10num1", input$articles, "_output",
                       paste0(sub("_.*", "", input$articles), ".pdf"))
-    if (any(!file.exists(file.path(journal, pdfs))) ||
-        any(file.info(file.path(journal, pdfs))$size == 0))
-      stop("Faltan PDF de la ejecución completa de guri_outputs.")
-    manifest$pdfs <- golden_hashes(journal, pdfs)
+    pdf_paths <- file.path(journal, pdfs)
+    if (pdf) {
+      if (any(!file.exists(pdf_paths)) || any(file.size(pdf_paths) == 0))
+        stop("Faltan PDF de la ejecución de guri_outputs.")
+      manifest$pdfs <- golden_hashes(journal, pdfs)
+    } else if (any(file.exists(pdf_paths))) {
+      stop("guri_outputs generó PDF con pdf = FALSE.")
+    }
     golden_collect(journal, input$articles, file.path(run, "actual"), jats_schema)
     if (!golden_same_hashes(manifest$inputs,
                    golden_hashes(input$path, input$files)))
@@ -310,7 +316,7 @@ golden_run <- function(root = getwd(), pandoc_dir = Sys.getenv("GURI_TEST_PANDOC
     stop("La referencia no coincide con reference.yaml; revisar antes de comparar.")
   approved <- isTRUE(ref$approved)
   table <- golden_report(file.path(base, "reference"), file.path(run, "actual"),
-                          run, approved, jats_xsd = manifest$jats_xsd)
+                          run, approved, jats_xsd = manifest$jats_xsd, pdf = pdf)
   status <- if (!approved) 2L else if (all(table$status == "igual")) 0L else 1L
   message("Resultado: ", basename(run), "; código ", status,
           ". Informe: ", file.path(run, "report.md"))

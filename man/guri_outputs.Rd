@@ -10,7 +10,8 @@ guri_outputs(
   journal = NULL,
   doi_batch = FALSE,
   verbose = TRUE,
-  clean_files = TRUE
+  clean_files = TRUE,
+  pdf = TRUE
 )
 }
 \arguments{
@@ -32,6 +33,8 @@ journal repository. See \link{guri_make_journal} for details.}
 \item{clean_files}{Logical. Should the temporary files be deleted and
 reordered in folders after the creation of the final files?. Primarily for
 debugging purposes (default is \code{TRUE}).}
+
+\item{pdf}{Logical. Compile the generated TeX to PDF (default \code{TRUE}).}
 }
 \value{
 Invisible, a logical vector with the success of the process for each
@@ -54,7 +57,7 @@ The function generates the following final files for each article:
 \itemize{
 \item \verb{art[id].xml}: a xml-jats file. See: https://jats.nlm.nih.gov/publishing/
 \item \verb{art[id].html}: a html file with the article content.
-\item \verb{art[id].pdf}: a pdf file with the article content.
+\item \verb{art[id].pdf}: a PDF with the article content when \code{pdf = TRUE}.
 }
 
 Also, the following auxiliary files are created:
