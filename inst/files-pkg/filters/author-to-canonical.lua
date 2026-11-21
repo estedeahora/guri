@@ -1,10 +1,12 @@
---- author-to-canonical – lua Change authors metadata to "canonical form", as achieved with the scholarly-metadata.lua filter.
---- https://github.com/estedeahora/guri/tree/main/inst/files-pkg/filters/author-to-canonical.lua
---- The filter is part of the R package {guri}.
+--- author-to-canonical - Convert guri author and affiliation metadata.
+--- Implements the canonical author/institute format of ScholarlyMeta
+--- (scholarly-metadata.lua) for guri's affiliation metadata.
+--- ScholarlyMeta: Copyright (c) 2017-2021 Albert Krewinkel and Robert Winkler.
+--- Original source and ISC license notice:
+--- https://github.com/pandoc/lua-filters/blob/master/scholarly-metadata/scholarly-metadata.lua
 ---
---- Copyright: © 2024 Pablo Santiago SERRATI
---- License: CC-by-nc-sa. The licence for this filter is the same as for the {guri} package 
----          (see https://github.com/estedeahora/guri/).
+--- Guri implementation: Copyright (c) 2024 Pablo Santiago SERRATI.
+--- License for the guri implementation: CC-BY-NC-SA, as for the package.
 
 -- Summary:
 -- The author-to-canonical.lua is a Pandoc Lua filter that changes authors and organization
@@ -53,8 +55,8 @@ function Meta(meta)
             aut[i].id = aut[i].name
 
             -- Add to meta.author[i].institute a table with 'institute indexes' 
-            aut[i].institute = {}
-            for j, aff in ipairs(aut[i].affiliation)  do
+            aut[i].institute = pandoc.MetaList{}
+            for j, aff in ipairs(aut[i].affiliation or {}) do
                 aut[i].institute[j] = inst_dict[stringify(aff)]
             end
 

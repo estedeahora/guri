@@ -28,6 +28,8 @@
 --		   [es] Metadata modificado agregando para cada 'author[i]' los campos
 --                (a) 'author[i].sequence'; y (b) 'author[i].insitution'.
 
+local stringify = pandoc.utils.stringify
+
 function Meta(meta)
 
     if not meta.author then
@@ -35,28 +37,21 @@ function Meta(meta)
     end
 
     local author = meta.author
-    local aff = meta.affiliation
+    local aff = meta.affiliation or {}
 
     for i, aut_i in ipairs(author) do
 
         -- (a) author[i].sequence --> "first" or "additional"
         aut_i.sequence = (i == 1) and "first" or "additional"
 
-        -- (b) author[i].insitution
-        if not aut_i.affiliation then
-            return meta
-        end
+        -- (b) author[i].institution
+        aut_i.institution = pandoc.MetaList{}
 
-        aut_i.institution = {}
-
-        for j, aut_i_aff_j in ipairs(aut_i.affiliation) do    
-            
-            for _, aff_k in ipairs(aff) do
-
-                if aff_k.id == aut_i_aff_j then
-                    aut_i.institution[j] = aff_k
+        for j, author_affiliation in ipairs(aut_i.affiliation or {}) do
+            for _, institution in ipairs(aff) do
+                if stringify(institution.id) == stringify(author_affiliation) then
+                    aut_i.institution[j] = institution
                 end
-
             end
         end
     end
