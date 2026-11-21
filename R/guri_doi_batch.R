@@ -30,7 +30,7 @@ guri_doi_batch <- function(list_art, path_issue){
   fs::dir_create(path_doi)
 
   list_art$path_crossref <- fs::path(list_art[["path"]], "_temp",
-                                     paste0(list_art$id, "_crossref"),
+                                     paste0(list_art[["id"]], "_crossref"),
                                      ext = "xml")
 
   doi_exists <- fs::file_exists(list_art$path_crossref) |> unname()
