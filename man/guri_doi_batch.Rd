@@ -15,7 +15,8 @@ the article.}
 \item{path_issue}{A string with the path to the issue folder.}
 }
 \value{
-A string with the path to the \code{doi_batch} xml file.
+A string with the path to the \code{doi_batch} xml file, or \code{NULL} when
+no article has a Crossref XML file.
 }
 \description{
 Generate a \code{doi_batch} xml file for Crossref deposit

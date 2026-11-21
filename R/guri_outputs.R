@@ -170,21 +170,14 @@ guri_outputs <- function(art_id,
 
   if(doi_batch){#
     if(!all(success)){
-      # TODO
-      # Preguntar a usuario si no son todos success
+      ui_alert_warning("There are articles that have not been processed correctly. ",
+                       "The DOI batch will not be created. You can manually create ",
+                       "the DOI batch using {.code guri_doi_batch()}.")
+    }else{
+      cli_h1("Doi batch creation")
+
+      guri_doi_batch(article_list[success, ], path_issue)
     }
-    cli_h1("Doi batch creation")
-
-    cli_process_start(col_yellow("Creating doi batch for Crossref."))
-
-    doi_batch_file <- guri_doi_batch(article_list[success, ], path_issue)
-
-    cli_process_done(msg_done = col_grey("Creating doi batch for Crossref."))
-
-    ui_alert_info("See files:\n",
-                  "* XML: {.path ", doi_batch_file, "}\n",
-                  "* INFO: {.path ", stringr::str_replace(doi_batch_file, "\\.xml$", ".txt") , "}")
-
   }
 
   cli_h1("Summary of processed articles")
