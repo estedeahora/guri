@@ -89,7 +89,7 @@ CREDIT_to_CSV <- function(art_path, art_id, verbose){
   credit_files <- paste0(art_id, "_credit.", c("xlsx", "csv"))
   credit_paths <- fs::path(art_path, credit_files)
 
-  if(file.exists(credit_paths[[1]])){
+  if(fs::file_exists(credit_paths[[1]])){
 
     readxl::read_xlsx(credit_paths[[1]]) |> write.csv(credit_paths[[2]], row.names = F, na = "")
 

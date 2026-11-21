@@ -7,7 +7,7 @@
 
 guri_list_articles <- function(path_issue){
 
-  if(!dir.exists(path_issue)){
+  if(!fs::dir_exists(path_issue)){
     ui_abort("The folder {.path ", path_issue, "} does not exist.\n",
              "Create the directory with the articles to format. ",
              "Remember to place a folder for each article using as folder name ",
@@ -17,9 +17,7 @@ guri_list_articles <- function(path_issue){
 
   art_path <- fs::dir_ls(path_issue, type = "directory")
 
-  art_dir <- art_path |>
-    fs::path_split() |>
-    purrr::map_chr(~.x[length(.x)])
+  art_dir <- fs::path_file(art_path)
 
   art_id <- art_dir |>
     stringr::str_extract("^art[0-9]{3}")

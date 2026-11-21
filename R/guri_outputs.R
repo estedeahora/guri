@@ -76,7 +76,7 @@ guri_outputs <- function(art_id,
     if (selected$version != required) {
       dirs <- strsplit(Sys.getenv("PATH"), .Platform$path.sep, fixed = TRUE)[[1L]]
       if (pandoc::pandoc_is_installed(pandoc_req))
-        dirs <- c(dirs, dirname(pandoc::pandoc_bin(pandoc_req)))
+        dirs <- c(dirs, fs::path_dir(pandoc::pandoc_bin(pandoc_req)))
       selected <- rmarkdown::find_pandoc(dir = unique(dirs), version = required, cache = FALSE)
     }
     if (selected$version != required) {

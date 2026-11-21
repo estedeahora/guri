@@ -51,7 +51,7 @@ devtools_loaded <- function(x) {
 pkg_file <- function(..., package = "guri", mustWork = FALSE) {
   if (devtools_loaded(package)) {
     # used only if package has been loaded with devtools or pkgload
-    file.path(find.package(package), "inst", "files-pkg", ...)
+    fs::path(find.package(package), "inst", "files-pkg", ...)
   } else {
     system.file("files-pkg", ..., package = package, mustWork = mustWork)
   }
@@ -62,7 +62,7 @@ pkg_file <- function(..., package = "guri", mustWork = FALSE) {
 
 read_guri_file <- function(){
 
-  if(file.exists('.guri')){
+  if(fs::file_exists('.guri')){
 
     con <- file('.guri')
     raw <- readLines(con)
@@ -128,7 +128,7 @@ write_guri_file <- function(journal = NULL, repository = NULL,
     # Chequea si existen los directorios de las revistas
     if(check_exists && guri_file$repository){
 
-      journal_exists <- dir.exists(guri_file$journals_list)
+      journal_exists <- fs::dir_exists(guri_file$journals_list)
 
       if(!all(journal_exists)){
         guri_journal_fail <- guri_file$journals_list[!journal_exists]

@@ -23,7 +23,7 @@ guri_to_format <- function(art_path, art_id, output, message, verbose = TRUE){
 
 guri_compile_pdf <- function(art_path, art_id){
 
-  proj_dir <- setwd(fs::path(fs::path_wd(), art_path))
+  proj_dir <- setwd(fs::path_wd(art_path))
   on.exit(setwd(proj_dir), add = TRUE)
 
   cli_process_start(col_yellow("Compiling pdf file (tex -> pdf)."))
@@ -74,7 +74,7 @@ guri_biblio <- function(art_path, art_id, bib_type = "csljson"){
   message <- paste0("Creating biblio file (docx -> ", bib_type, ").")
   cli_process_start(col_yellow(message))
 
-  rmarkdown::pandoc_convert(wd = file.path(getwd(), art_path),
+  rmarkdown::pandoc_convert(wd = fs::path_wd(art_path),
                             input = file_input,
                             from = "docx+citations",
                             output = file_out ,

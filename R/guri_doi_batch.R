@@ -33,7 +33,7 @@ guri_doi_batch <- function(list_art, path_issue){
                                      ext = "xml")
 
   # read xml files
-  xml_docs <- list_art$path_crossref[file.exists(list_art$path_crossref)] |>
+  xml_docs <- list_art$path_crossref[fs::file_exists(list_art$path_crossref)] |>
     purrr::map(xml2::read_xml)
 
   # Create xml_base

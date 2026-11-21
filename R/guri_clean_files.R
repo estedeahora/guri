@@ -12,10 +12,10 @@ guri_clean_files <- function(art_path, art_id, verbose){
     cli_process_start("Cleaning up working directory and temporary files.")
   }
   # Dir creation
-  path_temp <- fs::dir_create(file.path(art_path, "_temp"))
-  path_out <- fs::dir_create(file.path(art_path, "_output"))
+  path_temp <- fs::dir_create(fs::path(art_path, "_temp"))
+  path_out <- fs::dir_create(fs::path(art_path, "_output"))
   if(verbose){
-    path_log <- fs::dir_create(file.path(art_path, "_log"))
+    path_log <- fs::dir_create(fs::path(art_path, "_log"))
   }
 
   archivos <- fs::dir_ls(art_path, recurse = F, type = "file")

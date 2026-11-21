@@ -31,36 +31,36 @@ guri_config_journal <- function(journal_folder = NULL,
   templates_files <- c("custom_journal.sty", "template.latex",
                        "styles.html", "template.html")
   file.copy(from = pkg_file("template", templates_files),
-            to = file.path(journal_folder, "_config", templates_files))
+            to = fs::path(journal_folder, "_config", templates_files))
 
   ui_alert_success("Copy template files in '",
-                   fs::path_rel(file.path(journal_folder, "_config", "*")),
+                   fs::path_rel(fs::path(journal_folder, "_config", "*")),
                    "'.")
 
   # metadata files
   metadata_files <- paste0(c("html", "latex"), "_metadata.yaml")
   file.copy(from = pkg_file("pandoc", metadata_files),
-            to = file.path(journal_folder, "_config", metadata_files))
+            to = fs::path(journal_folder, "_config", metadata_files))
 
   ui_alert_success("Copy metadata files in '",
-                   fs::path_rel(file.path(journal_folder, "_config", "*")),
+                   fs::path_rel(fs::path(journal_folder, "_config", "*")),
                    "'.")
 
   ui_alert_info("Edit the files within '{.path ",
-                fs::path_rel(file.path(journal_folder, "_config")),
+                fs::path_rel(fs::path(journal_folder, "_config")),
                 "}' to customise the appearance of your journal.")
 
   # if(!is.null(csl_name)){
   #
   #   download.file(paste0("https://raw.githubusercontent.com/citation-style-language/styles/master/",
   #                        csl_name, ".csl"),
-  #                 file.path(journal_folder, "_config", paste0(csl_name, ".csl")),
+  #                 fs::path(journal_folder, "_config", paste0(csl_name, ".csl")),
   #                 quiet = T)
   #   file.copy(from = temp,
   #             to = )
   # {a <- rlang::try_fetch({download.file(paste0("https://raw.githubusercontent.com/citation-style-language/styles/master/das",
   #                                              "chicago-author-date-16th-edition", ".csl"),
-  #                                       file.path("example", "_config", paste0("dsa", ".csl")),
+  #                                       fs::path("example", "_config", paste0("dsa", ".csl")),
   #                                       quiet = F)}, warning = \(x){ return(1)})
   #   print("da")}
   # }

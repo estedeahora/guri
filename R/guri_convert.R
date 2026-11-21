@@ -17,7 +17,7 @@ guri_convert <- function(art_path, art_id,
                          verbose = TRUE){
 
   # Working directory
-  wdir <- file.path(getwd(), art_path)
+  wdir <- fs::path_wd(art_path)
 
   # Input / output file names.
   opt_type <- pandoc_options$type[[output]]
@@ -28,7 +28,7 @@ guri_convert <- function(art_path, art_id,
 
   # Geth paths: Program files ('GURI/inst/') and customised journal configuration files ('./JOURNAL/_config').
   program_path <- pkg_file()
-  config_path  <- fs::path_abs( file.path(wdir, "..", "..", "_config"  ) )
+  config_path <- fs::path_abs(fs::path(wdir, "..", "..", "_config"))
   config_files <- list.files(config_path)
 
   # General options
@@ -36,7 +36,7 @@ guri_convert <- function(art_path, art_id,
   opt_gral <- opt_gral$option[order(opt_gral[[output]]) & !is.na(opt_gral[[output]])]
 
   opt_gral <- c(opt_gral,
-                paste0("--metadata=config_path:", file.path(program_path, "filters")),
+                paste0("--metadata=config_path:", fs::path(program_path, "filters")),
                 paste0("--metadata=GURI_VERSION:", utils::packageVersion("guri")))
 
   if(verbose){
@@ -50,7 +50,7 @@ guri_convert <- function(art_path, art_id,
     if(verbose){
       ui_alert_info("Internal lua filters used: ", paste(col_blue(opt_filters), collapse = "; "), ".")
     }
-    opt_filters <- file.path(program_path, "filters", opt_filters)                    # make path to internal program filters
+    opt_filters <- fs::path(program_path, "filters", opt_filters)                    # make path to internal program filters
     opt_filters <- paste0("--lua-filter=", opt_filters, ".lua")                       # add pandoc flags and lua extension
   }
 
@@ -60,7 +60,7 @@ guri_convert <- function(art_path, art_id,
     if(verbose){
       ui_alert_info("Customized lua filters used: ", paste(col_blue(customised_filters), collapse = "; "), ".")
     }
-    customised_filters <- file.path(config_path, sort(customised_filters))
+    customised_filters <- fs::path(config_path, sort(customised_filters))
     customised_filters <- paste0("--lua-filter=", customised_filters)
   }
 
@@ -87,7 +87,7 @@ guri_convert <- function(art_path, art_id,
     config_csl <- stringr::str_extract(config_files, ".*\\.csl$") |> stats::na.omit()
 
     if(length(config_csl) == 1){
-      opt_biblio <- c(opt_biblio, paste0("--csl=", file.path(config_path, config_csl) ))
+      opt_biblio <- c(opt_biblio, paste0("--csl=", fs::path(config_path, config_csl) ))
       if(verbose){
         ui_alert_info("Citation style used: {.path ", config_csl, "}.")
       }
@@ -107,7 +107,7 @@ guri_convert <- function(art_path, art_id,
 
     # Detects: (a) if customizable; + (b) if custom template exists in '_config'
     if(!is.na(opt_type[["custom"]]) && any(stringr::str_detect(config_files, paste0("^", template_file, "$")))){
-      opt_templ <- paste0("--template=", file.path(config_path, template_file))
+      opt_templ <- paste0("--template=", fs::path(config_path, template_file))
 
       if(verbose){
         ui_alert_info("Customised template is used ({.path ",
@@ -119,7 +119,7 @@ guri_convert <- function(art_path, art_id,
         ui_alert_info("No custom template file exists in {.path JORUNAL/_config/}. ",
                       "Default ", opt_type["template"], " template is used.")
       }
-      opt_templ <- paste0("--template=", file.path(program_path, "template", template_file))
+      opt_templ <- paste0("--template=", fs::path(program_path, "template", template_file))
     }
   }
 
@@ -128,12 +128,12 @@ guri_convert <- function(art_path, art_id,
 
   if(output == "md"){
 
-    metadata_files <- c(article = file.path(paste0(art_id, ".yaml")),       # article
-                        issue = file.path("..", "_issue.yaml"),             # issue
-                        journal = file.path("..", "..", "_journal.yaml"))   # journal
+    metadata_files <- c(article = fs::path(art_id, ext = "yaml"),       # article
+                        issue = fs::path("..", "_issue.yaml"),             # issue
+                        journal = fs::path("..", "..", "_journal.yaml"))   # journal
 
-    metadata_files <- fs::path_abs(file.path(wdir, metadata_files))
-    metadata_exist <- file.exists(metadata_files)
+    metadata_files <- fs::path_abs(fs::path(wdir, metadata_files))
+    metadata_exist <- fs::file_exists(metadata_files)
 
     if(any(!metadata_exist)){
       ui_abort("Configuration file is not present. Missing: {.path ",
@@ -148,7 +148,7 @@ guri_convert <- function(art_path, art_id,
 
     # Detects: (a) if customizable; + (b) if custom metadata exists in '_config'
     if(!is.na(opt_type[["custom"]]) && any(stringr::str_detect(config_files, paste0("^", metadata_file, "$")))){
-      opt_meta <- paste0("--metadata-file=", file.path(config_path, metadata_file))
+      opt_meta <- paste0("--metadata-file=", fs::path(config_path, metadata_file))
 
       if(verbose){
         ui_alert_info("Customised metadata is used ({.path ",
@@ -161,7 +161,7 @@ guri_convert <- function(art_path, art_id,
                          "It is desirable to provide a custom {.path ",  metadata_file, "}. ",
                           "Default ", opt_type["metadata"], " metadata is used.")
       }
-      opt_meta <- paste0("--metadata-file=", file.path(program_path, "pandoc", metadata_file))
+      opt_meta <- paste0("--metadata-file=", fs::path(program_path, "pandoc", metadata_file))
     }
 
   }else{

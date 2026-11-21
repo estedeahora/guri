@@ -124,7 +124,7 @@ guri_make_journal <- function(journal = NULL, repository = FALSE,
 
     journal_folder <- fs::path_abs(journal)
 
-    if(!force && dir.exists(journal_folder)){
+    if(!force && fs::dir_exists(journal_folder)){
       if(example){
         ui_abort("'example' is already present in folder. ",
                  "If you want to reinstall the 'example journal', run ",
@@ -142,8 +142,8 @@ guri_make_journal <- function(journal = NULL, repository = FALSE,
 
     journal_folder <- fs::path_abs("")
 
-    standard_files <-  c(dir.exists(file.path(journal_folder, c("_config", "_default-files"))),
-                         file.exists(file.path(journal_folder, "_journal.yaml")) )
+    standard_files <-  c(fs::dir_exists(fs::path(journal_folder, c("_config", "_default-files"))),
+                         fs::file_exists(fs::path(journal_folder, "_journal.yaml")) )
 
     if(!force && any(standard_files) ){
       ui_abort("In the working directory there are files/folders that look like ",
@@ -156,11 +156,11 @@ guri_make_journal <- function(journal = NULL, repository = FALSE,
   file.copy(from = pkg_file("config-files", "_default-files"),
             to = journal_folder,
             recursive = T)
-  ui_alert_success("Copy default files in '", fs::path_rel(file.path(journal_folder, "_default-files")), "'.")
+  ui_alert_success("Copy default files in '", fs::path_rel(fs::path(journal_folder, "_default-files")), "'.")
 
   # MAKE: './_config'
-  fs::dir_create(file.path(journal_folder, "_config"))
-  ui_alert_success("Create configuration folder ('", fs::path_rel(file.path(journal_folder, "_config")), "').")
+  fs::dir_create(fs::path(journal_folder, "_config"))
+  ui_alert_success("Create configuration folder ('", fs::path_rel(fs::path(journal_folder, "_config")), "').")
 
   # COPY: template and metadata to './_config/*' (config_options)
   if(is.logical(config_options) && !config_options){
@@ -190,19 +190,17 @@ guri_make_journal <- function(journal = NULL, repository = FALSE,
     use_folder = pkg_file("config-files")
   }
 
-  file.copy(from = file.path(use_folder, "_journal.yaml"),
-            to = file.path(journal_folder, "_journal.yaml"),
-            overwrite = T)
+  fs::file_copy(fs::path(use_folder, "_journal.yaml"),
+                fs::path(journal_folder, "_journal.yaml"), overwrite = TRUE)
 
-  ui_alert_success("Copy '", fs::path_rel(file.path(journal_folder, "_journal.yaml")),"' file.")
+  ui_alert_success("Copy '", fs::path_rel(fs::path(journal_folder, "_journal.yaml")),"' file.")
 
   if(example){
 
     # COPY: 'example' files
     cli_process_start("Copy example journal issue ('./example/vol10num1/')")
-    file.copy(from = file.path(use_folder, "vol10num1"),
-              to = journal_folder, recursive = T,
-              overwrite = T)
+    fs::dir_copy(fs::path(use_folder, "vol10num1"),
+                 fs::path(journal_folder, "vol10num1"), overwrite = TRUE)
     cli_process_done(msg_done = col_grey("Copy example journal issue ('./example/vol10num1/')"))
 
     ui_alert_info("To generate the output files for this 'example' journal run:\n",
@@ -211,9 +209,9 @@ guri_make_journal <- function(journal = NULL, repository = FALSE,
 
     journal <- "The 'example' journal"
   }else{
-    ui_alert_info("Edit manually {.path ", fs::path_rel(file.path(journal_folder, "_journal.yaml")), "} file.")
+    ui_alert_info("Edit manually {.path ", fs::path_rel(fs::path(journal_folder, "_journal.yaml")), "} file.")
 
-    journal_yaml <- file.path(journal_folder, "_journal.yaml")
+    journal_yaml <- fs::path(journal_folder, "_journal.yaml")
 
     if(interactive() && rstudioapi::isAvailable() && rstudioapi::hasFun("navigateToFile")) {
       invisible(rstudioapi::navigateToFile(journal_yaml))
@@ -273,10 +271,10 @@ CHECK_guri_file <- function(repository, journal, force){
 
 CHECK_force <- function(repository, journal){
 
-  if(repository && dir.exists(journal)){
+  if(repository && fs::dir_exists(journal)){
     ui_alert_warning("The chosen journal folder ",
                      "{.path ./", journal, "} is already present.")
-  }else if(file.exists(".guri")){
+  }else if(fs::file_exists(".guri")){
     ui_alert_warning("There is a journal in the current folder.\n")
   }else{
     ui_alert_warning("force=TRUE was selected, this may delete existing files ",
