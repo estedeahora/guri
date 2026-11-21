@@ -70,7 +70,7 @@ $if(it.ror)$
 <institution_id type="ror">https://ror.org/$it.ror$</institution_id>
 $endif$
 $if(it.isni)$
-<institution_id type="ror">https://www.isni.org/$it.isni$</institution_id>
+<institution_id type="isni">https://isni.org/isni/$it.isni$</institution_id>
 $endif$
 $if(it.country)$<institution_place>$it.country$</institution_place>$endif$
 </institution>
