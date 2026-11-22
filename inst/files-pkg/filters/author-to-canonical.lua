@@ -42,7 +42,11 @@ function Meta(meta)
             v.index = k
             v.name = v.organization
 
-            inst_dict[stringify(v.id)] = k
+            local id = stringify(v.id)
+            if inst_dict[id] then
+                error("Duplicate affiliation id in metadata: " .. id)
+            end
+            inst_dict[id] = k
         end
 
         -- Modifies meta.author
@@ -56,8 +60,14 @@ function Meta(meta)
 
             -- Add to meta.author[i].institute a table with 'institute indexes' 
             aut[i].institute = pandoc.MetaList{}
-            for j, aff in ipairs(aut[i].affiliation or {}) do
-                aut[i].institute[j] = inst_dict[stringify(aff)]
+            for _, aff in ipairs(aut[i].affiliation or {}) do
+                local target_id = stringify(aff)
+                local idx = inst_dict[target_id]
+                if idx then
+                    aut[i].institute:insert(idx)
+                else
+                    pandoc.log.warn("Affiliation id not found in metadata: " .. target_id)
+                end
             end
 
         end

@@ -8,25 +8,21 @@
 
 -- Summary:
 -- The crossref_autaff.lua is a Pandoc Lua filter that adds the field 'author[i].sequence' 
--- and place, for each author, 'meta.affiliation' within 'author[i].insitution'. For each
--- 'author[i].afiliation' search within each element in 'meta.affiliation' until matching 'id'
--- and copy the element from 'meta.affiliation' to 'author[i].institution[j]'.
+-- and places, for each author, the matching records from 'meta.affiliation' in
+-- 'author[i].institution'. It uses the indices in 'author[i].institute',
+-- resolved by 'author-to-canonical.lua' when generating Markdown.
 
 -- Meta(m) --------------------------------------------------------------------------------------
--- Description: [en] Add the field 'author[i].sequence' and place, for each author,
---                     'meta.affiliation' within 'author[i].insitution'. For each
---                     'author[i].afiliation' search within each element in
---                     'meta.affiliation' until matching 'id' and copy the element
+-- Description: [en] Add the field 'author[i].sequence' and, for each index in
+--                     'author[i].institute', copy the corresponding record
 --                     from 'meta.affiliation' to 'author[i].institution[j]'.
---				[es] Agrega el campo 'author[i].sequence' y coloca, para cada autor,
---                     'meta.affiliation' dentro de 'author[i].insitution'. Para cada 
---                     'author[i].afiliation' busca dentro de cada elemento en 
---                     'meta.affiliation' hasta coincidir 'id' y copia el elemento 
+--                [es] Agrega el campo 'author[i].sequence' y, para cada índice en
+--                     'author[i].institute', copia el registro correspondiente
 --                     de 'meta.affiliation' a 'author[i].institution[j]'.
 -- Return: [en] Modified metadata adding for each 'author[i]' the fields
---                (a) 'author[i].sequence'; and (b) 'author[i].insitution'.
+--                (a) 'author[i].sequence'; and (b) 'author[i].institution'.
 --		   [es] Metadata modificado agregando para cada 'author[i]' los campos
---                (a) 'author[i].sequence'; y (b) 'author[i].insitution'.
+--                (a) 'author[i].sequence'; y (b) 'author[i].institution'.
 
 local stringify = pandoc.utils.stringify
 
@@ -47,12 +43,8 @@ function Meta(meta)
         -- (b) author[i].institution
         aut_i.institution = pandoc.MetaList{}
 
-        for j, author_affiliation in ipairs(aut_i.affiliation or {}) do
-            for _, institution in ipairs(aff) do
-                if stringify(institution.id) == stringify(author_affiliation) then
-                    aut_i.institution[j] = institution
-                end
-            end
+        for j, institute_index in ipairs(aut_i.institute or {}) do
+            aut_i.institution[j] = aff[tonumber(stringify(institute_index))]
         end
     end
 
