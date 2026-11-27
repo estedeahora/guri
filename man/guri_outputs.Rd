@@ -39,9 +39,7 @@ article.
 \description{
 For selected articles in an issue, generates output files in
 pdf, xml-jats and html format. In addition, it generates auxiliary and log
-files (see below for details). If \code{doi_batch = TRUE} is set, it also
-generates a single xml file to do the DOI deposit in Crossref for the
-selected articles.
+files (see below for details).
 }
 \details{
 The function generates the output files for each (selected) article
@@ -77,8 +75,5 @@ folders in the article directory:
 \item _log: with the log files generated during the process (only present if verbose is \code{TRUE}).
 }
 
-If \code{doi_batch = TRUE}, the function makes a single xml file (in
-'journal/issue/doi_register') with the metadata of all selected articles to
-do the DOI deposit in Crossref. An inform file is also created with the
-information present in the xml file.
+Use \code{\link[=guri_batch]{guri_batch()}} to assemble batches from the generated files.
 }

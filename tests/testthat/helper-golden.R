@@ -265,7 +265,7 @@ golden_run <- function(root = getwd(), pandoc_dir = Sys.getenv("GURI_TEST_PANDOC
     package = as.character(utils::packageVersion("guri")),
     entrypoint = "guri::guri_outputs",
     arguments = list(art_id = "all", issue = "vol10num1", journal = "example",
-                     doi_batch = FALSE, verbose = TRUE, clean_files = TRUE),
+                     verbose = TRUE, clean_files = TRUE),
     inputs = golden_hashes(input$path, input$files),
     code = golden_code(root))
   if (!pdf) manifest$arguments$pdf <- FALSE

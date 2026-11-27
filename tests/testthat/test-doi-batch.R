@@ -20,7 +20,7 @@ test_that("el lote lee los DOI por artículo y rechaza duplicados por capitaliza
   write_article(1L, "10.1234/Article1")
   write_article(2L, "10.1234/Article2")
 
-  result <- guri_doi_batch(articles, issue)
+  result <- guri_batch_doi(articles, issue)
   xml <- xml2::xml_ns_strip(xml2::read_xml(result))
   dois <- xml2::xml_text(xml2::xml_find_all(xml, ".//journal_article/doi_data/doi"))
   expect_identical(dois, c("10.1234/Article1", "10.1234/Article2"))
@@ -34,7 +34,7 @@ test_that("el lote lee los DOI por artículo y rechaza duplicados por capitaliza
   for (doi in c("10.1234/Article1", "10.1234/ARTICLE1")) {
     write_article(2L, doi)
     duplicate_issue <- withr::local_tempdir()
-    expect_error(guri_doi_batch(articles, duplicate_issue), "duplicated DOIs")
+    expect_error(guri_batch_doi(articles, duplicate_issue), "duplicated DOIs")
     expect_length(fs::dir_ls(fs::path(duplicate_issue, "doi_register")), 0L)
   }
 })

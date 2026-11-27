@@ -2,9 +2,7 @@
 #'
 #' @description For selected articles in an issue, generates output files in
 #'   pdf, xml-jats and html format. In addition, it generates auxiliary and log
-#'   files (see below for details). If `doi_batch = TRUE` is set, it also
-#'   generates a single xml file to do the DOI deposit in Crossref for the
-#'   selected articles.
+#'   files (see below for details).
 #'
 #' @param art_id String or vector of strings with the article id to be processed
 #'   in the issue. If "all" all articles are processed.
@@ -46,10 +44,7 @@
 #' * _temp: with the temporary and auxiliary files generated during the process.
 #' * _log: with the log files generated during the process (only present if verbose is `TRUE`).
 #'
-#' If `doi_batch = TRUE`, the function makes a single xml file (in
-#'   'journal/issue/doi_register') with the metadata of all selected articles to
-#'   do the DOI deposit in Crossref. An inform file is also created with the
-#'   information present in the xml file.
+#' Use [guri_batch()] to assemble batches from the generated files.
 #'
 #' @return Invisible, a logical vector with the success of the process for each
 #'   article.

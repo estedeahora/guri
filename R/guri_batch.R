@@ -1,6 +1,15 @@
+#' Assemble batches from selected articles in an issue
+#'
+#' @inheritParams guri_outputs
+#' @param batch Character vector of batch types. Use "doi" for Crossref,
+#'   "redalyc" for Redalyc, and "scielo" for SciELO. The default requests all
+#'   three. In the current development version, pass "doi" explicitly to
+#'   generate a Crossref batch.
+#' @return Invisibly, the selected batch types.
+#' @export
+
 guri_batch <- function(art_id, issue, journal = NULL,
                        batch = c("doi", "redalyc", "scielo") ){
-
 
   # Construct path to issue
   if(is.null(journal)){
@@ -9,7 +18,7 @@ guri_batch <- function(art_id, issue, journal = NULL,
     path_issue <- fs::path_wd(journal, issue)
   }
 
-  # CHECK: mandatorory issue folders and files
+  # CHECK: mandatorory issue folder
   if(!fs::dir_exists(path_issue)){
     ui_abort("The specified folder does not exist (",
              "{.path ", path_issue, "}.) ",

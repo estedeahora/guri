@@ -21,7 +21,10 @@ in the issue. If "all" all articles are processed.}
 journal is not provided, it is assumed that the working directory is the
 journal repository. See \link{guri_make_journal} for details.}
 
-\item{batch}{Character vector of batch types.}
+\item{batch}{Character vector of batch types. Use "doi" for Crossref,
+"redalyc" for Redalyc, and "scielo" for SciELO. The default requests all
+three. In the current development version, pass "doi" explicitly to
+generate a Crossref batch.}
 }
 \value{
 Invisibly, the selected batch types.
