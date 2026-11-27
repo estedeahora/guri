@@ -23,7 +23,7 @@
 #'
 #' @export
 
-guri_doi_batch <- function(list_art, path_issue){
+guri_batch_doi <- function(list_art, path_issue){
 
   # Create 'JOURNAL/ISSUE/doi_register'
   path_doi <- fs::path(path_issue, "doi_register")

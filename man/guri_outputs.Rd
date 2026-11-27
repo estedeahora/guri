@@ -8,7 +8,6 @@ guri_outputs(
   art_id,
   issue,
   journal = NULL,
-  doi_batch = FALSE,
   verbose = TRUE,
   clean_files = TRUE,
   pdf = TRUE
@@ -24,9 +23,6 @@ in the issue. If "all" all articles are processed.}
 journal is not provided, it is assumed that the working directory is the
 journal repository. See \link{guri_make_journal} for details.}
 
-\item{doi_batch}{Logical. If \code{TRUE} a \code{doi_batch} file is created in the
-'journal/issue/doi_register' folder (default \code{FALSE}).}
-
 \item{verbose}{Logical. Specifies whether to display verbose output (default
 \code{TRUE}).}
 
@@ -35,6 +31,12 @@ reordered in folders after the creation of the final files?. Primarily for
 debugging purposes (default is \code{TRUE}).}
 
 \item{pdf}{Logical. Compile the generated TeX to PDF (default \code{TRUE}).}
+
+\item{doi_batch}{Logical. If \code{TRUE} a \code{doi_batch} file is created in the
+'journal/issue/doi_register' folder (default \code{FALSE}).}
+
+\item{redalyc}{Logical. If \code{TRUE} a Redalyc deposit file is created in the
+'journal/issue/redalyc_register' folder (default \code{TRUE}).}
 }
 \value{
 Invisible, a logical vector with the success of the process for each

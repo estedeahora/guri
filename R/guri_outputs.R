@@ -12,8 +12,6 @@
 #' @param journal String (optional, mandatory if repository is `TRUE`). If the
 #'   journal is not provided, it is assumed that the working directory is the
 #'   journal repository. See [guri_make_journal] for details.
-#' @param doi_batch Logical. If `TRUE` a `doi_batch` file is created in the
-#'   'journal/issue/doi_register' folder (default `FALSE`).
 #' @param verbose Logical. Specifies whether to display verbose output (default
 #'   `TRUE`).
 #' @param clean_files Logical. Should the temporary files be deleted and
@@ -61,7 +59,6 @@
 guri_outputs <- function(art_id,
                          issue,
                          journal = NULL,
-                         doi_batch = FALSE,
                          verbose = TRUE,
                          clean_files = TRUE,
                          pdf = TRUE){
@@ -167,18 +164,6 @@ guri_outputs <- function(art_id,
                            )
 
   names(success) <- article_list$dir
-
-  if(doi_batch){#
-    if(!all(success)){
-      ui_alert_warning("There are articles that have not been processed correctly. ",
-                       "The DOI batch will not be created. You can manually create ",
-                       "the DOI batch using {.code guri_doi_batch()}.")
-    }else{
-      cli_h1("Doi batch creation")
-
-      guri_doi_batch(article_list[success, ], path_issue)
-    }
-  }
 
   cli_h1("Summary of processed articles")
 
