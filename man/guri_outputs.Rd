@@ -31,12 +31,6 @@ reordered in folders after the creation of the final files?. Primarily for
 debugging purposes (default is \code{TRUE}).}
 
 \item{pdf}{Logical. Compile the generated TeX to PDF (default \code{TRUE}).}
-
-\item{doi_batch}{Logical. If \code{TRUE} a \code{doi_batch} file is created in the
-'journal/issue/doi_register' folder (default \code{FALSE}).}
-
-\item{redalyc}{Logical. If \code{TRUE} a Redalyc deposit file is created in the
-'journal/issue/redalyc_register' folder (default \code{TRUE}).}
 }
 \value{
 Invisible, a logical vector with the success of the process for each

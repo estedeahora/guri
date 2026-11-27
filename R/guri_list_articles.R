@@ -15,7 +15,7 @@ guri_list_articles <- function(path_issue){
              "(example: art301_my-article).")
   }
 
-  art_path <- fs::dir_ls(path_issue, type = "directory")
+  art_path <- fs::dir_ls(path_issue, type = "directory") |> fs::path_abs()
 
   art_dir <- fs::path_file(art_path)
 
