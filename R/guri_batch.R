@@ -21,7 +21,7 @@ guri_batch <- function(art_id, issue, journal = NULL,
   }
 
   # List of articles present in the issue
-  article_list <- guri_list_articles(path_issue, art_id = art_id)
+  list_art <- guri_list_articles(path_issue, art_id = art_id)
 
   # Aplicar funciones `guri_batch_*` en base a `batch`
   .fn_batch <- paste("guri", "batch", batch, sep = "_")
@@ -34,10 +34,11 @@ guri_batch <- function(art_id, issue, journal = NULL,
   }
 
   purrr::walk(.fn_batch,
-              \(.fn, article_list = article_list, path_issue = path_issue) {
-                rlang::exec(.fn = .fn,
-                            article_list = article_list,
-                            path_issue = path_issue)
-              })
+              \(.fn, list_art, path_issue) {
+                rlang::exec(.fn, list_art = list_art, path_issue = path_issue)
+              },
+              list_art = list_art,
+              path_issue = path_issue
+  )
   return(invisible(TRUE))
 }
