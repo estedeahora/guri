@@ -4,15 +4,20 @@
 \alias{guri_list_articles}
 \title{Lists the articles in a journal issue}
 \usage{
-guri_list_articles(path_issue)
+guri_list_articles(path_issue, art_id = "all")
 }
 \arguments{
-\item{path_issue}{String with the path to the issue folder to list the
-articles in the issue.}
+\item{path_issue}{Path to the issue directory.}
+
+\item{art_id}{A character vector of article IDs, or \code{"all"} to select all
+articles in the issue. Article IDs must be in the form \code{art[XXX]}.}
 }
 \value{
-A tibble with two columns: articles path (art_path) and articles id (art_id).
+A tibble with one row per article selected by \code{art_id} and columns
+\code{path} (absolute path to the article directory), \code{dir} (directory name),
+and \code{id} (article ID). An empty selection raises an error.
 }
 \description{
-Lists the articles in a journal issue
+Selects articles in a journal issue by \code{art_id}. Use \code{"all"} to
+select every article in the issue.
 }

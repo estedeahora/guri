@@ -4,8 +4,8 @@
 #'   pdf, xml-jats and html format. In addition, it generates auxiliary and log
 #'   files (see below for details).
 #'
-#' @param art_id String or vector of strings with the article id to be processed
-#'   in the issue. If "all" all articles are processed.
+#' @param art_id A character vector of article IDs, or `"all"` to select all
+#'   articles in the issue. Article IDs must be in the form `art[XXX]`.
 #' @param issue String. The issue folder.
 #' @param journal String (optional, mandatory if repository is `TRUE`). If the
 #'   journal is not provided, it is assumed that the working directory is the
@@ -46,8 +46,8 @@
 #'
 #' Use [guri_batch()] to assemble batches from the generated files.
 #'
-#' @return Invisible, a logical vector with the success of the process for each
-#'   article.
+#' @return A named logical vector, returned invisibly. Each value indicates
+#'   whether the corresponding article was processed successfully.
 #'
 #' @export
 
@@ -111,30 +111,13 @@ guri_outputs <- function(art_id,
     path_issue <- fs::path_wd(journal, issue)
   }
 
-  # CHECK: mandatorory issue folders and files
-  if(!fs::dir_exists(path_issue)){
-    ui_abort("The specified folder does not exist (",
-             "{.path ", path_issue, "}.) ",
-             "Check the `journal` and `issue` parameters.")
-  }else if(!fs::file_exists(fs::path(path_issue, "_issue.yaml"))){
+  # CHECK: mandatorory files
+  if(!fs::file_exists(fs::path(path_issue, "_issue.yaml"))){
     ui_abort("It is necessary that '_issue.yaml' exist in the issue folder.")
   }
 
   # List of articles present in the issue
-  article_list <- guri_list_articles(path_issue)
-
-  if(length(art_id) != 1 || art_id != "all"){
-
-    # filter by art_id
-    article_list <- article_list[article_list$id %in% art_id, ]
-
-    id_is_present <- art_id %in% article_list$id
-    if(!all(id_is_present)){
-      ui_abort("Theare are ids not present in the issue folder (see: ",
-               paste0(paste0("'", art_id[!id_is_present], "'"), collapse = ", "),
-               ").")
-    }
-  }
+  article_list <- guri_list_articles(path_issue, art_id = art_id)
 
   if (!pdf && verbose) {
     ui_alert_info("Skipping PDF compilation (pdf = FALSE).")

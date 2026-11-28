@@ -1,11 +1,19 @@
 #' Lists the articles in a journal issue
 #'
-#' @param path_issue String with the path to the issue folder to list the
-#'   articles in the issue.
+#' @description Selects articles in a journal issue by `art_id`. Use `"all"` to
+#'   select every article in the issue.
 #'
-#' @return A tibble with two columns: articles path (art_path) and articles id (art_id).
+#' @inheritParams guri_outputs
+#'
+#' @param path_issue Path to the issue directory.
+#'
+#' @return A tibble with one row per article selected by `art_id` and columns
+#'   `path` (absolute path to the article directory), `dir` (directory name),
+#'   and `id` (article ID). An empty selection raises an error.
+#'
+#' @export
 
-guri_list_articles <- function(path_issue){
+guri_list_articles <- function(path_issue, art_id = "all"){
 
   if(!fs::dir_exists(path_issue)){
     ui_abort("The folder {.path ", path_issue, "} does not exist.\n",
@@ -15,18 +23,26 @@ guri_list_articles <- function(path_issue){
              "(example: art301_my-article).")
   }
 
-  art_path <- fs::dir_ls(path_issue, type = "directory") |> fs::path_abs()
+  art <- dplyr::tibble(path = fs::dir_ls(path_issue, type = "directory") |> fs::path_abs(),
+                       dir = fs::path_file(path),
+                       id = stringr::str_extract(dir, "^art[0-9]{3}")) |>
+    dplyr::filter(!is.na(id))
 
-  art_dir <- fs::path_file(art_path)
+  if(!identical(art_id, "all")) {
 
-  art_id <- art_dir |>
-    stringr::str_extract("^art[0-9]{3}")
+    id_is_present <- art_id %in% art$id
+    if (!all(id_is_present)) {
+      ui_abort("Article IDs not found in the issue: ",
+               paste(art_id[!id_is_present], collapse = ", "), ".")
+    }
 
-  art <- dplyr::tibble(path = art_path,
-                       dir  = art_dir,
-                       id   = art_id)
+    # filter by art_id
+    art <- art[art$id %in% art_id, ]
+  }
 
-  art <- art[!is.na(art$id), ]
+  if (nrow(art) == 0L) {
+    ui_abort("You must select at least one valid article id.")
+  }
 
   return(art)
 }
