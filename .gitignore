@@ -17,7 +17,6 @@ docs/articles/*.qmd
 tests/golden/runs/
 /.luarc.json
 
-inst/files-pkg/template/*.scielo
 inst/files-pkg/template/*.epub
 .positai
 

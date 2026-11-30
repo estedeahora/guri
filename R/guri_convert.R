@@ -17,14 +17,18 @@ guri_convert <- function(art_path, art_id,
                          verbose = TRUE){
 
   # Working directory
-  wdir <- fs::path_wd(art_path)
+  if(!fs::is_absolute_path(art_path)){
+    wdir <- fs::path_wd(art_path)
+  }else{
+    wdir <- art_path
+  }
 
   # Input / output file names.
   opt_type <- pandoc_options$type[[output]]
   names(opt_type) <- pandoc_options$type[["type"]]
 
-  file_input  <- stringr::str_replace(opt_type["file_ext_input"], "%a", art_id)
-  file_output <- stringr::str_replace(opt_type["file_ext_output"], "%a", art_id)
+  file_input  <- stringr::str_replace(opt_type["file_ext_input"], "%a", art_id) |> fs::path_norm()
+  file_output <- stringr::str_replace(opt_type["file_ext_output"], "%a", art_id) |> fs::path_norm()
 
   # Geth paths: Program files ('GURI/inst/') and customised journal configuration files ('./JOURNAL/_config').
   program_path <- pkg_file()
@@ -44,8 +48,9 @@ guri_convert <- function(art_path, art_id,
   }
 
   # Lua Filters
-  opt_filters <- pandoc_options$lua[c("filter", output)]                            # select pandoc options
+  opt_filters <- pandoc_options$lua[c("filter", output)]
   opt_filters <- opt_filters$filter[order(opt_filters[[output]]) & !is.na(opt_filters[[output]])] # filter NA and order filters
+
   if(length(opt_filters) > 0 ){
     if(verbose){
       ui_alert_info("Internal lua filters used: ", paste(col_blue(opt_filters), collapse = "; "), ".")
@@ -166,6 +171,7 @@ guri_convert <- function(art_path, art_id,
 
   }else{
     # xml/AST pasa por acá
+    # pass
   }
 
   rmarkdown::pandoc_convert(wd = wdir,

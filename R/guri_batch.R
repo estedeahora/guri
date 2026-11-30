@@ -23,7 +23,7 @@ guri_batch <- function(art_id, issue, journal = NULL,
   # List of articles present in the issue
   list_art <- guri_list_articles(path_issue, art_id = art_id)
 
-  # Aplicar funciones `guri_batch_*` en base a `batch`
+  # Aplicar funciones `guri_batch_*` en base a `batch` (ej: `guri_batch_doi`)
   .fn_batch <- paste("guri", "batch", batch, sep = "_")
 
   .fn_batch_present <- rlang::env_has(nms = .fn_batch, env = rlang::ns_env("guri"))

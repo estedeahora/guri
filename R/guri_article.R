@@ -103,4 +103,3 @@ CREDIT_to_CSV <- function(art_path, art_id, verbose){
   invisible(T)
 
 }
-

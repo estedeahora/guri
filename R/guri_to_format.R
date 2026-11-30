@@ -84,3 +84,123 @@ guri_biblio <- function(art_path, art_id, bib_type = "csljson"){
   invisible(TRUE)
 }
 
+guri_scielo <- function(art_path, art_id, fig_prefix){
+
+  msg <- paste("Art.",
+               fs::path_file(art_path) |>
+                 stringr::str_replace_all("_", ": ") |>
+                 stringr::str_replace_all("-", " ")
+  )
+
+  guri_to_format(art_path, art_id, output = "scielo",
+                 message = msg,
+                 verbose = FALSE)
+
+  .guri_scielo_xml(art_path, art_id, fig_prefix)
+}
+
+
+### Modificar el archivo XML
+.guri_scielo_xml <- function(art_path, art_id, fig_prefix, verbose = TRUE){
+
+  file_output <- fs::path(art_path, "_temp", paste(art_id, "scielo", sep = "_"), ext = "xml")
+
+  # 1. Cargar xml Scielo
+  xml_scielo <- xml2::read_xml(file_output)
+
+  # 2. Agregar el atributo 'fn-type' en las notas al pie
+  if(verbose){
+    ui_alert_info("Modified <fn> elements in the XML file.")
+  }
+  xml_scielo |>
+    xml2::xml_find_all(".//back//fn-group//fn") |>
+    xml2::xml_set_attr(attr = "fn-type", value = "other")
+
+  # 3. Agregar el atributo 'pub-type' en elementos <pub-date>
+  if(verbose){
+    guri:::ui_alert_info("Modified <pub-date> elements in the XML file.")
+  }
+  xml_scielo |>
+    xml2::xml_find_all(".//front//article-meta//pub-date") |>
+    xml2::xml_set_attr(attr = "pub-type", value = "epub")
+
+  # 4. Modificar atributo xlink:href en fig > graphic
+  if(verbose){
+    guri:::ui_alert_info("Modified `href` attribute in <graphic> elements in the XML file.")
+  }
+
+  graphic_element <- xml_scielo |> xml2::xml_find_all(".//body//fig//graphic")
+
+  new_attr <- paste(fig_prefix,
+                    stringr::str_replace(art_id, "art", "e"),
+                    xml2::xml_attr(graphic_element, "href"),
+                    sep = "-")
+
+  graphic_element |> xml2::xml_set_attr(attr = "xlink:href", value = new_attr)
+
+  # 5. Modificar referencias bibliográficas
+  if(verbose){
+    guri:::ui_alert_info("Modified <ref> elements to include <element-citation>.")
+  }
+
+  # Obtener ids de referencias en art[~]_scielo.xml
+  id <- xml_scielo |>
+    xml2::xml_find_all(".//back//ref") |>
+    xml2::xml_attr("id")
+
+  # Obtener referencias en xml-jats (<element-citation>)
+  ref_jats <- fs::path(art_path, "_output", art_id, ext = "xml") |>
+    xml2::read_xml() |>
+    xml2::xml_find_all(".//back//ref")
+
+  # Modificar attr publication-type
+  #   journal <- article-journal
+  #   book <- chapter
+  #   confproc <- paper-conference
+  #   confproc <- speech                HACER
+  #   report <- document
+  #   newspaper <- article-newspaper
+  #   other <- standard, map, article-magazine, graphic
+
+  purrr::map2(
+    .x = c("article-journal", "chapter", "paper-conference", "speech",
+           "document", "article-newspaper", "standard",
+           "map", "article-magazine", "graphic", "interview"),
+    .y = c("journal", "book", "confproc", "confproc",
+           "report", "newspaper", "other",
+           "other", "other", "other", "other"),
+    function(.x, .y){
+      ref_jats |>
+        xml2::xml_find_all(
+          paste0(".//element-citation[@publication-type='", .x, "']")
+        ) |>
+        xml2::xml_set_attr("publication-type", .y)
+    }
+  )
+
+  # ordenar ref_jats según id
+  ref_jats <- ref_jats[order(match(xml2::xml_attr(ref_jats, "id"), id))]
+
+  if(!all(xml2::xml_attr(ref_jats, "id") == id)){
+    ui_abort("EL ORDEN DE ID DEBERIAN SER IGUAL A XML-JATS")
+  }
+
+  # Añadir <element-citation> a <ref> en art[~]_scielo.xml
+  purrr::walk2(xml2::xml_find_all(xml_scielo, ".//back//ref"),
+               ref_jats,
+               ~ xml2::xml_add_child(.x, xml2::xml_child(.y, "element-citation"))
+  )
+
+  # 6 Modificar attr publication-type para tesis
+  if(verbose){
+    guri:::ui_alert_info("Modified @product-type in <product> element for thesis.")
+  }
+  xml_scielo  |>
+    xml2::xml_find_all(paste0(".//product[@product-type='thesis']")) |>
+    xml2::xml_set_attr("product-type", "other")
+
+  # 6. Guardar archivo XML
+  xml2::write_xml(xml_scielo, file = file_output)
+
+  invisible(T)
+}

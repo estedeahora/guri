@@ -1,0 +1,366 @@
+$-- TODO
+$--   [x] Modificar <caption> en <fig> para que incluya <title> en lugar de <p>
+$--   [x] Modificar <aff> para que incluya <institution> de forma directa (no en <institution-wrap>)
+$--   [x] Modificar <aff> para que <institution> incluya @content-type="original".
+$--   [x] Es necesario incluir <mixed-citations> y <element-citation>. Ver https://github.com/jgm/pandoc/discussions/9749
+$--   [x] Requiere sí o sí <award-group> dentro de <funding-group>. Una opcion es mover la declaración de financiamiento a nota para que pueda funcionar (<funding-group> no es obligatorio, pero <award-group> es obligatorio si está el primero).
+$--   [x] Algunos elementos parecen haber sido incorporados recientemente y son tratados incorrectamente en el validador (ver <tr> y <product>).
+$--   [x] Hay que ver <pub-date> y <date> para que funcione correctamente. Parece que están validando un atributo decreaped (@pub-type).
+<?xml version="1.0" encoding="utf-8" ?>
+$if(xml-stylesheet)$
+<?xml-model type="application/xml-dtd" href="https://jats.nlm.nih.gov/publishing/1.1/JATS-journalpublishing1.dtd"?>
+$endif$
+<!DOCTYPE article PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Publishing DTD v1.1 20151215//EN" "https://jats.nlm.nih.gov/publishing/1.1/JATS-journalpublishing1.dtd">
+<article xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:ali="http://www.niso.org/schemas/ali/1.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" dtd-version="1.1" specific-use="sps-1.9" article-type=$if(article.type)$"$article.type$"$else$"other"$endif$ xml:lang="$lang$">
+<front>
+<journal-meta>
+$--         #### JOURNAL ###############
+$if(journal.scielo)$
+<journal-id journal-id-type="publisher-id">$journal.scielo$</journal-id>
+$else$
+<journal-id></journal-id>
+$endif$
+<journal-title-group>
+$if(journal.title)$
+<journal-title specific-use="original" xml:lang="$if(journal.lang)$$journal.lang$$else$$lang$$endif$">$journal.title$</journal-title>
+$endif$
+$if(journal.abbrev-title)$
+<abbrev-journal-title abbrev-type="publisher">$journal.abbrev-title$</abbrev-journal-title>
+$endif$
+</journal-title-group>
+$if(journal.pissn)$
+<issn pub-type="ppub">$journal.pissn$</issn>
+$endif$
+$if(journal.eissn)$
+<issn pub-type="epub">$journal.eissn$</issn>
+$endif$
+$-- At least one issn element is required; use empty issn as fallback
+$if(journal.pissn)$
+$elseif(journal.eissn)$
+$else$
+<issn></issn>
+$endif$
+$--         #### PUBLISHER ###############
+$if(journal.publisher-name)$
+<publisher>
+<publisher-name>$journal.publisher-name$</publisher-name>
+$if(journal.publisher-loc)$
+<publisher-loc>
+$if(journal.publisher-loc.country)$
+<country>$journal.publisher-loc.country$</country>
+$endif$
+$if(journal.publisher-loc.email)$
+<email>$journal.publisher-loc.email$</email>
+$endif$
+$if(journal.publisher-loc.institution)$
+<institution content-type="edu">$journal.publisher-loc.institution$</institution>
+$endif$
+</publisher-loc>
+$endif$
+</publisher>
+$endif$
+</journal-meta>
+<article-meta>
+$--         #### ARTICLE IDs ###############
+$if(article.publisher-id)$
+<article-id pub-id-type="publisher-id">$article.publisher-id$</article-id>
+$endif$
+$if(article.doi)$
+<article-id pub-id-type="doi">$article.doi$</article-id>
+$endif$
+$if(article.pmid)$
+<article-id pub-id-type="pmid">$article.pmid$</article-id>
+$endif$
+$if(article.pmcid)$
+<article-id pub-id-type="pmcid">$article.pmcid$</article-id>
+$endif$
+$if(article.art-access-id)$
+<article-id pub-id-type="art-access-id">$article.art-access-id$</article-id>
+$endif$
+$--         #### HEADING Y CATEGORIES ###############
+$if(article.heading)$
+<article-categories>
+<subj-group subj-group-type="heading">
+<subject>$article.heading$</subject>
+</subj-group>
+$if(article.categories)$
+<subj-group subj-group-type="categories">
+$for(article.categories)$
+<subject>$article.categories$</subject>
+$endfor$
+</subj-group>
+$endif$
+</article-categories>
+$endif$
+$--         #### TITLES ###############
+$if(title)$
+<title-group>
+<article-title>$title$</article-title>
+$if(subtitle)$
+<subtitle xml:lang="$lang$">$subtitle$</subtitle>
+$endif$
+$if(metadata_lang)$
+$for(metadata_lang)$
+<trans-title-group>
+<trans-title xml:lang="$it.lang$">$it.title$</trans-title>
+$if(it.subtitle)$
+<trans-subtitle xml:lang="$it.lang$">$it.subtitle$</trans-subtitle>
+$endif$
+</trans-title-group>
+$endfor$
+$endif$
+</title-group>
+$endif$
+$--         #### AUTHORS & AFFILIATIONS ###############
+$if(author)$
+<contrib-group>
+$for(author)$
+<contrib contrib-type="author"$if(author.equal-contrib)$ equal-contrib="yes"$endif$$if(author.cor-id)$ corresp="yes"$endif$>
+$if(author.orcid)$
+<contrib-id contrib-id-type="orcid">$author.orcid$</contrib-id>
+$endif$
+$if(author.surname)$
+<name>
+<surname>$if(author.non-dropping-particle)$${author.non-dropping-particle} $endif$$author.surname$</surname>
+<given-names>$author.given-names$$if(author.dropping-particle)$ ${author.dropping-particle}$endif$</given-names>
+$if(author.prefix)$
+<prefix>${author.suffix}</prefix>
+$endif$
+$if(author.suffix)$
+<suffix>${author.suffix}</suffix>
+$endif$
+</name>
+$elseif(author.name)$
+<string-name>$author.name$</string-name>
+$else$
+<string-name>$author$</string-name>
+$endif$
+$if(author.email)$
+<email>$author.email$</email>
+$endif$
+$-- if affiliations are listed separately, then create links. Otherwise
+$-- include them here.
+$if(affiliation)$
+$for(author.affiliation)$
+<xref ref-type="aff" rid="aff-$author.affiliation$"/>
+$endfor$
+$else$
+$for(author.affiliation)$
+${ it:affiliations.scielo() }
+$endfor$
+$endif$
+<!-- $if(author.cor-id)$ -->
+<!-- <xref ref-type="corresp" rid="cor-$author.cor-id$"><sup>*</sup></xref> -->
+<!-- $endif$ -->
+$if(author.credit)$
+$for(author.credit)$
+<role>$it.cont$</role>
+$endfor$
+$endif$
+</contrib>
+$endfor$
+$for(affiliation)$
+${ it:affiliations.scielo() }
+$endfor$
+</contrib-group>
+$endif$
+$--         #### COI-statement ############### 
+$if(statements.coi)$
+$-- <!-- $if(article.author-notes)$ -->
+<author-notes>
+$-- <!-- $if(article.author-notes.corresp)$ -->
+$-- <!-- $for(article.author-notes.corresp)$ -->
+$-- <!-- <corresp id="cor-$article.author-notes.corresp.id$">* E-mail: <email>$article.author-notes.corresp.email$</email></corresp> -->
+$-- <!-- $endfor$ -->
+$-- <!-- $endif$ -->
+$-- <!-- $if(article.author-notes.conflict)$ -->
+$-- <!-- <fn fn-type="conflict"><p>$article.author-notes.conflict$</p></fn> -->
+$-- <!-- $endif$ -->
+$-- <!-- $if(article.author-notes.con)$ -->
+$-- <!-- <fn fn-type="con"><p>$article.author-notes.con$</p></fn> -->
+$-- <!-- $endif$ -->
+<fn fn-type="conflict">
+$statements.coi$
+</fn>
+</author-notes>
+$endif$
+$--         #### PUBDATE ###############
+<pub-date date-type="$if(date.type)$$date.type$$else$pub$endif$" pub-type="epub" publication-format="electronic"$if(date.iso-8601)$ iso-8601-date="$date.iso-8601$"$endif$>
+$if(date.day)$
+<day>$date.day$</day>
+$endif$
+$if(date.month)$
+<month>$date.month$</month>
+$endif$
+<year>$date.year$</year>
+</pub-date>
+$--         #### CURRENT ISSUE ###############
+$if(volume)$
+<volume>$volume$</volume>
+$endif$
+$if(issue)$
+<issue>$issue$</issue>
+$endif$
+$if(issue-title)$
+<issue-title>$issue-title$</issue-title>
+$endif$
+$if(article.elocation-id)$
+<elocation-id>$article.elocation-id$</elocation-id>
+$else$
+$if(article.fpage)$
+$if(article.lpage)$
+<fpage>$article.fpage$</fpage>
+<lpage>$article.lpage$</lpage>
+$endif$
+$endif$
+$endif$
+$--         #### BOOK REVIEWS #########################
+$if(book_info)$
+<product product-type="$book_info.type$">$book_info.text$</product>
+$endif$
+$--         #### HISTORY ##############################
+$if(history)$
+<history>
+$for(history)$
+<date date-type="$history.type$" publication-format="dd mm yyyy">
+$if(history.day)$
+<day>$history.day$</day>
+$endif$
+$if(history.month)$
+<month>$history.month$</month>
+$endif$
+<year>$history.year$</year>
+</date>
+$endfor$
+</history>
+$endif$
+$--         #### PERMISSIONS: LICENCIAS Y COPYRIGHT ###############
+<permissions>
+$for(copyright.statement)$
+<copyright-statement>$copyright.statement$</copyright-statement>
+$endfor$
+$for(copyright.year)$
+<copyright-year>$copyright.year$</copyright-year>
+$endfor$
+$for(copyright.holder)$
+<copyright-holder>$copyright.holder$</copyright-holder>
+$endfor$
+$if(copyright.text)$
+<license license-type="$copyright.type$" xlink:href="$copyright.link$">
+<license-p>$copyright.text$</license-p>
+</license>
+$endif$
+$if(license.free_to_read)$
+<ali:free_to_read/>
+$endif$
+$for(license)$
+<license license-type="open-access"$if(it.link)$ xlink:href="$it.link$"$endif$ xml:lang="en">
+$if(it.link)$
+<ali:license_ref>${it.link}</ali:license_ref>
+$endif$
+<license-p>$if(it.text)$${it.text}$else$${it}$endif$</license-p>
+</license>
+$endfor$
+</permissions>
+$--         #### PRELIMINARIES ###################
+$if(abstract)$
+$-- # Scielo recomienda no usar el atributo lang
+<abstract>
+<title>$abstract-title$</title>
+$abstract$
+</abstract>
+$endif$
+$if(metadata_lang)$
+$for(metadata_lang)$
+$if(it.abstract)$
+<trans-abstract xml:lang="$it.lang$">
+<title>$it.abstract_title$</title>
+$it.abstract$
+</trans-abstract>
+$endif$
+$endfor$
+$endif$
+$if(keyword)$
+<kwd-group kwd-group-type="author" xml:lang="$lang$">
+<title>$keyword-title$</title>
+$for(keyword)$
+<kwd>$keyword$</kwd>
+$endfor$
+</kwd-group>
+$endif$
+$if(metadata_lang)$
+$for(metadata_lang)$
+$if(metadata_lang.keyword)$
+<kwd-group kwd-group-type="author" xml:lang="$it.lang$">
+<title>$it.keyword_title$</title>
+$for(it.keyword)$
+<kwd>$it$</kwd>
+$endfor$
+</kwd-group>
+$endif$
+$endfor$
+$endif$
+$--         #### FUNDING STATEMENT ###################
+$if(statements.funding)$
+<funding-group>
+<award-group/>
+$if(statements.funding.text)$
+<funding-statement>$statements.funding.text$</funding-statement>
+$endif$
+</funding-group>
+$endif$
+$--         #### CONTEOS ###################
+<counts>
+$if(n_figs)$
+<fig-count count="$n_figs$"/>
+$else$
+<fig-count count="0"/>
+$endif$
+$if(n_tabs)$
+<table-count count="$n_tabs$"/>
+$else$
+<table-count count="0"/>
+$endif$
+$if(n_refs)$
+<ref-count count="$n_refs$"/>
+$endif$
+</counts>
+</article-meta>
+$if(notes)$
+$for(notes)$
+<notes$if(notes.type)$ notes-type="$notes.type$"$endif$>$notes.text$</notes>
+$endfor$
+$endif$
+</front>
+<body>
+$body$
+</body>
+<back>
+$if(back)$
+$back$
+$endif$
+$if(statements.data.text)$
+<sec sec-type="data-availability">
+<title>$statements.data-title$</title>
+<p>$statements.data.text$</p>
+$if(statements.data.url)$
+<p>URL: <ext-link ext-link-type="uri" xlink:href="$statements.data.url$">$statements.data.url$</ext-link></p>
+$endif$
+$if(statements.data.doi)$
+<p>DOI: <ext-link ext-link-type="uri" xlink:href="https://doi.org/$statements.data.doi$">https://doi.org/$statements.data.doi$</ext-link></p>
+$endif$
+</sec>
+$endif$
+$if(statements.ack)$
+<ack>$statements.ack$</ack>
+$endif$
+$if(app)$
+<app-group>
+   $for(app)$<app>
+   <title>$if(it.title)$$it.title$$else$Appendix $it.N/alpha/uppercase$$endif$</title>
+   $it.content$
+   </app>
+$endfor$</app-group>
+$endif$
+</back>
+</article>

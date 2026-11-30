@@ -1,0 +1,23 @@
+$-- This template is based on Jats Affiliation from Pandoc. 
+$-- Original link: <https://github.com/jgm/pandoc-templates/blob/5f0c7f8abff1e26b1334b9f632bae147eaebe134/affiliations.jats>
+$--
+$-- Affiliations Scielo
+$--
+<aff id="aff-$it.id$">
+$if(it.group)$
+<institution content-type="group">${it.group}</institution>
+$endif$
+$if(it.department)$
+<institution content-type="dept">${it.department}</institution>
+$endif$
+$if(it.organization)$
+<institution content-type="original">${it.organization}</institution>$else$
+<institution content-type="original">${it.name}</institution>
+$endif$
+$if(it.street-address)$,
+$for(it.street-address)$
+<addr-line>${it}</addr-line>$sep$,
+$endfor$
+$else$$if(it.city)$, <city>$it.city$</city>$endif$$endif$$if(it.country)$,
+<country$if(it.country-code)$ country="$it.country-code$"$endif$>$it.country$</country>$endif$
+</aff>
