@@ -341,8 +341,10 @@ golden_accept <- function(run_id, reviewer, reason, root = getwd()) {
       !golden_same_hashes(manifest$code, golden_code(root)))
     stop("El código o las entradas cambiaron; volver a generar y revisar.")
   reference <- file.path(base, "reference")
-  stale <- setdiff(golden_files(reference), golden_files(actual))
-  golden_copy(actual, reference, golden_files(actual))
+  comparison <- golden_compare(reference, actual)
+  replace <- comparison$file[comparison$status %in% c("nuevo", "cambió")]
+  stale <- comparison$file[comparison$status == "faltante"]
+  golden_copy(actual, reference, replace)
   if (length(stale)) unlink(file.path(reference, stale))
   ref <- list(schema = 1L, approved = TRUE,
     approved_at = format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"),

@@ -119,6 +119,12 @@ test_that("la aceptación exige productos y entradas vigentes, y registra la dec
   }
   base <- file.path(root, "tests/golden")
   actual <- file.path(base, "runs/caso/actual")
+  crossref <- "sin_cambios_crossref.xml"
+  reference_xml <- file.path(base, "reference", crossref)
+  writeLines(c("<doi_batch><head>", "<timestamp>123</timestamp>", "</head></doi_batch>"), reference_xml)
+  writeLines(c("<doi_batch><head>", "<timestamp>456</timestamp>", "</head></doi_batch>"),
+             file.path(actual, crossref))
+  reference_hash <- tools::md5sum(reference_xml)
   input <- golden_inputs(root)
   manifest <- list(complete = TRUE, r = R.version.string,
     pandoc = "3.5", package = "1.0.0", inputs = golden_hashes(input$path, input$files),
@@ -134,7 +140,8 @@ test_that("la aceptación exige productos y entradas vigentes, y registra la dec
   accepted <- yaml::read_yaml(file.path(base, "reference.yaml"))
   expect_true(accepted$approved)
   expect_identical(accepted$reviewer, "QA")
-  expect_setequal(golden_files(file.path(base, "reference")), "nuevo.md")
+  expect_setequal(golden_files(file.path(base, "reference")), c("nuevo.md", crossref))
+  expect_identical(tools::md5sum(reference_xml), reference_hash)
   expect_identical(readLines(file.path(base, "reference/nuevo.md")),
                    readLines(file.path(actual, "nuevo.md")))
 })
