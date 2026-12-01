@@ -57,6 +57,25 @@ pkg_file <- function(..., package = "guri", mustWork = FALSE) {
   }
 }
 
+# Select the executable used by rmarkdown::pandoc_convert().
+guri_select_pandoc <- function() {
+  required <- numeric_version(pandoc_req)
+  selected <- rmarkdown::find_pandoc(version = required, cache = FALSE)
+
+  if (selected$version != required) {
+    dirs <- strsplit(Sys.getenv("PATH"), .Platform$path.sep, fixed = TRUE)[[1L]]
+    if (pandoc::pandoc_is_installed(pandoc_req))
+      dirs <- c(dirs, fs::path_dir(pandoc::pandoc_bin(pandoc_req)))
+    selected <- rmarkdown::find_pandoc(dir = unique(dirs), version = required, cache = FALSE)
+  }
+
+  if (selected$version != required) {
+    ui_abort("Pandoc ", pandoc_req, " is required but was not found. To install it, run ",
+             col_red("`guri_install(pandoc = TRUE, tinytex = FALSE)`"), ".")
+  }
+  return(invisible(selected))
+}
+
 # Lectura/escritura de '.guri' file
 # --------------------------------*
 

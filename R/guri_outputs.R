@@ -62,19 +62,7 @@ guri_outputs <- function(art_id,
   previous_pandoc <- rmarkdown::find_pandoc()
   if (previous_pandoc$version != pandoc_req) {
     on.exit(rmarkdown::find_pandoc(dir = previous_pandoc$dir, cache = FALSE), add = TRUE)
-    required <- numeric_version(pandoc_req)
-    # find_pandoc() also selects the executable used by rmarkdown::pandoc_convert().
-    selected <- rmarkdown::find_pandoc(version = required, cache = FALSE)
-    if (selected$version != required) {
-      dirs <- strsplit(Sys.getenv("PATH"), .Platform$path.sep, fixed = TRUE)[[1L]]
-      if (pandoc::pandoc_is_installed(pandoc_req))
-        dirs <- c(dirs, fs::path_dir(pandoc::pandoc_bin(pandoc_req)))
-      selected <- rmarkdown::find_pandoc(dir = unique(dirs), version = required, cache = FALSE)
-    }
-    if (selected$version != required) {
-      ui_abort("Pandoc ", pandoc_req, " is required but was not found. To install it, run ",
-               col_red("`guri_install(pandoc = TRUE, tinytex = FALSE)`"), ".")
-    }
+    guri_select_pandoc()
   }
 
   if (pdf && !tinytex::is_tinytex()) {

@@ -13,6 +13,12 @@
 guri_batch <- function(art_id, issue, journal = NULL,
                        batch = c("doi", "redalyc", "scielo") ){
 
+  previous_pandoc <- rmarkdown::find_pandoc()
+  if (previous_pandoc$version != pandoc_req) {
+    on.exit(rmarkdown::find_pandoc(dir = previous_pandoc$dir, cache = FALSE), add = TRUE)
+    guri_select_pandoc()
+  }
+
   # Construct path to issue
   if(is.null(journal)){
     path_issue <- fs::path_wd(issue)
