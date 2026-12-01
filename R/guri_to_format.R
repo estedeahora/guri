@@ -118,7 +118,7 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
 
   # 3. Alinear el identificador electrónico y los enlaces de figuras con el lote
   if(verbose){
-    guri:::ui_alert_info("Modified <elocation-id> element in the XML file.")
+    ui_alert_info("Modified <elocation-id> element in the XML file.")
   }
 
   scielo_id <- stringr::str_replace(art_id, "^art", "e")
@@ -129,7 +129,7 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
 
   # 4. Modificar atributo xlink:href en fig > graphic
   if(verbose){
-    guri:::ui_alert_info("Modified `href` attribute in <graphic> elements in the XML file.")
+    ui_alert_info("Modified `href` attribute in <graphic> elements in the XML file.")
   }
 
   graphic_element <- xml_scielo |> xml2::xml_find_all(".//body//fig//graphic")
@@ -143,7 +143,7 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
 
   # 5. Modificar referencias bibliográficas
   if(verbose){
-    guri:::ui_alert_info("Modified <ref> elements to include <element-citation>.")
+    ui_alert_info("Modified <ref> elements to include <element-citation>.")
   }
 
   # Obtener ids de referencias en art[~]_scielo.xml
@@ -196,7 +196,7 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
 
   # 6. Modificar attr publication-type para tesis
   if(verbose){
-    guri:::ui_alert_info("Modified @product-type in <product> element for thesis.")
+    ui_alert_info("Modified @product-type in <product> element for thesis.")
   }
   xml_scielo  |>
     xml2::xml_find_all(paste0(".//product[@product-type='thesis']")) |>

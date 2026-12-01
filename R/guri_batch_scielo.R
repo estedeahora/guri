@@ -106,9 +106,7 @@ guri_batch_scielo <- function(list_art, path_issue){
 .batch_move_files <- function(path_art, id_art, path_project){
 
   # Obtener prefijo Scielo
-  scielo_prefix <- fs::path_split(path_project) |>
-    purrr::pluck(1) |>
-    tail(1)
+  scielo_prefix <- fs::path_file(path_project)
 
   scielo_id <- stringr::str_replace(id_art, "^art", "e")
 
