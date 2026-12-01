@@ -1,6 +1,6 @@
 guri_batch_scielo <- function(list_art, path_issue){
 
-  cli::cli_h1("Creating scielo xml file (md -> xml-scielo (sps-1.9)).")
+  cli::cli_h1("Creating scielo xml file (sps-1.9).")
 
   # 1. Obteniendo metadata
 
@@ -73,10 +73,17 @@ guri_batch_scielo <- function(list_art, path_issue){
     lote_n <- max(lote_n)
   }
 
-  zip(paste0(SCIELO, "_lote", lote_n + 1, ".zip"),
-      fs::path(scielo_info[["issue"]], SCIELO, batch_files) )
+  zip_file <- paste0(SCIELO, "_lote", lote_n + 1, ".zip")
+  zip_status <- zip(zip_file, fs::path(scielo_info[["issue"]], SCIELO, batch_files))
 
   fs::dir_delete(fs::path(scielo_info[["issue"]]))
+
+  if (zip_status != 0L || !fs::file_exists(zip_file)) {
+    if (fs::file_exists(zip_file)) {
+      fs::file_delete(zip_file)
+    }
+    ui_abort("Could not create SciELO ZIP ", zip_file, " (zip exit status ", zip_status, ").")
+  }
 
   invisible(batch_files)
 

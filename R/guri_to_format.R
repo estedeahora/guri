@@ -122,7 +122,7 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
   }
 
   scielo_id <- stringr::str_replace(art_id, "^art", "e")
-  
+
   xml_scielo |>
     xml2::xml_find_all("./front/article-meta/elocation-id") |>
     xml2::xml_set_text(scielo_id)
