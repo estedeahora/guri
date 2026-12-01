@@ -23,6 +23,13 @@
 
 local stringify = pandoc.utils.stringify
 
+local function as_paragraph(value)
+    if value and pandoc.utils.type(value) == "Inlines" then
+        return pandoc.MetaBlocks{pandoc.Para(value)}
+    end
+    return value
+end
+
 function Meta(m)
 
     -- m.metadata.* -> to -> m.*
@@ -44,11 +51,19 @@ function Meta(m)
     end
 
     if m.metadata.abstract then
-        m.abstract = m.metadata.abstract
+        m.abstract = as_paragraph(m.metadata.abstract)
     end
 
     if m.metadata.keyword then
         m.keyword = m.metadata.keyword
+    end
+
+    -- Corrige texto inline en campo abstract y acknowledgments (si existen)
+    for _, language in ipairs(m.metadata_lang or {}) do
+        language.abstract = as_paragraph(language.abstract)
+    end
+    if m.statements and m.statements.ack then
+        m.statements.ack = as_paragraph(m.statements.ack)
     end
 
     m.metadata = nil
