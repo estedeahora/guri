@@ -161,14 +161,14 @@ golden_collect <- function(journal, articles, target, jats_schema = NULL) {
     id <- sub("_.*", "", article)
     path <- file.path(journal, "vol10num1", article)
     appendices <- list.files(path, pattern = paste0("^", id, "_app[0-9]+\\.docx$"))
-    names <- c(paste0(id, c(".md", ".tex", ".html", ".xml", "_AST.native")),
+    names <- c(paste0(id, c(".md", ".tex", ".html", ".xml", "_scielo.xml", "_AST.native")),
                sub("\\.docx$", ".md", appendices))
     md <- file.path(path, "_temp", paste0(id, ".md"))
     if (file.exists(md) && !is.null(rmarkdown::yaml_front_matter(md)$article$doi))
       names <- c(names, paste0(id, "_crossref.xml"))
     required <- c(required, file.path("vol10num1", article, names))
     for (dir in c("_temp", "_output")) {
-      pattern <- if (dir == "_temp") "(\\.(md|tex)|_crossref\\.xml|_AST\\.native)$" else "\\.(html|xml)$"
+      pattern <- if (dir == "_temp") "(\\.(md|tex)|_(crossref|scielo)\\.xml|_AST\\.native)$" else "\\.(html|xml)$"
       generated <- list.files(file.path(path, dir), pattern = pattern)
       for (file in generated) {
         dest <- file.path(target, "vol10num1", article, file)
@@ -186,7 +186,10 @@ golden_collect <- function(journal, articles, target, jats_schema = NULL) {
       expected <- if (endsWith(file, "_crossref.xml")) "doi_batch" else "article"
       if (xml2::xml_name(xml) != expected)
         stop("Raíz XML inesperada en ", file, ". Se esperaba: ", expected)
-      if (expected == "article" && !is.null(jats_schema)) {
+      scielo <- endsWith(file, "_scielo.xml")
+      if (scielo && !identical(xml2::xml_attr(xml, "specific-use"), "sps-1.9"))
+        stop("Perfil SciELO inesperado en ", file, ". Se esperaba sps-1.9.")
+      if (expected == "article" && !scielo && !is.null(jats_schema)) {
         valid <- xml2::xml_validate(xml, jats_schema)
         if (!isTRUE(valid))
           stop("XML fuera del esquema JATS (", file, ").\n",
@@ -221,8 +224,8 @@ golden_report <- function(reference, actual, run, approved, jats_xsd = NULL, pdf
   writeLines(c("---", "title: Comparación de productos de example",
     paste0("date: '", format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"), "'"),
     "author: guri golden", "tipo: resultado", "---", "", paste("#", status), "",
-    "Generación: guri::guri_outputs() sobre una copia de example, con los argumentos de run.yaml.",
-    "Se comparan MD, LaTeX, HTML, JATS, Crossref y AST.",
+    "Generación: guri::guri_outputs() y guri_scielo() sobre una copia de example.",
+    "Se comparan MD, LaTeX, HTML, JATS, SciELO, Crossref y AST.",
     if (pdf) "Se verificó la compilación de los PDF." else "Se omitió la compilación de los PDF.",
     if (is.null(jats_xsd)) "JATS: se comprobó la lectura del XML y su elemento raíz." else
       paste0("Los XML generados pasaron la validación JATS con ", jats_xsd, "."),
@@ -295,6 +298,22 @@ golden_run <- function(root = getwd(), pandoc_dir = Sys.getenv("GURI_TEST_PANDOC
     } else if (any(file.exists(pdf_paths))) {
       stop("guri_outputs generó PDF con pdf = FALSE.")
     }
+    previous_pandoc <- rmarkdown::find_pandoc()
+    if (previous_pandoc$version != required) {
+      on.exit(rmarkdown::find_pandoc(dir = previous_pandoc$dir, cache = FALSE), add = TRUE)
+      guri:::guri_select_pandoc()
+    }
+    journal_meta <- yaml::read_yaml(file.path(journal, "_journal.yaml"), readLines.warn = FALSE)$journal
+    issue_meta <- yaml::read_yaml(file.path(journal, "vol10num1", "_issue.yaml"), readLines.warn = FALSE)
+    prefix <- paste(journal_meta$eissn, journal_meta$scielo,
+                    issue_meta$volume, issue_meta$issue, sep = "-")
+    withr::with_output_sink(log, withr::with_message_sink(log, {
+      cat("Salida SciELO: guri:::guri_scielo\n")
+      for (article in input$articles) {
+        guri:::guri_scielo(file.path(journal, "vol10num1", article),
+                         sub("_.*", "", article), prefix)
+      }
+    }))
     golden_collect(journal, input$articles, file.path(run, "actual"), jats_schema)
     if (!golden_same_hashes(manifest$inputs,
                    golden_hashes(input$path, input$files)))

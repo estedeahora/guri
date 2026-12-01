@@ -83,16 +83,15 @@ Cada ejecución tiene su carpeta en `tests/golden/runs/`:
 - `generation.log`: llamada y mensajes del flujo real de guri.
 - `report.md`: tabla de resultados; `run.yaml`: función ejecutada, argumentos, resultado por artículo, versiones y huellas de código/configuración/entradas/productos.
 
-La referencia está en `tests/golden/reference/` y su estado en `reference.yaml`. Detecta archivos modificados, faltantes y nuevos. Exige Markdown, TeX, HTML, JATS y AST nativo de cada artículo, el XML Crossref de los artículos con DOI y el Markdown de sus anexos. La edición de ejemplo suma **20 productos**. Un error de conversión impide aprobar esa ejecución.
+La referencia está en `tests/golden/reference/` y su estado en `reference.yaml`. Detecta archivos modificados, faltantes y nuevos. Exige Markdown, TeX, HTML, JATS, SciELO y AST nativo de cada artículo, el XML Crossref de los artículos con DOI y el Markdown de sus anexos. La edición de ejemplo suma **23 productos**. Un error de conversión impide aprobar esa ejecución.
 
-La única entrada de generación es la función pública del paquete, cargado desde este proyecto:
+La generación normal empieza con la función pública del paquete, cargado desde este proyecto:
 
 ```r
 guri::guri_outputs(
   art_id = "all",
   issue = "vol10num1",
   journal = "example",
-  doi_batch = FALSE,
   verbose = TRUE,
   clean_files = TRUE,
   pdf = FALSE
@@ -101,7 +100,7 @@ guri::guri_outputs(
 
 La prueba prepara la copia y deja que guri seleccione y procese los artículos con sus comprobaciones, CRediT, metadatos, filtros, plantillas, anexos y organización final. No sustituye conversores ni llama directamente a Pandoc para convertir. La selección de la versión exacta queda a cargo de `guri_outputs()`, igual que en el flujo editorial.
 
-Exige que `guri_outputs()` informe éxito para todos los artículos. La bibliografía y, si se pidió compilarlos, los PDF quedan en la copia generada. Se comprueba que el XML de Crossref se pueda leer y que su raíz sea `doi_batch`. La validación del esquema de Crossref se sigue en GURI_0005. Para JATS se puede habilitar la [validación con XSD](#validación-de-jats).
+Exige que `guri_outputs()` informe éxito para todos los artículos. Con esos productos, `guri_scielo()` genera los tres XML SciELO. Las pruebas rápidas comprueban el agrupamiento de tablas y el armado del lote, incluido un fallo de compresión simulado. La bibliografía y, si se pidió compilarlos, los PDF quedan en la copia generada. Se comprueba que el XML de Crossref se pueda leer y que su raíz sea `doi_batch`. La validación del esquema de Crossref se sigue en GURI_0005. Para JATS habitual se puede habilitar la [validación con XSD](#validación-de-jats). Los golden SciELO comparan el XML generado y comprueban el perfil SPS 1.9. La verificación editorial de entrega se hace con su esquema JATS 1.1 y las reglas SPS. En `example`, `art301` omite el resumen y sirve como caso de salida sin ese dato.
 
 Códigos del comando: `0` coincide con referencia aprobada; `1` hay diferencias; `2` la referencia está pendiente de aprobación; `3` error o generación incompleta. En R se devuelve ese código en `resultado$status`, sin cerrar la sesión.
 
@@ -139,7 +138,7 @@ La función rechaza productos alterados o código/entradas que cambiaron desde l
 
 ## Cómo se genera la comparación
 
-`golden_run()` copia las entradas y llama a `guri_outputs()`. Recoge Markdown, LaTeX, HTML y JATS, empareja los archivos por ruta relativa y compara copias normalizadas. Los estados son `igual`, `cambió`, `faltante` y `nuevo`. Para los archivos que cambiaron, `waldo` muestra las líneas afectadas en los `.diff`. El informe incluye el resultado por archivo y las versiones efectivas quedan en `run.yaml`.
+`golden_run()` copia las entradas y llama a `guri_outputs()`. Recoge Markdown, LaTeX, HTML, JATS, SciELO, Crossref y AST, empareja los archivos por ruta relativa y compara copias normalizadas. Los estados son `igual`, `cambió`, `faltante` y `nuevo`. Para los archivos que cambiaron, `waldo` muestra las líneas afectadas en los `.diff`. El informe incluye el resultado por archivo y las versiones efectivas quedan en `run.yaml`.
 
 El comparador tolera solamente estas diferencias:
 
