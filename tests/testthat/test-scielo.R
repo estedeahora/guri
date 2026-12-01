@@ -1,0 +1,134 @@
+test_that("SciELO agrupa solo las primeras filas de cabecera", {
+  header <- "<tr><th></th><th></th></tr>"
+  second_header <- "<tr><th>A</th><th>B</th></tr>"
+  data <- "<tr><td>1</td><td>2</td></tr>"
+  mixed <- "<tr><th></th><td></td></tr>"
+  cases <- list(
+    list(rows = c(header, data, data), head = 1L, warn = FALSE),
+    list(rows = c(header, second_header, data, data), head = 2L, warn = FALSE),
+    list(rows = c(data, data), head = 0L, warn = FALSE),
+    list(rows = c(header, data, second_header, data), head = 1L, warn = TRUE),
+    list(rows = c(mixed, data, data), head = 0L, warn = TRUE)
+  )
+
+  for (case in cases) {
+    table <- xml2::read_xml(paste0("<table>", paste0(case$rows, collapse = ""), "</table>"))
+    original <- vapply(xml2::xml_find_all(table, "./tr"), as.character, character(1))
+    alert <- cli::cli_fmt(.guri_scielo_group_table(table))
+
+    expect_length(xml2::xml_find_all(table, "./thead/tr"), case$head)
+    expect_length(xml2::xml_find_all(table, "./tbody/tr"), length(case$rows) - case$head)
+    rows <- xml2::xml_find_all(table, "./thead/tr | ./tbody/tr")
+    expect_identical(vapply(rows, as.character, character(1)), original)
+    expect_identical(any(grepl("Review header cells", alert, fixed = TRUE)), case$warn)
+  }
+})
+
+test_that("SciELO conserva tablas agrupadas y avisa si falta el cuerpo", {
+  grouped <- c(
+    "<table><thead><tr><th>H</th></tr></thead><tbody><tr><td>A</td></tr></tbody></table>",
+    "<table><tbody><tr><td>A</td></tr></tbody></table>"
+  )
+  for (markup in grouped) {
+    table <- xml2::read_xml(markup)
+    original <- as.character(table)
+    .guri_scielo_group_table(table)
+    expect_identical(as.character(table), original)
+  }
+
+  table <- xml2::read_xml("<table><tr><th>H</th></tr></table>")
+  original <- as.character(table)
+  alert <- cli::cli_fmt(.guri_scielo_group_table(table))
+  expect_true(any(grepl("SciELO requires body rows", alert, fixed = TRUE)))
+  expect_identical(as.character(table), original)
+})
+
+test_that("el ZIP SciELO usa los archivos esperados y se puede reintentar", {
+  issue <- withr::local_tempdir("scielo-")
+  path <- fs::path(issue, "art101")
+  articles <- data.frame(id = "art101", path = path)
+  journal <- c(eissn = "0001-2000", scielo = "example", issue = "1")
+  fs::dir_create(fs::path(path, c("_temp", "_output", "float")))
+  writeLines("PDF de prueba", fs::path(path, "_output", "art101.pdf"))
+  writeLines("Figura de prueba", fs::path(path, "float", "FIG_01.png"))
+  writeLines("Borrador", fs::path(path, "float", "ex_FIG_01.jpg"))
+  zip_path <- fs::path(issue, "scielo-batch", "0001-2000-example-1_lote1.zip")
+  batch_dir <- fs::path_dir(zip_path)
+  historical <- fs::dir_create(fs::path(batch_dir, "n1", "0001-2000-example-1"))
+  historical_file <- fs::path(historical, "0001-2000-example-1-e101.pdf")
+  writeLines("PDF histórico", historical_file)
+  original_wd <- fs::path_wd()
+
+  exit_status <- 9L
+  create_zip <- TRUE
+  local_mocked_bindings(zip = function(zipfile, files) {
+    expect_identical(zipfile, zip_path)
+    expect_true(all(startsWith(as.character(fs::path_norm(files)), "n1/0001-2000-example-1/")))
+    expect_true(fs::path_has_parent(fs::path_wd(), tempdir()))
+    expect_setequal(as.character(fs::path_file(files)),
+                    paste0("0001-2000-example-1-e101", c(".xml", ".pdf", "-FIG_01.png")))
+    expect_true(all(fs::file_exists(files)))
+    if (create_zip) writeLines("Salida del compresor simulado", zipfile)
+    exit_status
+  })
+
+  build <- function() {
+    writeLines("<article/>", fs::path(path, "_temp", "art101_scielo.xml"))
+    .create_scielo_batch(issue, articles, journal, issue_dir = "n1")
+  }
+
+  expect_error(build(), "zip exit status\\s+9")
+  expect_false(fs::file_exists(zip_path))
+  expect_identical(fs::path_wd(), original_wd)
+
+  exit_status <- 0L
+  create_zip <- FALSE
+  expect_error(build(), "zip exit status\\s+0")
+  expect_false(fs::file_exists(zip_path))
+  expect_identical(fs::path_wd(), original_wd)
+
+  create_zip <- TRUE
+  build()
+  expect_true(fs::file_exists(zip_path))
+  expect_identical(fs::path_wd(), original_wd)
+  expect_identical(readLines(historical_file), "PDF histórico")
+
+  first_zip <- zip_path
+  zip_path <- fs::path(batch_dir, "0001-2000-example-1_lote2.zip")
+  build()
+  expect_true(fs::file_exists(first_zip))
+  expect_true(fs::file_exists(zip_path))
+  expect_identical(fs::path_wd(), original_wd)
+})
+
+test_that("SciELO nombra la carpeta por volumen y número", {
+  journal <- withr::local_tempdir("scielo-")
+  issue <- fs::dir_create(fs::path(journal, "numero"))
+  yaml::write_yaml(list(journal = list(eissn = "0001-2000", scielo = "example")),
+                   fs::path(journal, "_journal.yaml"))
+  cases <- list(
+    n25 = list(meta = list(issue = 25), suffix = "25"),
+    v8 = list(meta = list(volume = 8), suffix = "8"),
+    v8n25 = list(meta = list(issue = 25, volume = 8), suffix = "8-25")
+  )
+  articles <- data.frame(id = "art101", path = fs::path(issue, "art101"))
+  local_mocked_bindings(
+    guri_scielo = function(art_path, art_id, fig_prefix) {
+      expect_identical(fig_prefix, paste0("0001-2000-example-", expected_suffix))
+    },
+    .create_scielo_batch = function(path_issue, list_art, scielo_info, issue_dir) {
+      expect_identical(issue_dir, expected_dir)
+      expect_identical(scielo_info[["issue"]], expected_suffix)
+    }
+  )
+
+  issue_yaml <- fs::path(issue, "_issue.yaml")
+  for (expected_dir in names(cases)) {
+    case <- cases[[expected_dir]]
+    expected_suffix <- case$suffix
+    yaml::write_yaml(case$meta, issue_yaml)
+    expect_true(guri_batch_scielo(articles, issue))
+  }
+  yaml::write_yaml(list(date = list(year = 2026)), issue_yaml)
+  expect_error(guri_batch_scielo(articles, issue), "requires a volume or issue")
+})
