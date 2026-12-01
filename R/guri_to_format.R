@@ -191,8 +191,43 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
     xml2::xml_find_all(paste0(".//product[@product-type='thesis']")) |>
     xml2::xml_set_attr("product-type", "other")
 
-  # 6. Guardar archivo XML
+  # 6. Agrupar las filas sueltas de las tablas
+  xml_scielo |>
+    xml2::xml_find_all(".//table[tr]") |>
+    purrr::walk(.guri_scielo_group_table)
+
+  # 7. Guardar archivo XML
   xml2::write_xml(xml_scielo, file = file_output)
 
   invisible(T)
+}
+
+.guri_scielo_group_table <- function(table) {
+  if (xml2::xml_find_lgl(table, "boolean(thead or tbody)")) {
+    return(invisible(NULL))
+  }
+
+  rows <- xml2::xml_find_all(table, "./tr")
+  is_header <- xml2::xml_find_lgl(rows, "boolean(th) and not(td)")
+  first_body <- match(FALSE, is_header, nomatch = length(rows) + 1L)
+
+  if (first_body > length(rows)) {
+    ui_alert_warning("SciELO requires body rows in ", xml2::xml_path(table), ".")
+    return(invisible(NULL))
+  }
+
+  body_rows <- rows[seq_along(rows) >= first_body]
+  if (any(xml2::xml_find_lgl(body_rows, "boolean(th)"))) {
+    ui_alert_warning("Review header cells in the body of ", xml2::xml_path(table),
+                     " for SciELO.")
+  }
+
+  sections <- list(thead = rows[seq_len(first_body - 1L)], tbody = body_rows)
+  purrr::iwalk(sections, function(section_rows, tag) {
+    if (length(section_rows)) {
+      section <- xml2::xml_add_sibling(section_rows[[1]], tag, .where = "before")
+      purrr::walk(section_rows, function(row) xml2::xml_add_child(section, row))
+      xml2::xml_remove(section_rows)
+    }
+  })
 }
