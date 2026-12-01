@@ -116,15 +116,7 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
     xml2::xml_find_all(".//back//fn-group//fn") |>
     xml2::xml_set_attr(attr = "fn-type", value = "other")
 
-  # 3. Agregar el atributo 'pub-type' en elementos <pub-date>
-  if(verbose){
-    guri:::ui_alert_info("Modified <pub-date> elements in the XML file.")
-  }
-  xml_scielo |>
-    xml2::xml_find_all(".//front//article-meta//pub-date") |>
-    xml2::xml_set_attr(attr = "pub-type", value = "epub")
-
-  # 4. Modificar atributo xlink:href en fig > graphic
+  # 3. Modificar atributo xlink:href en fig > graphic
   if(verbose){
     guri:::ui_alert_info("Modified `href` attribute in <graphic> elements in the XML file.")
   }
@@ -138,7 +130,7 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
 
   graphic_element |> xml2::xml_set_attr(attr = "xlink:href", value = new_attr)
 
-  # 5. Modificar referencias bibliográficas
+  # 4. Modificar referencias bibliográficas
   if(verbose){
     guri:::ui_alert_info("Modified <ref> elements to include <element-citation>.")
   }
@@ -191,7 +183,7 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
                ~ xml2::xml_add_child(.x, xml2::xml_child(.y, "element-citation"))
   )
 
-  # 6 Modificar attr publication-type para tesis
+  # 5. Modificar attr publication-type para tesis
   if(verbose){
     guri:::ui_alert_info("Modified @product-type in <product> element for thesis.")
   }

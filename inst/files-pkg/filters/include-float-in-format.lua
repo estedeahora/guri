@@ -321,7 +321,6 @@ local function tab_float(label, float_attr)
         end
     end
     fh:close()
-
     
     if format_out == 'html' then        -- Salida html
       raw_content = '<figure id="' .. label .. '">\n' ..

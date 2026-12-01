@@ -4,8 +4,10 @@ $--   [x] Modificar <aff> para que incluya <institution> de forma directa (no en
 $--   [x] Modificar <aff> para que <institution> incluya @content-type="original".
 $--   [x] Es necesario incluir <mixed-citations> y <element-citation>. Ver https://github.com/jgm/pandoc/discussions/9749
 $--   [x] Requiere sí o sí <award-group> dentro de <funding-group>. Una opcion es mover la declaración de financiamiento a nota para que pueda funcionar (<funding-group> no es obligatorio, pero <award-group> es obligatorio si está el primero).
-$--   [x] Algunos elementos parecen haber sido incorporados recientemente y son tratados incorrectamente en el validador (ver <tr> y <product>).
-$--   [x] Hay que ver <pub-date> y <date> para que funcione correctamente. Parece que están validando un atributo decreaped (@pub-type).
+$--   [ ] Algunos elementos parecen haber sido incorporados recientemente y son tratados incorrectamente en el validador (ver <tr> y <product>).
+$--   [ ] SPS 1.9 distingue la fecha del artículo (pub) de la del número (collection).
+$--   [ ] Hay que ver <pub-date> y <date> para que funcione correctamente. Parece que están validando un atributo decreaped (@pub-type).
+$--   [ ] Abordar el uso de thead / tbody para agrupar las cabeceras de las tablas.
 <?xml version="1.0" encoding="utf-8" ?>
 $if(xml-stylesheet)$
 <?xml-model type="application/xml-dtd" href="https://jats.nlm.nih.gov/publishing/1.1/JATS-journalpublishing1.dtd"?>
@@ -185,14 +187,18 @@ $statements.coi$
 </author-notes>
 $endif$
 $--         #### PUBDATE ###############
-<pub-date date-type="$if(date.type)$$date.type$$else$pub$endif$" pub-type="epub" publication-format="electronic"$if(date.iso-8601)$ iso-8601-date="$date.iso-8601$"$endif$>
-$if(date.day)$
-<day>$date.day$</day>
+<pub-date date-type="pub" publication-format="electronic"$if(scielo-publication-date.iso-8601)$ iso-8601-date="$scielo-publication-date.iso-8601$"$endif$>
+<day>$scielo-publication-date.day$</day>
+<month>$scielo-publication-date.month$</month>
+<year>$scielo-publication-date.year$</year>
+</pub-date>
+<pub-date date-type="collection" publication-format="electronic">
+$if(scielo-collection-date.season)$
+<season>$scielo-collection-date.season$</season>
+$elseif(scielo-collection-date.month)$
+<month>$scielo-collection-date.month$</month>
 $endif$
-$if(date.month)$
-<month>$date.month$</month>
-$endif$
-<year>$date.year$</year>
+<year>$scielo-collection-date.year$</year>
 </pub-date>
 $--         #### CURRENT ISSUE ###############
 $if(volume)$

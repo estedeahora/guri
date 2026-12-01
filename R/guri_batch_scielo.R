@@ -55,7 +55,7 @@ guri_batch_scielo <- function(list_art, path_issue){
   fs::dir_create(path_scielo) # Crear si no existe
 
   batch_files <- purrr::map2(.x = list_art$path, .y = list_art$id,
-                             ~.scielo_move_files(.x, .y, path_scielo)) |>
+                             ~.batch_move_files(.x, .y, path_scielo)) |>
     purrr::simplify()
 
   # Crear zipfile
@@ -86,7 +86,7 @@ guri_batch_scielo <- function(list_art, path_issue){
 #'
 #' Copiar artículos a carpeta Scielo
 
-.scielo_move_files <- function(path_art, id_art, path_scielo){
+.batch_move_files <- function(path_art, id_art, path_scielo){
 
   # Obtener prefijo Scielo
   scielo_prefix <- fs::path_split(path_scielo) |>
