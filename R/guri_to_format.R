@@ -116,7 +116,18 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
     xml2::xml_find_all(".//back//fn-group//fn") |>
     xml2::xml_set_attr(attr = "fn-type", value = "other")
 
-  # 3. Modificar atributo xlink:href en fig > graphic
+  # 3. Alinear el identificador electrónico y los enlaces de figuras con el lote
+  if(verbose){
+    guri:::ui_alert_info("Modified <elocation-id> element in the XML file.")
+  }
+
+  scielo_id <- stringr::str_replace(art_id, "^art", "e")
+  
+  xml_scielo |>
+    xml2::xml_find_all("./front/article-meta/elocation-id") |>
+    xml2::xml_set_text(scielo_id)
+
+  # 4. Modificar atributo xlink:href en fig > graphic
   if(verbose){
     guri:::ui_alert_info("Modified `href` attribute in <graphic> elements in the XML file.")
   }
@@ -124,13 +135,13 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
   graphic_element <- xml_scielo |> xml2::xml_find_all(".//body//fig//graphic")
 
   new_attr <- paste(fig_prefix,
-                    stringr::str_replace(art_id, "art", "e"),
+                    scielo_id,
                     xml2::xml_attr(graphic_element, "href"),
                     sep = "-")
 
   graphic_element |> xml2::xml_set_attr(attr = "xlink:href", value = new_attr)
 
-  # 4. Modificar referencias bibliográficas
+  # 5. Modificar referencias bibliográficas
   if(verbose){
     guri:::ui_alert_info("Modified <ref> elements to include <element-citation>.")
   }
@@ -183,7 +194,7 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
                ~ xml2::xml_add_child(.x, xml2::xml_child(.y, "element-citation"))
   )
 
-  # 5. Modificar attr publication-type para tesis
+  # 6. Modificar attr publication-type para tesis
   if(verbose){
     guri:::ui_alert_info("Modified @product-type in <product> element for thesis.")
   }
@@ -191,12 +202,12 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
     xml2::xml_find_all(paste0(".//product[@product-type='thesis']")) |>
     xml2::xml_set_attr("product-type", "other")
 
-  # 6. Agrupar las filas sueltas de las tablas
+  # 7. Agrupar las filas sueltas de las tablas
   xml_scielo |>
     xml2::xml_find_all(".//table[tr]") |>
     purrr::walk(.guri_scielo_group_table)
 
-  # 7. Guardar archivo XML
+  # 8. Guardar archivo XML
   xml2::write_xml(xml_scielo, file = file_output)
 
   invisible(T)

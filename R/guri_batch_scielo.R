@@ -93,12 +93,14 @@ guri_batch_scielo <- function(list_art, path_issue){
     purrr::pluck(1) |>
     tail(1)
 
+  scielo_id <- stringr::str_replace(id_art, "^art", "e")
+
   # Copiar archivo pdf
   f_ori_pdf <- fs::path(path_art, "_output", id_art, ext = "pdf")
 
   f_des_pdf <- fs::path(path_scielo,
                     paste(scielo_prefix,
-                          stringr::str_replace(id_art, "art", "e"),
+                          scielo_id,
                           sep = "-"),
                     ext = "pdf")
 
@@ -122,7 +124,7 @@ guri_batch_scielo <- function(list_art, path_issue){
     if(length(img_ori) > 0 ){
       img_des <- fs::path(path_scielo,
                           paste(scielo_prefix,
-                                stringr::str_replace(id_art, "art", "e"),
+                                scielo_id,
                                 fs::path_file(img_ori),
                                 sep = "-"))
 
