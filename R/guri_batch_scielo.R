@@ -65,8 +65,17 @@ guri_batch_scielo <- function(list_art, path_issue){
   dir_scielo <- fs::path(issue_dir, SCIELO)
   fs::dir_create(dir_scielo)
 
-  batch_files <- purrr::map2(.x = list_art$path, .y = list_art$id,
-                             ~.batch_move_files(.x, .y, dir_scielo)) |>
+  # Construir prefijo
+  list_art["id_e"] <- paste(SCIELO,
+                            stringr::str_replace(list_art$id, "^art", "e"),
+                            sep = "-")
+
+  batch_files <- list(path_art = list_art$path,
+                      id_art = list_art$id,
+                      file_prefix = list_art$id_e,
+                      path_project = dir_scielo,
+                      suffix = "scielo") |>
+    purrr::pmap(.batch_move_files) |>
     purrr::simplify()
 
   # Crear zipfile
@@ -103,26 +112,17 @@ guri_batch_scielo <- function(list_art, path_issue){
 #'
 #' Copiar artículos a carpeta Scielo
 
-.batch_move_files <- function(path_art, id_art, path_project){
-
-  # Obtener prefijo Scielo
-  scielo_prefix <- fs::path_file(path_project)
-
-  scielo_id <- stringr::str_replace(id_art, "^art", "e")
+.batch_move_files <- function(path_art, id_art, file_prefix, suffix, path_project){
 
   # Copiar archivo pdf
   f_ori_pdf <- fs::path(path_art, "_output", id_art, ext = "pdf")
 
-  f_des_pdf <- fs::path(path_project,
-                    paste(scielo_prefix,
-                          scielo_id,
-                          sep = "-"),
-                    ext = "pdf")
+  f_des_pdf <- fs::path(path_project, file_prefix, ext = "pdf")
 
   fs::file_copy(f_ori_pdf, f_des_pdf, overwrite = T)
 
   # Mover archivo xml scielo
-  f_ori_xml <- fs::path(path_art, "_temp", paste0(id_art, "_scielo"), ext = "xml")
+  f_ori_xml <- fs::path(path_art, "_temp", paste(id_art, suffix, sep = "_"), ext = "xml")
 
   f_des_xml <-  fs::path_ext_set(f_des_pdf, ext = "xml")
 
@@ -138,10 +138,7 @@ guri_batch_scielo <- function(list_art, path_issue){
 
     if(length(img_ori) > 0 ){
       img_des <- fs::path(path_project,
-                          paste(scielo_prefix,
-                                scielo_id,
-                                fs::path_file(img_ori),
-                                sep = "-"))
+                          paste(file_prefix, fs::path_file(img_ori), sep = "-"))
 
       fs::file_copy(img_ori, img_des, overwrite = T)
     }
