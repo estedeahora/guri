@@ -216,7 +216,7 @@ function Pandoc(p)
           -- Identifies "path" to the figure
           local path_fig = ''
           for i = 1, #archivos, 1 do
-            local float_file = archivos[i]:match(label .. '.[a-z]+')
+            local float_file = archivos[i]:match("^" .. label .. "%.[a-z]+$")
             if float_file then
               path_fig = root .. float_file
             end
