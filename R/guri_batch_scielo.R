@@ -4,32 +4,35 @@ guri_batch_scielo <- function(list_art, path_issue){
 
   # 1. Obteniendo metadata
 
-  aux_file1 <- fs::path(path_issue, "..", "_journal", ext = "yaml")
+  aux_file1 <- fs::path(path_issue, "..", "_journal", ext = "yaml") |> fs::path_abs()
 
   if(!fs::file_exists(aux_file1)){
     ui_abort("The journal configuration file does not exist: {.path ", aux_file1, "}.")
   }
 
   aux_scielo1 <- aux_file1 |>
-    fs::path_abs() |>
-    yaml::read_yaml(readLines.warn = F) |>
+    yaml::read_yaml(readLines.warn = FALSE) |>
     purrr::pluck("journal") |>
     purrr::keep_at(c("eissn", "scielo")) |>
     purrr::simplify()
 
-  aux_file2 <- fs::path(path_issue, "_issue", ext = "yaml")
+  aux_file2 <- fs::path(path_issue, "_issue", ext = "yaml") |> fs::path_abs()
+
   if(!fs::file_exists(aux_file2)){
     ui_abort("The issue configuration file does not exist: {.path ", aux_file2, "}.")
   }
 
-  aux_scielo2 <- aux_file2 |>
-    fs::path_abs() |>
-    yaml::read_yaml(readLines.warn = F) |>
-    purrr::keep_at(c("volume", "issue")) |>
-    purrr::simplify() |>
-    paste(collapse = "-")
+  aux_scielo2 <- yaml::read_yaml(aux_file2, readLines.warn = FALSE)
+  aux_scielo2 <- aux_scielo2[c("volume", "issue")] |> unlist()
 
-  scielo_info <- c(aux_scielo1, issue = aux_scielo2)
+  if (length(aux_scielo2) == 0) {
+    ui_abort("SciELO requires a volume or issue number in _issue.yaml.")
+  }
+
+  scielo_info <- c(aux_scielo1, issue = paste(aux_scielo2, collapse = "-"))
+
+  issue_dir <- paste0(if ("volume" %in% names(aux_scielo2)) paste0("v", aux_scielo2["volume"]) else "",
+                      if ("issue" %in% names(aux_scielo2)) paste0("n", aux_scielo2["issue"]) else "")
 
   # 2. Generando archivos xml-scielo (`guri_convert` + modiffied xml)
   purrr::walk2(.x = list_art$path, .y = list_art$id,
@@ -37,7 +40,7 @@ guri_batch_scielo <- function(list_art, path_issue){
                fig_prefix = paste(scielo_info, collapse = "-") )
 
   # 3. Crear batch de Scielo
-  .create_scielo_batch(path_issue, list_art, scielo_info)
+  .create_scielo_batch(path_issue, list_art, scielo_info, issue_dir)
 
   return(invisible(TRUE))
 }
@@ -46,23 +49,30 @@ guri_batch_scielo <- function(list_art, path_issue){
 #'
 #' Crear archivos para batch de Scielo
 
-.create_scielo_batch <- function(path_issue, list_art, scielo_info){
+.create_scielo_batch <- function(path_issue, list_art, scielo_info, issue_dir){
 
-  # Armar prefijo y directorios para batch
+  # Armar el lote en una carpeta temporal
   SCIELO <- paste(scielo_info, collapse = "-")
-  path_scielo <- fs::path(path_issue, "scielo-batch", scielo_info[["issue"]], SCIELO)
+  dir_batch <- fs::path_abs(fs::path(path_issue, "scielo-batch"))
+  fs::dir_create(dir_batch)
 
-  fs::dir_create(path_scielo) # Crear si no existe
+  dir_temp <- fs::file_temp("scielo-batch-")
+  fs::dir_create(dir_temp)
+  wd <- setwd(dir_temp)
+
+  on.exit(setwd(wd), add = TRUE)
+
+  dir_scielo <- fs::path(issue_dir, SCIELO)
+  fs::dir_create(dir_scielo)
 
   batch_files <- purrr::map2(.x = list_art$path, .y = list_art$id,
-                             ~.batch_move_files(.x, .y, path_scielo)) |>
+                             ~.batch_move_files(.x, .y, dir_scielo)) |>
     purrr::simplify()
 
   # Crear zipfile
-  wd <- setwd(fs::path(path_issue, "scielo-batch") )
-  on.exit(setwd(wd), add = T)
 
-  lote_n <- fs::dir_ls(".", type = "file", glob = paste0(SCIELO, "_lote*.zip")) |>
+  # Identifico el último lote presente
+  lote_n <- fs::dir_ls(dir_batch, type = "file", glob = fs::path(dir_batch, paste0(SCIELO, "_lote*.zip"))) |>
     fs::path_file() |>
     stringr::str_remove_all(paste0(SCIELO, "_lote", "|", "\\.zip")) |>
     as.numeric()
@@ -73,16 +83,16 @@ guri_batch_scielo <- function(list_art, path_issue){
     lote_n <- max(lote_n)
   }
 
-  zip_file <- paste0(SCIELO, "_lote", lote_n + 1, ".zip")
-  zip_status <- zip(zip_file, fs::path(scielo_info[["issue"]], SCIELO, batch_files))
+  zip_file <- fs::path(dir_batch, paste0(SCIELO, "_lote", lote_n + 1), ext = "zip")
 
-  fs::dir_delete(fs::path(scielo_info[["issue"]]))
+  zip_status <- zip(zip_file, fs::path(dir_scielo, batch_files))
 
   if (zip_status != 0L || !fs::file_exists(zip_file)) {
     if (fs::file_exists(zip_file)) {
       fs::file_delete(zip_file)
     }
-    ui_abort("Could not create SciELO ZIP ", zip_file, " (zip exit status ", zip_status, ").")
+    ui_abort("Could not create SciELO ZIP ", fs::path_file(zip_file),
+             " (zip exit status ", zip_status, ").")
   }
 
   invisible(batch_files)
@@ -93,10 +103,10 @@ guri_batch_scielo <- function(list_art, path_issue){
 #'
 #' Copiar artículos a carpeta Scielo
 
-.batch_move_files <- function(path_art, id_art, path_scielo){
+.batch_move_files <- function(path_art, id_art, path_project){
 
   # Obtener prefijo Scielo
-  scielo_prefix <- fs::path_split(path_scielo) |>
+  scielo_prefix <- fs::path_split(path_project) |>
     purrr::pluck(1) |>
     tail(1)
 
@@ -105,7 +115,7 @@ guri_batch_scielo <- function(list_art, path_issue){
   # Copiar archivo pdf
   f_ori_pdf <- fs::path(path_art, "_output", id_art, ext = "pdf")
 
-  f_des_pdf <- fs::path(path_scielo,
+  f_des_pdf <- fs::path(path_project,
                     paste(scielo_prefix,
                           scielo_id,
                           sep = "-"),
@@ -129,7 +139,7 @@ guri_batch_scielo <- function(list_art, path_issue){
                           regexp = "float.FIG_*", fail = F)
 
     if(length(img_ori) > 0 ){
-      img_des <- fs::path(path_scielo,
+      img_des <- fs::path(path_project,
                           paste(scielo_prefix,
                                 scielo_id,
                                 fs::path_file(img_ori),
@@ -138,11 +148,10 @@ guri_batch_scielo <- function(list_art, path_issue){
       fs::file_copy(img_ori, img_des, overwrite = T)
     }
   }
-  art_files <- fs::path_file(c(f_des_pdf, f_des_xml, img_des))
+  list_files <- fs::path_file(c(f_des_pdf, f_des_xml, img_des))
 
-  return(invisible(art_files))
+  return(invisible(list_files))
 }
-
 
 #' Scielo maker
 #'
