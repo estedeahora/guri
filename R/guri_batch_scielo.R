@@ -110,9 +110,9 @@ guri_batch_scielo <- function(list_art, path_issue){
 
 #' scielo_move_files
 #'
-#' Copiar artículos a carpeta Scielo
+#' Copiar archivos del artículo a la carpeta del lote
 
-.batch_move_files <- function(path_art, id_art, file_prefix, suffix, path_project){
+.batch_move_files <- function(path_art, id_art, file_prefix, suffix, path_project, figure_files = NULL){
 
   # Copiar archivo pdf
   f_ori_pdf <- fs::path(path_art, "_output", id_art, ext = "pdf")
@@ -121,27 +121,25 @@ guri_batch_scielo <- function(list_art, path_issue){
 
   fs::file_copy(f_ori_pdf, f_des_pdf, overwrite = T)
 
-  # Mover archivo xml scielo
+  # Mover el XML de la salida seleccionada
   f_ori_xml <- fs::path(path_art, "_temp", paste(id_art, suffix, sep = "_"), ext = "xml")
 
   f_des_xml <-  fs::path_ext_set(f_des_pdf, ext = "xml")
 
   fs::file_move(f_ori_xml, f_des_xml)
 
-  # Copiar archivo de figuras
-  float_dir <- fs::path(path_art, "float")
-  img_des <- NULL
-  if(fs::dir_exists(float_dir)){
-
-    img_ori <- fs::dir_ls(float_dir, type = "file",
-                          regexp = "float.FIG_*", fail = F)
-
-    if(length(img_ori) > 0 ){
-      img_des <- fs::path(path_project,
-                          paste(file_prefix, fs::path_file(img_ori), sep = "-"))
-
-      fs::file_copy(img_ori, img_des, overwrite = T)
+  # Copiar figuras. SciELO toma por defecto las figuras de float.
+  if(is.null(figure_files)){
+    float_dir <- fs::path(path_art, "float")
+    if(fs::dir_exists(float_dir)){
+      figure_files <- fs::dir_ls(float_dir, type = "file", regexp = "float.FIG_*", fail = F)
     }
+  }
+
+  img_des <- NULL
+  if(length(figure_files) > 0){
+    img_des <- fs::path(path_project, paste(file_prefix, fs::path_file(figure_files), sep = "-"))
+    fs::file_copy(figure_files, img_des, overwrite = T)
   }
   list_files <- fs::path_file(c(f_des_pdf, f_des_xml, img_des))
 
