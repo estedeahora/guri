@@ -64,7 +64,7 @@ test_that("el ZIP SciELO usa los archivos esperados y se puede reintentar", {
   local_mocked_bindings(zip = function(zipfile, files) {
     expect_identical(zipfile, zip_path)
     expect_true(all(startsWith(as.character(fs::path_norm(files)), "n1/0001-2000-example-1/")))
-    expect_true(fs::path_has_parent(fs::path_wd(), tempdir()))
+    expect_true(fs::path_has_parent(fs::path_real("."), fs::path_real(tempdir())))
     expect_setequal(as.character(fs::path_file(files)),
                     paste0("0001-2000-example-1-e101", c(".xml", ".pdf", "-FIG_01.png")))
     expect_true(all(fs::file_exists(files)))
