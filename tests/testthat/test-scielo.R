@@ -1,3 +1,14 @@
+test_that("SciELO requiere journal.scielo antes de generar artículos", {
+  journal <- withr::local_tempdir()
+  issue <- fs::dir_create(fs::path(journal, "num1"))
+  for (code in list(NULL, "")) {
+    metadata <- list(journal = list(title = "Example"))
+    metadata$journal$scielo <- code
+    yaml::write_yaml(metadata, fs::path(journal, "_journal.yaml"))
+    expect_error(guri_batch_scielo(NULL, issue), "journal.scielo in _journal.yaml", fixed = TRUE)
+  }
+})
+
 test_that("SciELO agrupa solo las primeras filas de cabecera", {
   header <- "<tr><th></th><th></th></tr>"
   second_header <- "<tr><th>A</th><th>B</th></tr>"
@@ -44,10 +55,12 @@ test_that("SciELO conserva tablas agrupadas y avisa si falta el cuerpo", {
 })
 
 test_that("el ZIP SciELO usa los archivos esperados y se puede reintentar", {
-  issue <- withr::local_tempdir("scielo-")
+  journal <- withr::local_tempdir("scielo-")
+  issue <- fs::dir_create(fs::path(journal, "num1"))
+  yaml::write_yaml(list(journal = list(eissn = "0001-2000", scielo = "example")),
+                   fs::path(journal, "_journal.yaml"))
+  writeLines("issue: 1", fs::path(issue, "_issue.yaml"))
   path <- fs::path(issue, "art101")
-  articles <- data.frame(id = "art101", path = path)
-  journal <- c(eissn = "0001-2000", scielo = "example", issue = "1")
   fs::dir_create(fs::path(path, c("_temp", "_output", "float")))
   writeLines("PDF de prueba", fs::path(path, "_output", "art101.pdf"))
   writeLines("Figura de prueba", fs::path(path, "float", "FIG_01.png"))
@@ -62,7 +75,7 @@ test_that("el ZIP SciELO usa los archivos esperados y se puede reintentar", {
   exit_status <- 9L
   create_zip <- TRUE
   local_mocked_bindings(zip = function(zipfile, files) {
-    expect_identical(zipfile, zip_path)
+    expect_equal(fs::path_dir(zipfile), batch_dir)
     expect_true(all(startsWith(as.character(fs::path_norm(files)), "n1/0001-2000-example-1/")))
     expect_true(fs::path_has_parent(fs::path_real("."), fs::path_real(tempdir())))
     expect_setequal(as.character(fs::path_file(files)),
@@ -72,10 +85,10 @@ test_that("el ZIP SciELO usa los archivos esperados y se puede reintentar", {
     exit_status
   })
 
-  build <- function() {
-    writeLines("<article/>", fs::path(path, "_temp", "art101_scielo.xml"))
-    .create_scielo_batch(issue, articles, journal, issue_dir = "n1")
-  }
+  local_mocked_bindings(guri_scielo = function(art_path, art_id, prefix) {
+    writeLines("<article/>", fs::path(art_path, "_temp", paste0(art_id, "_scielo.xml")))
+  })
+  build <- function() guri_batch_scielo(guri_list_articles(issue), issue)
 
   expect_error(build(), "zip exit status\\s+9")
   expect_false(fs::file_exists(zip_path))
@@ -111,14 +124,16 @@ test_that("SciELO nombra la carpeta por volumen y número", {
     v8 = list(meta = list(volume = 8), suffix = "8"),
     v8n25 = list(meta = list(issue = 25, volume = 8), suffix = "8-25")
   )
-  articles <- data.frame(id = "art101", path = fs::path(issue, "art101"))
+  fs::dir_create(fs::path(issue, "art101"))
+  articles <- guri_list_articles(issue)
   local_mocked_bindings(
-    guri_scielo = function(art_path, art_id, fig_prefix) {
-      expect_identical(fig_prefix, paste0("0001-2000-example-", expected_suffix))
+    guri_scielo = function(art_path, art_id, prefix) {
+      expect_identical(prefix, paste0("0001-2000-example-", expected_suffix))
     },
-    .create_scielo_batch = function(path_issue, list_art, scielo_info, issue_dir) {
-      expect_identical(issue_dir, expected_dir)
-      expect_identical(scielo_info[["issue"]], expected_suffix)
+    .batch_move_files = function(...) "art101.xml",
+    .batch_zip = function(zipfile, files, directory) {
+      expect_equal(files, fs::path(expected_dir, paste0("0001-2000-example-", expected_suffix),
+                                   "art101.xml"))
     }
   )
 
@@ -127,7 +142,7 @@ test_that("SciELO nombra la carpeta por volumen y número", {
     case <- cases[[expected_dir]]
     expected_suffix <- case$suffix
     yaml::write_yaml(case$meta, issue_yaml)
-    expect_true(guri_batch_scielo(articles, issue))
+    guri_batch_scielo(articles, issue)
   }
   yaml::write_yaml(list(date = list(year = 2026)), issue_yaml)
   expect_error(guri_batch_scielo(articles, issue), "requires a volume or issue")

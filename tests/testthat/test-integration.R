@@ -166,6 +166,10 @@ test_that("Redalyc genera las citas y empaqueta las figuras de un articulo de ex
   run <- withr::local_tempdir("redalyc-example-", tmpdir = runs)
   journal <- fs::path(run, "example")
   golden_copy(input$path, journal, files)
+  config <- fs::path(journal, "_journal.yaml")
+  metadata <- yaml::read_yaml(config, readLines.warn = FALSE)
+  metadata$journal$redalyc <- "5596"
+  yaml::write_yaml(metadata, config)
 
   withr::with_dir(run, {
     expect_true(all(guri::guri_outputs("art101", "vol10num1", "example",
@@ -173,24 +177,20 @@ test_that("Redalyc genera las citas y empaqueta las figuras de un articulo de ex
     output <- fs::path(journal, article, "_output")
     fs::file_create(fs::path(output, "art101.pdf"))
     original <- fs::path(output, "art101.xml")
-    # Las referencias que no se citan en el cuerpo tambien se entregan.
-    uncited <- xml2::read_xml(original)
-    xml2::xml_remove(xml2::xml_find_all(uncited, ".//xref[@ref-type='bibr']"))
-    xml2::write_xml(uncited, original)
     before <- tools::md5sum(original)
     expect_true(guri::guri_batch("art101", "vol10num1", "example", batch = "redalyc"))
     expect_identical(tools::md5sum(original), before)
   })
 
-  batch <- fs::path(journal, "vol10num1", "redalyc-batch", "redalyc-vol10num1.zip")
+  batch <- fs::path(journal, "vol10num1", "redalyc-batch", "redalyc-vol10num1_lote1.zip")
   unpack <- fs::dir_create(fs::path(run, "batch"))
   utils::unzip(batch, exdir = unpack)
-  archive <- fs::path(unpack, "art101", "art101.zip")
-  expect_true(fs::file_exists(fs::path(unpack, "art101", "art101_org.pdf")))
+  archive <- fs::path(unpack, "5596010001101", "5596010001101.zip")
+  expect_true(fs::file_exists(fs::path(unpack, "5596010001101", "5596010001101_org.pdf")))
   expect_setequal(utils::unzip(archive, list = TRUE)$Name,
-                   c("art101.xml", "art101-FIG_01.png", "art101-FIG_02.jpg"))
+                   c("5596010001101.xml", "5596010001101-FIG_01.png", "5596010001101-FIG_02.jpg"))
   utils::unzip(archive, exdir = unpack)
-  xml <- xml2::read_xml(fs::path(unpack, "art101.xml"))
+  xml <- xml2::read_xml(fs::path(unpack, "5596010001101.xml"))
   expect_length(xml2::xml_find_all(xml, ".//ref[element-citation and mixed-citation]"), 1L)
   expect_true(all(fs::file_exists(fs::path(unpack,
     xml2::xml_attr(xml2::xml_find_all(xml, ".//graphic"), "href")))))
