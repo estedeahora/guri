@@ -5,6 +5,8 @@
 \alias{guri_compile_pdf}
 \alias{guri_to_crossref}
 \alias{guri_biblio}
+\alias{guri_scielo}
+\alias{guri_redalyc}
 \title{Convert a manuscript between formats.}
 \usage{
 guri_to_format(art_path, art_id, output, message, verbose = TRUE)
@@ -14,6 +16,10 @@ guri_compile_pdf(art_path, art_id)
 guri_to_crossref(art_path, art_id, verbose = TRUE)
 
 guri_biblio(art_path, art_id, bib_type = "csljson")
+
+guri_scielo(art_path, art_id, prefix)
+
+guri_redalyc(art_path, art_id, file_prefix)
 }
 \arguments{
 \item{art_path}{A string with the path to the article folder.}
@@ -21,7 +27,7 @@ guri_biblio(art_path, art_id, bib_type = "csljson")
 \item{art_id}{A string with the article id.}
 
 \item{output}{Format to generate: \code{md}, \code{jats}, \code{html}, \code{tex},
-\code{crossref} or \code{AST}.}
+\code{crossref}, \code{AST} or \code{scielo}.}
 
 \item{message}{Progress message for the conversion.}
 
@@ -29,12 +35,27 @@ guri_biblio(art_path, art_id, bib_type = "csljson")
 \code{TRUE}).}
 
 \item{bib_type}{Bibliography format, \code{csljson} or \code{biblatex}.}
+
+\item{prefix}{SciELO batch prefix used in the XML figure links.}
+
+\item{file_prefix}{Redalyc article filename prefix, also used for its figure links.}
 }
 \value{
-Invisible \code{TRUE} on success. Crossref returns invisible \code{FALSE}
-when the article has no DOI.
+\code{guri_redalyc()} returns the path to the generated XML. The other
+functions return invisible \code{TRUE} on success. \code{guri_to_crossref()}
+returns invisible \code{FALSE} when the article has no DOI.
 }
 \description{
 An internal wrapper for \code{\link[=guri_convert]{guri_convert()}} that reports progress
 while generating the requested output.
+}
+\details{
+\code{guri_compile_pdf()} compiles the article's TeX file with LuaLaTeX.
+\code{guri_to_crossref()} creates a deposit record using the DOI in the article's
+Markdown metadata. \code{guri_biblio()} extracts bibliographic data from the DOCX.
+
+\code{guri_scielo()} generates the SciELO XML from Markdown and adds structured
+references from the editorial JATS. \code{guri_redalyc()} adds missing
+\code{mixed-citation} elements to a copy of the editorial JATS, matching
+references by ID. Both write their XML to the article's \verb{_temp/} folder.
 }

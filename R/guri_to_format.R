@@ -5,10 +5,22 @@
 #'
 #' @inheritParams guri_article
 #' @param output Format to generate: `md`, `jats`, `html`, `tex`,
-#'   `crossref` or `AST`.
+#'   `crossref`, `AST` or `scielo`.
 #' @param message Progress message for the conversion.
-#' @return Invisible `TRUE` on success. Crossref returns invisible `FALSE`
-#'   when the article has no DOI.
+#'
+#' @details
+#' `guri_compile_pdf()` compiles the article's TeX file with LuaLaTeX.
+#' `guri_to_crossref()` creates a deposit record using the DOI in the article's
+#' Markdown metadata. `guri_biblio()` extracts bibliographic data from the DOCX.
+#'
+#' `guri_scielo()` generates the SciELO XML from Markdown and adds structured
+#' references from the editorial JATS. `guri_redalyc()` adds missing
+#' `mixed-citation` elements to a copy of the editorial JATS, matching
+#' references by ID. Both write their XML to the article's `_temp/` folder.
+#'
+#' @return `guri_redalyc()` returns the path to the generated XML. The other
+#'   functions return invisible `TRUE` on success. `guri_to_crossref()`
+#'   returns invisible `FALSE` when the article has no DOI.
 
 guri_to_format <- function(art_path, art_id, output, message, verbose = TRUE){
   cli_process_start(col_yellow(message))
@@ -54,12 +66,10 @@ guri_to_crossref <- function(art_path, art_id, verbose = TRUE) {
                  verbose = verbose)
 }
 
-# Genera archivo con bibliografia (en biblatex o csljson)
-
 #' @rdname guri_to_format
 #'
 #' @param bib_type Bibliography format, `csljson` or `biblatex`.
-
+#'
 guri_biblio <- function(art_path, art_id, bib_type = "csljson"){
 
   extension <- switch(as.character(bib_type),
@@ -84,7 +94,11 @@ guri_biblio <- function(art_path, art_id, bib_type = "csljson"){
   invisible(TRUE)
 }
 
-guri_scielo <- function(art_path, art_id, fig_prefix){
+#' @rdname guri_to_format
+#'
+#' @param prefix SciELO batch prefix used in the XML figure links.
+#'
+guri_scielo <- function(art_path, art_id, prefix){
 
   msg <- paste("Art.",
                fs::path_file(art_path) |>
@@ -96,12 +110,13 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
                  message = msg,
                  verbose = FALSE)
 
-  .guri_scielo_xml(art_path, art_id, fig_prefix)
+  file_xml <- .guri_scielo_xml(art_path, art_id, prefix)
+
+  return(invisible(file_xml))
 }
 
-
-### Modificar el archivo XML
-.guri_scielo_xml <- function(art_path, art_id, fig_prefix, verbose = TRUE){
+#' Modifica el xml ./_temp/[art_id]_scielo.xml para cumplir con los requisitos de SciELO.
+.guri_scielo_xml <- function(art_path, art_id, prefix, verbose = TRUE){
 
   file_output <- fs::path(art_path, "_temp", paste(art_id, "scielo", sep = "_"), ext = "xml")
 
@@ -116,7 +131,7 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
     xml2::xml_find_all(".//back//fn-group//fn") |>
     xml2::xml_set_attr(attr = "fn-type", value = "other")
 
-  # 3. Alinear el identificador electrónico y los enlaces de figuras con el lote
+  # 3. Asignar el identificador electrónico de SciELO
   if(verbose){
     ui_alert_info("Modified <elocation-id> element in the XML file.")
   }
@@ -127,19 +142,12 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
     xml2::xml_find_all("./front/article-meta/elocation-id") |>
     xml2::xml_set_text(scielo_id)
 
-  # 4. Modificar atributo xlink:href en fig > graphic
+  # 4. Alinear los enlaces a figuras con sus nombres en el lote
   if(verbose){
     ui_alert_info("Modified `href` attribute in <graphic> elements in the XML file.")
   }
 
-  graphic_element <- xml_scielo |> xml2::xml_find_all(".//body//fig//graphic")
-
-  new_attr <- paste(fig_prefix,
-                    scielo_id,
-                    xml2::xml_attr(graphic_element, "href"),
-                    sep = "-")
-
-  graphic_element |> xml2::xml_set_attr(attr = "xlink:href", value = new_attr)
+  xml_scielo <- .xml_graphic(xml_scielo, prefix = prefix, art_id = scielo_id)
 
   # 5. Modificar referencias bibliográficas
   if(verbose){
@@ -160,7 +168,7 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
   #   journal <- article-journal
   #   book <- chapter
   #   confproc <- paper-conference
-  #   confproc <- speech                HACER
+  #   confproc <- speech
   #   report <- document
   #   newspaper <- article-newspaper
   #   other <- standard, map, article-magazine, graphic
@@ -181,7 +189,7 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
     }
   )
 
-  # ordenar ref_jats según id
+  # Ordenar las referencias del JATS por ID para copiarlas a su referencia en SciELO.
   ref_jats <- ref_jats[order(match(xml2::xml_attr(ref_jats, "id"), id))]
 
   if(!all(xml2::xml_attr(ref_jats, "id") == id)){
@@ -210,7 +218,7 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
   # 8. Guardar archivo XML
   xml2::write_xml(xml_scielo, file = file_output)
 
-  invisible(T)
+  return(invisible(file_output))
 }
 
 .guri_scielo_group_table <- function(table) {
@@ -219,6 +227,7 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
   }
 
   rows <- xml2::xml_find_all(table, "./tr")
+  # El encabezado abarca solo las primeras filas que tienen <th> y ningún <td>.
   is_header <- xml2::xml_find_lgl(rows, "boolean(th) and not(td)")
   first_body <- match(FALSE, is_header, nomatch = length(rows) + 1L)
 
@@ -241,4 +250,66 @@ guri_scielo <- function(art_path, art_id, fig_prefix){
       xml2::xml_remove(section_rows)
     }
   })
+}
+
+#' @rdname guri_to_format
+#' @param file_prefix Redalyc article filename prefix, also used for its figure links.
+guri_redalyc <- function(art_path, art_id, file_prefix){
+
+  # 1. Cargar xml jats (sin mixed-citation)
+  file_xml <- fs::path_abs(fs::path(art_path, "_output", art_id, ext = "xml"))
+  if(!fs::file_exists(file_xml)){
+    ui_abort("The JATS file does not exist: {.path ", file_xml, "}.")
+  }
+  xml_redalyc <- xml2::read_xml(file_xml, options = "NONET")
+
+  # 2. Generar mixed-citation con pandoc.
+  file_temp <- fs::file_temp(ext = "xml")
+  rmarkdown::pandoc_convert(input = file_xml, from = "jats",
+                            output = file_temp, to = "jats_publishing",
+                            citeproc = TRUE, verbose = FALSE,
+                            options = c("-s", "--ascii=true"))
+
+  # 3. Modificar referencias bibliográficas (<ref>) para agregar <mixed-citation>
+  xml_redalyc <- .guri_redalyc_citation(xml_redalyc, file_temp, id = art_id)
+
+  # 4. Preparar los enlaces a las figuras del lote.
+  xml_redalyc <- .xml_graphic(xml_redalyc, prefix = "",
+                              art_id = file_prefix)
+
+  # 5. Guardar el XML
+  file_xml <- fs::path(art_path, "_temp", paste0(art_id, "_redalyc"), ext = "xml")
+  xml2::write_xml(xml_redalyc, file_xml, options = character())
+
+  return(file_xml)
+}
+
+#' Modifica el xml ./_temp/[art_id]_redalyc.xml para cumplir con los requisitos de Redalyc.
+.guri_redalyc_citation <- function(xml_redalyc, file_temp, id){
+
+  # a Obtener referencias en xml-redalyc (<ref>) (que no tienen <mixed-citation>).
+  refs <- xml2::xml_find_all(xml_redalyc, ".//ref-list/ref[not(mixed-citation)]")
+  if(length(refs) == 0){
+    return(xml_redalyc)
+  }
+
+  # b Obtener referencias en xml-jats (<mixed-citation>), que se generaron con pandoc.
+  ref_jats <- file_temp |>
+    xml2::read_xml() |>
+    xml2::xml_find_all(".//ref-list/ref[mixed-citation]")
+
+  # c Emparejar citas por su ID y conservar las referencias del JATS.
+  ref_id <- xml2::xml_attr(refs, "id")
+
+  ref_pos <- match(ref_id, xml2::xml_attr(ref_jats, "id"))
+  if(anyNA(ref_pos)){
+    ui_abort("Redalyc (", id, "): could not generate mixed-citation for ",
+             paste(ref_id[is.na(ref_pos)], collapse = ", "), ".")
+  }
+
+  # d Agregar <mixed-citation> a las referencias del Redalyc.
+  mixed <- xml2::xml_find_first(ref_jats[ref_pos], "./mixed-citation")
+  purrr::walk2(refs, mixed, xml2::xml_add_child)
+
+  return(xml_redalyc)
 }
