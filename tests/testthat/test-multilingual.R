@@ -413,6 +413,20 @@ test_that("guri_outputs generates bilingual example in both language directions 
     expect_true(xml2::xml_validate(xml_doc, xml2::read_xml(xsd)))
   }
 
+  scielo_file <- guri_scielo(art_dir, "art301", prefix = "0001-2000-5423-10-1")
+  scielo <- xml2::read_xml(scielo_file, options = "NONET")
+  translation <- xml2::xml_find_first(scielo, "./sub-article")
+  expect_equal(xml2::xml_attr(translation, "lang"), "en")
+  expect_match(xml2::xml_text(xml2::xml_find_first(translation, "./front-stub//article-title")),
+               "Free Kicks in Football", fixed = TRUE)
+  expect_gt(nchar(xml2::xml_text(xml2::xml_find_first(translation, "./body"))), 0L)
+  expect_length(xml2::xml_find_all(scielo, "./front//trans-title[@xml:lang='en'] |
+                                   ./front//trans-abstract[@xml:lang='en']"), 0L)
+  refs <- xml2::xml_attr(xml2::xml_find_all(translation, ".//xref[@ref-type='bibr']"), "rid")
+  ids <- xml2::xml_attr(xml2::xml_find_all(scielo, "./back//ref"), "id")
+  expect_gt(length(refs), 0L)
+  expect_true(all(refs %in% ids))
+
   # 2. Reversed languages: main = EN, translation = ES (AC01)
   rev_dir <- fs::path(journal_dir, "vol10num1", "art303_reversed")
   fs::dir_create(rev_dir)

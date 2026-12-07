@@ -1,6 +1,6 @@
 Package: guri
 Title: ~!gurí_: Unified Format Manager for Research Journals
-Version: 1.0.0.9008
+Version: 1.0.0.9009
 Authors@R: 
     person("Pablo Santiago", "Serrati", , "pabloserrati@gmail.com", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0001-5300-2243"))
@@ -24,7 +24,8 @@ Imports:
     stringr (>= 1.5.0),
     tinytex,
     utils,
-    xml2
+    xml2,
+    yaml
 Depends: 
     R (>= 4.1.0)
 LazyData: true
@@ -32,7 +33,6 @@ Suggests:
     pkgload,
     testthat (>= 3.1.8),
     waldo,
-    withr,
-    yaml
+    withr
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.0.0
