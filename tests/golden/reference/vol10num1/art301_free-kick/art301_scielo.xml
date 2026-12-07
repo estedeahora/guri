@@ -103,12 +103,6 @@
           <license-p>Esta obra está bajo una licencia Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</license-p>
         </license>
       </permissions>
-      <kwd-group kwd-group-type="author" xml:lang="en">
-        <title>Keywords</title>
-        <kwd>Football</kwd>
-        <kwd>Free kicks</kwd>
-        <kwd>Biomechanics</kwd>
-      </kwd-group>
       <counts>
         <fig-count count="0"/>
         <table-count count="0"/>
@@ -119,7 +113,7 @@
   <body>
     <sec id="introducción">
       <title>Introducción</title>
-      <p>El fútbol es uno de los deportes más populares y apreciados en todo el mundo. Entre las numerosas habilidades que un jugador de fútbol debe dominar, la ejecución de tiros libres se destaca como un aspecto crucial del juego.<xref ref-type="fn" rid="fn2">2</xref> La capacidad de convertir un tiro libre en un gol puede cambiar el curso de un partido y llevar a la victoria a un equipo. En este artículo, exploraremos los aspectos científicos detrás de la ejecución de tiros libres en fútbol, basándonos en investigaciones previas publicadas en revistas científicas especializadas.</p>
+      <p>El fútbol es uno de los deportes más populares y apreciados en todo el mundo. Entre las numerosas habilidades que un jugador de fútbol debe dominar, la ejecución de tiros libres se destaca como un aspecto crucial del juego.<xref ref-type="fn" rid="fn1">1</xref> La capacidad de convertir un tiro libre en un gol puede cambiar el curso de un partido y llevar a la victoria a un equipo. En este artículo, exploraremos los aspectos científicos detrás de la ejecución de tiros libres en fútbol, basándonos en investigaciones previas publicadas en revistas científicas especializadas.</p>
     </sec>
     <sec id="mecánica-de-la-ejecución-de-tiros-libres">
       <title>Mecánica de la Ejecución de Tiros Libres</title>
@@ -212,10 +206,6 @@
     <fn-group>
       <fn id="fn1" fn-type="other">
         <label>1</label>
-        <p>Illustrative footnote included in the English translation.</p>
-      </fn>
-      <fn id="fn2" fn-type="other">
-        <label>2</label>
         <p>Nota ilustrativa incluida en la versión en español.</p>
       </fn>
     </fn-group>
@@ -245,7 +235,7 @@
     <body>
       <sec id="en-introduction">
         <title>Introduction</title>
-        <p>Football is one of the most popular and appreciated sports worldwide. Among the many skills a football player must master, taking free kicks stands out as a crucial aspect of the game.<xref ref-type="fn" rid="fn1">1</xref> The ability to convert a free kick into a goal can change the course of a match and lead a team to victory. In this article, we explore the scientific aspects behind free-kick execution in football, drawing on previous studies published in specialized scientific journals.</p>
+        <p>Football is one of the most popular and appreciated sports worldwide. Among the many skills a football player must master, taking free kicks stands out as a crucial aspect of the game.<xref ref-type="fn" rid="en-fn1">1</xref> The ability to convert a free kick into a goal can change the course of a match and lead a team to victory. In this article, we explore the scientific aspects behind free-kick execution in football, drawing on previous studies published in specialized scientific journals.</p>
       </sec>
       <sec id="en-mechanics-of-free-kick-execution">
         <title>Mechanics of Free-Kick Execution</title>
@@ -283,5 +273,13 @@
         <p>In conclusion, executing free kicks in football is a complex skill involving biomechanical, physical, and psychological factors. Scientific research in this field has provided valuable insights into shot mechanics, pitch surface effects, specific training, and mental preparation. Together, these findings contribute to improving free-kick performance for players and coaches worldwide.</p>
       </sec>
     </body>
+    <back>
+      <fn-group>
+        <fn id="en-fn1" fn-type="other">
+          <label>1</label>
+          <p>Illustrative footnote included in the English translation.</p>
+        </fn>
+      </fn-group>
+    </back>
   </sub-article>
 </article>

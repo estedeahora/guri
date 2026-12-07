@@ -162,13 +162,14 @@ guri_scielo <- function(art_path, art_id, prefix){
   # 1. Cargar xml Scielo
   xml_scielo <- xml2::read_xml(file_output)
 
-  # 2. Agregar el atributo 'fn-type' en las notas al pie
+  # 2. Agregar el atributo 'fn-type' en las notas al pie y separar notas por <sub-article>
   if(verbose){
     ui_alert_info("Modified <fn> elements in the XML file.")
   }
   xml_scielo |>
     xml2::xml_find_all(".//back//fn-group//fn") |>
     xml2::xml_set_attr(attr = "fn-type", value = "other")
+  .guri_scielo_split_footnotes(xml_scielo)
 
   # 3. Asignar el identificador electrónico de SciELO
   if(verbose){
@@ -258,6 +259,83 @@ guri_scielo <- function(art_path, art_id, prefix){
   xml2::write_xml(xml_scielo, file = file_output)
 
   return(invisible(file_output))
+}
+
+.guri_scielo_split_footnotes <- function(xml_scielo) {
+  subs <- xml2::xml_find_all(xml_scielo, "./sub-article")
+  main_fg <- xml2::xml_find_first(xml_scielo, "./back/fn-group")
+  if (length(subs) == 0L || inherits(main_fg, "xml_missing")) {
+    return(invisible(NULL))
+  }
+
+  for (sub in subs) {
+    sub_lang <- xml2::xml_attr(sub, "lang")
+    if (is.na(sub_lang) || !nzchar(sub_lang)) {
+      sub_lang <- xml2::xml_attr(sub, "id")
+    }
+    xrefs <- xml2::xml_find_all(sub, ".//xref[@ref-type='fn']")
+    all_rids <- unique(xml2::xml_attr(xrefs, "rid"))
+    main_ids <- xml2::xml_attr(xml2::xml_find_all(main_fg, "./fn"), "id")
+    rids <- all_rids[all_rids %in% main_ids]
+    if (length(rids) == 0L) next
+
+    sub_back <- xml2::xml_find_first(sub, "./back")
+    if (inherits(sub_back, "xml_missing")) {
+      sub_back <- xml2::xml_add_child(sub, "back")
+    }
+    sub_fg <- xml2::xml_find_first(sub_back, "./fn-group")
+    if (inherits(sub_fg, "xml_missing")) {
+      sub_fg <- xml2::xml_add_child(sub_back, "fn-group")
+    }
+
+    for (k in seq_along(rids)) {
+      old_id <- rids[k]
+      new_id <- paste0(sub_lang, "-fn", k)
+      label_txt <- as.character(k)
+
+      fn_node <- xml2::xml_find_first(main_fg, paste0("./fn[@id='", old_id, "']"))
+      xml2::xml_set_attr(fn_node, "id", new_id)
+      fn_label <- xml2::xml_find_first(fn_node, "./label")
+      if (!inherits(fn_label, "xml_missing")) {
+        xml2::xml_set_text(fn_label, label_txt)
+      }
+      xml2::xml_add_child(sub_fg, fn_node)
+      xml2::xml_remove(fn_node)
+
+      matched <- xrefs[xml2::xml_attr(xrefs, "rid") == old_id]
+      xml2::xml_set_attr(matched, "rid", new_id)
+      xml2::xml_set_text(matched, label_txt)
+    }
+  }
+
+  rem_fns <- xml2::xml_find_all(main_fg, "./fn")
+  if (length(rem_fns) == 0L) {
+    xml2::xml_remove(main_fg)
+    return(invisible(NULL))
+  }
+
+  old_ids <- xml2::xml_attr(rem_fns, "id")
+  new_ids <- paste0("fn", seq_along(rem_fns))
+  main_xrefs <- xml2::xml_find_all(
+    xml_scielo,
+    "./front//xref[@ref-type='fn'] | ./body//xref[@ref-type='fn'] | ./back//xref[@ref-type='fn']"
+  )
+  idx <- match(xml2::xml_attr(main_xrefs, "rid"), old_ids)
+
+  for (k in seq_along(rem_fns)) {
+    xml2::xml_set_attr(rem_fns[[k]], "id", new_ids[k])
+    fn_label <- xml2::xml_find_first(rem_fns[[k]], "./label")
+    if (!inherits(fn_label, "xml_missing")) {
+      xml2::xml_set_text(fn_label, as.character(k))
+    }
+  }
+  valid <- !is.na(idx)
+  if (any(valid)) {
+    xml2::xml_set_attr(main_xrefs[valid], "rid", new_ids[idx[valid]])
+    xml2::xml_set_text(main_xrefs[valid], as.character(idx[valid]))
+  }
+
+  invisible(NULL)
 }
 
 .guri_scielo_group_table <- function(table) {

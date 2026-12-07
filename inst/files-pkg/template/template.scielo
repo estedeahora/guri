@@ -302,13 +302,16 @@ $endfor$
 $endif$
 $if(metadata_lang)$
 $for(metadata_lang)$
-$if(metadata_lang.keyword)$
+$if(it.keyword)$
+$if(it.body)$
+$else$
 <kwd-group kwd-group-type="author" xml:lang="$it.lang$">
 <title>$it.keyword_title$</title>
 $for(it.keyword)$
 <kwd>$it$</kwd>
 $endfor$
 </kwd-group>
+$endif$
 $endif$
 $endfor$
 $endif$
@@ -380,12 +383,20 @@ $for(metadata_lang)$
 $if(it.body)$
 <sub-article article-type="translation" id="s-$it.lang$" xml:lang="$it.lang$">
 <front-stub>
+$if(it.heading)$
+<article-categories>
+<subj-group subj-group-type="heading">
+<subject>$it.heading$</subject>
+</subj-group>
+</article-categories>
+$else$
 $if(article.heading)$
 <article-categories>
 <subj-group subj-group-type="heading">
 <subject>$article.heading$</subject>
 </subj-group>
 </article-categories>
+$endif$
 $endif$
 <title-group>
 <article-title>$it.title$</article-title>

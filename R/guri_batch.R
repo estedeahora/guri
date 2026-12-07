@@ -79,12 +79,27 @@ guri_batch <- function(art_id, issue, journal = NULL,
 
 .batch_move_files <- function(path_art, id_art, file_prefix = "", xml_suffix, path_project){
 
-  # Copiar archivo pdf
+  # Copiar archivo pdf principal (y traducciones artXXX_LL.pdf -> <prefix>-<ll>.pdf en SciELO)
   f_ori_pdf <- fs::path(path_art, "_output", id_art, ext = "pdf")
 
   f_des_pdf <- fs::path(path_project, file_prefix, ext = "pdf")
 
   fs::file_copy(f_ori_pdf, f_des_pdf, overwrite = T)
+
+  f_des_pdfs <- f_des_pdf
+  if (identical(xml_suffix, "scielo")) {
+    trans_pdfs <- fs::dir_ls(
+      fs::path(path_art, "_output"),
+      type = "file",
+      regexp = paste0("/", id_art, "_[A-Z]{2}\\.pdf$")
+    )
+    if (length(trans_pdfs) > 0L) {
+      trans_langs <- tolower(stringr::str_match(fs::path_file(trans_pdfs), "_([A-Z]{2})\\.pdf$")[, 2])
+      trans_des <- fs::path(path_project, paste0(file_prefix, "-", trans_langs), ext = "pdf")
+      fs::file_copy(trans_pdfs, trans_des, overwrite = T)
+      f_des_pdfs <- c(f_des_pdfs, trans_des)
+    }
+  }
 
   # Mover el XML de la salida seleccionada
   f_ori_xml <- fs::path(path_art, "_temp", paste(id_art, xml_suffix, sep = "_"), ext = "xml")
@@ -108,7 +123,7 @@ guri_batch <- function(art_id, issue, journal = NULL,
       fs::file_copy(img_ori, img_des, overwrite = T)
     }
   }
-  list_files <- fs::path_file(c(f_des_pdf, f_des_xml, img_des))
+  list_files <- fs::path_file(c(f_des_pdfs, f_des_xml, img_des))
 
   return(invisible(list_files))
 }

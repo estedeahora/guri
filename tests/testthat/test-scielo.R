@@ -147,3 +147,81 @@ test_that("SciELO nombra la carpeta por volumen y número", {
   yaml::write_yaml(list(date = list(year = 2026)), issue_yaml)
   expect_error(guri_batch_scielo(articles, issue), "requires a volume or issue")
 })
+
+test_that("SciELO separa notas al pie por sub-article y renumera desde 1", {
+  doc <- xml2::read_xml(paste0(
+    '<article xml:lang="es">',
+    '<body><p>Principal<xref ref-type="fn" rid="fn2">2</xref></p></body>',
+    '<back><fn-group>',
+    '<fn id="fn1" fn-type="other"><label>1</label><p>Note EN</p></fn>',
+    '<fn id="fn2" fn-type="other"><label>2</label><p>Nota ES</p></fn>',
+    '</fn-group></back>',
+    '<sub-article article-type="translation" id="s-en" xml:lang="en">',
+    '<body><p>Translated<xref ref-type="fn" rid="fn1">1</xref></p></body>',
+    '</sub-article>',
+    '</article>'
+  ))
+
+  .guri_scielo_split_footnotes(doc)
+
+  main_fns <- xml2::xml_find_all(doc, "./back/fn-group/fn")
+  expect_length(main_fns, 1L)
+  expect_identical(xml2::xml_attr(main_fns, "id"), "fn1")
+  expect_identical(xml2::xml_text(xml2::xml_find_first(main_fns[[1]], "./label")), "1")
+  expect_identical(xml2::xml_text(xml2::xml_find_first(main_fns[[1]], "./p")), "Nota ES")
+
+  main_xref <- xml2::xml_find_first(doc, "./body//xref[@ref-type='fn']")
+  expect_identical(xml2::xml_attr(main_xref, "rid"), "fn1")
+  expect_identical(xml2::xml_text(main_xref), "1")
+
+  sub_fns <- xml2::xml_find_all(doc, "./sub-article[@id='s-en']/back/fn-group/fn")
+  expect_length(sub_fns, 1L)
+  expect_identical(xml2::xml_attr(sub_fns, "id"), "en-fn1")
+  expect_identical(xml2::xml_text(xml2::xml_find_first(sub_fns[[1]], "./label")), "1")
+  expect_identical(xml2::xml_text(xml2::xml_find_first(sub_fns[[1]], "./p")), "Note EN")
+
+  sub_xref <- xml2::xml_find_first(doc, "./sub-article[@id='s-en']/body//xref[@ref-type='fn']")
+  expect_identical(xml2::xml_attr(sub_xref, "rid"), "en-fn1")
+  expect_identical(xml2::xml_text(sub_xref), "1")
+
+  # Si solo el sub-article tiene notas, elimina el fn-group principal vacío
+  doc_only_sub <- xml2::read_xml(paste0(
+    '<article xml:lang="es">',
+    '<body><p>Sin notas</p></body>',
+    '<back><fn-group><fn id="fn1" fn-type="other"><label>1</label><p>Note EN</p></fn></fn-group></back>',
+    '<sub-article article-type="translation" id="s-en" xml:lang="en">',
+    '<body><p>Con nota<xref ref-type="fn" rid="fn1">1</xref></p></body>',
+    '</sub-article></article>'
+  ))
+  .guri_scielo_split_footnotes(doc_only_sub)
+  expect_length(xml2::xml_find_all(doc_only_sub, "./back/fn-group"), 0L)
+  expect_length(xml2::xml_find_all(doc_only_sub, "./sub-article/back/fn-group/fn"), 1L)
+})
+
+test_that("SciELO empaqueta los PDF traducidos con sufijo de idioma en minúsculas", {
+  journal <- withr::local_tempdir("scielo-multi-")
+  issue <- fs::dir_create(fs::path(journal, "num1"))
+  yaml::write_yaml(list(journal = list(eissn = "0001-2000", scielo = "example")),
+                   fs::path(journal, "_journal.yaml"))
+  writeLines("issue: 1", fs::path(issue, "_issue.yaml"))
+  path <- fs::path(issue, "art101")
+  fs::dir_create(fs::path(path, c("_temp", "_output", "float")))
+  writeLines("PDF ES", fs::path(path, "_output", "art101.pdf"))
+  writeLines("PDF EN", fs::path(path, "_output", "art101_EN.pdf"))
+  writeLines("PDF PT", fs::path(path, "_output", "art101_PT.pdf"))
+
+  captured <- NULL
+  local_mocked_bindings(
+    guri_scielo = function(art_path, art_id, prefix) {
+      writeLines("<article/>", fs::path(art_path, "_temp", paste0(art_id, "_scielo.xml")))
+    },
+    .batch_zip = function(zipfile, files, directory) {
+      captured <<- as.character(fs::path_file(files))
+    }
+  )
+  guri_batch_scielo(guri_list_articles(issue), issue)
+  expect_setequal(
+    captured,
+    paste0("0001-2000-example-1-e101", c(".xml", ".pdf", "-en.pdf", "-pt.pdf"))
+  )
+})

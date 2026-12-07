@@ -421,7 +421,13 @@ test_that("guri_outputs generates bilingual example in both language directions 
                "Free Kicks in Football", fixed = TRUE)
   expect_gt(nchar(xml2::xml_text(xml2::xml_find_first(translation, "./body"))), 0L)
   expect_length(xml2::xml_find_all(scielo, "./front//trans-title[@xml:lang='en'] |
-                                   ./front//trans-abstract[@xml:lang='en']"), 0L)
+                                   ./front//trans-abstract[@xml:lang='en'] |
+                                   ./front//kwd-group[@xml:lang='en']"), 0L)
+  expect_length(xml2::xml_find_all(translation, "./front-stub/kwd-group/kwd"), 3L)
+  expect_identical(xml2::xml_attr(xml2::xml_find_all(scielo, "./back/fn-group/fn"), "id"), "fn1")
+  expect_identical(xml2::xml_attr(xml2::xml_find_all(translation, "./back/fn-group/fn"), "id"), "en-fn1")
+  expect_identical(xml2::xml_attr(xml2::xml_find_first(scielo, "./body//xref[@ref-type='fn']"), "rid"), "fn1")
+  expect_identical(xml2::xml_attr(xml2::xml_find_first(translation, "./body//xref[@ref-type='fn']"), "rid"), "en-fn1")
   refs <- xml2::xml_attr(xml2::xml_find_all(translation, ".//xref[@ref-type='bibr']"), "rid")
   ids <- xml2::xml_attr(xml2::xml_find_all(scielo, "./back//ref"), "id")
   expect_gt(length(refs), 0L)
