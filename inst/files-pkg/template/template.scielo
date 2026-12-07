@@ -411,7 +411,7 @@ $it.abstract$
 </abstract>
 $endif$
 $if(it.keyword)$
-<kwd-group kwd-group-type="author">
+<kwd-group kwd-group-type="author" xml:lang="$it.lang$">
 <title>$it.keyword_title$</title>
 $for(it.keyword)$
 <kwd>$it$</kwd>

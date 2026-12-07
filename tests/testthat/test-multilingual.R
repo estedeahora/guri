@@ -424,6 +424,7 @@ test_that("guri_outputs generates bilingual example in both language directions 
                                    ./front//trans-abstract[@xml:lang='en'] |
                                    ./front//kwd-group[@xml:lang='en']"), 0L)
   expect_length(xml2::xml_find_all(translation, "./front-stub/kwd-group/kwd"), 3L)
+  expect_identical(xml2::xml_attr(xml2::xml_find_first(translation, "./front-stub/kwd-group"), "lang"), "en")
   expect_identical(xml2::xml_attr(xml2::xml_find_all(scielo, "./back/fn-group/fn"), "id"), "fn1")
   expect_identical(xml2::xml_attr(xml2::xml_find_all(translation, "./back/fn-group/fn"), "id"), "en-fn1")
   expect_identical(xml2::xml_attr(xml2::xml_find_first(scielo, "./body//xref[@ref-type='fn']"), "rid"), "fn1")

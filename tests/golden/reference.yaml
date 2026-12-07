@@ -1,10 +1,9 @@
 schema: 1
 approved: yes
-approved_at: 2026-12-07T17:41:20-0300
+approved_at: 2026-12-07T18:01:25-0300
 reviewer: ARQ/PM, por indicación del mantenedor
-reason: 'SciELO multilingüe: evitar <kwd-group> duplicado en <front>, soportar it.heading
-  en <sub-article> y separar/renumerar <fn-group> por <sub-article>.'
-run: 20261207-174030-668477602921
+reason: 'SciELO SPS 1.9: declarar xml:lang en <kwd-group> dentro de <sub-article>/<front-stub>.'
+run: 20261207-180055-4c74296d7c3a
 toolchain:
   r: R version 4.6.1 (2026-06-24 ucrt)
   pandoc: '3.5'
@@ -101,7 +100,7 @@ code:
   inst/files-pkg/template/template.html: d582c8d02721a09c1ec5c31e6c5d6b03
   inst/files-pkg/template/template.jats_publishing: a6a4aa9e14f4402ea2e22c9cd308fddb
   inst/files-pkg/template/template.latex: 9ff9e9debbc924853967fe63298d90b2
-  inst/files-pkg/template/template.scielo: 518eefcf112c096427d29caa36eeb36e
+  inst/files-pkg/template/template.scielo: a82c424c617be24bab54b2415eb33ae1
   R/guri-package.R: 81aaf05e5e0483d4919f42e2d4b73ddb
   R/guri_appendix.R: 2846a6fed01f00306bce6014ef6d5f37
   R/guri_article.R: 8a0fe7d3858e32da36f6a2a04bc0aa0c
@@ -147,4 +146,4 @@ files:
   vol10num1/art301_free-kick/art301_EN.html: 18d718b90958f8d40dda45fa895a9c68
   vol10num1/art301_free-kick/art301_EN.md: cec8befbf7a7730234b02089da2cc07e
   vol10num1/art301_free-kick/art301_EN.tex: fcd7af548cd65e0a0ab0b82ab1fee1cb
-  vol10num1/art301_free-kick/art301_scielo.xml: 941d64cf8334d050d8b69e0823db7903
+  vol10num1/art301_free-kick/art301_scielo.xml: 398f6700a9a03a6f8b3ca5eca2cff38a
