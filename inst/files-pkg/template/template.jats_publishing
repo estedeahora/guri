@@ -405,4 +405,37 @@ $if(app)$
 $endfor$</app-group>
 $endif$
 </back>
+$if(metadata_lang)$
+$for(metadata_lang)$
+$if(it.body)$
+<sub-article article-type="translation" id="s-$it.lang$" xml:lang="$it.lang$">
+<front-stub>
+<title-group>
+<article-title>$it.title$</article-title>
+$if(it.subtitle)$
+<subtitle>$it.subtitle$</subtitle>
+$endif$
+</title-group>
+$if(it.abstract)$
+<abstract>
+<title>$it.abstract_title$</title>
+$it.abstract$
+</abstract>
+$endif$
+$if(it.keyword)$
+<kwd-group kwd-group-type="author">
+<title>$it.keyword_title$</title>
+$for(it.keyword)$
+<kwd>$it$</kwd>
+$endfor$
+</kwd-group>
+$endif$
+</front-stub>
+<body>
+$it.body$
+</body>
+</sub-article>
+$endif$
+$endfor$
+$endif$
 </article>

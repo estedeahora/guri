@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <doi_batch xmlns="http://www.crossref.org/schema/5.3.0" version="5.3.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:jats="http://www.ncbi.nlm.nih.gov/JATS1" xmlns:ai="http://www.crossref.org/AccessIndicators.xsd" xmlns:fr="http://www.crossref.org/fundref.xsd" xsi:schemaLocation="http://www.crossref.org/schema/5.3.0 https://www.crossref.org/schemas/crossref5.3.0.xsd" xmlns:mml="http://www.w3.org/1998/Math/MathML">
 <head>
-<doi_batch_id>~!guri__1795119847</doi_batch_id>
-<timestamp>1795119847</timestamp>
+<doi_batch_id>~!guri__1796666085</doi_batch_id>
+<timestamp>1796666085</timestamp>
 <depositor>
 <depositor_name>Joe Depositor</depositor_name>
 <email_address>joe@depositor.com</email_address>
@@ -52,6 +52,9 @@
 <ORCID authenticated="true">https://orcid.org/0000-0001-2345-6789</ORCID>
 </person_name>
 </contributors>
+<jats:abstract>
+<jats:p xml:lang="en">This article analyzes the biomechanical, physical, and psychological factors involved in executing free kicks in football, drawing on specialized scientific literature.</jats:p>
+</jats:abstract>
 <publication_date media_type="online">
 <year>2023</year>
 </publication_date>
@@ -64,7 +67,7 @@
 </ai:program>
 <doi_data>
 <doi>10.1234/guri.v10i1_a301</doi>
-<timestamp>1795119847</timestamp>
+<timestamp>1796666085</timestamp>
 <resource content_version="vor">https://publicaciones.uba.ar/index.php/guri/article/view/725</resource>
 <collection property="crawler-based">
 <item crawler="iParadigms">
@@ -91,6 +94,28 @@
 </collection>
 </doi_data>
 <citation_list>
+<citation key="ref=90001">
+<journal_title>Journal of Sports Biomechanics</journal_title>
+<author>Garc&#xED;a</author>
+<volume>14</volume>
+<issue>2</issue>
+<first_page>38</first_page>
+<cYear>2019</cYear>
+<article_title>Biomechanics of free-kick execution in football</article_title>
+<volume_title>Journal of Sports Biomechanics</volume_title>
+<unstructured_citation>Garc&#xED;a, Carlos, Ana P&#xE9;rez, y Mart&#xED;n D&#xED;az. 2019. &#xAB;Biomechanics of free-kick execution in football&#xBB;. Journal of Sports Biomechanics 14 (2): 38-52.</unstructured_citation>
+</citation>
+<citation key="ref=90002">
+<journal_title>Journal of Sports Science and Technology</journal_title>
+<author>Smith</author>
+<volume>9</volume>
+<issue>1</issue>
+<first_page>15</first_page>
+<cYear>2021</cYear>
+<article_title>Pitch surface effects on ball trajectory during free kicks</article_title>
+<volume_title>Journal of Sports Science and Technology</volume_title>
+<unstructured_citation>Smith, John, y Emily Johnson. 2021. &#xAB;Pitch surface effects on ball trajectory during free kicks&#xBB;. Journal of Sports Science and Technology 9 (1): 15-29.</unstructured_citation>
+</citation>
 </citation_list>
 </journal_article>
 </journal>

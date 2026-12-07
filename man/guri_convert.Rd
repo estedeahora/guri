@@ -4,7 +4,7 @@
 \alias{guri_convert}
 \title{Converts the corrected manuscript between the formats required by \code{~!guri_}.}
 \usage{
-guri_convert(art_path, art_id, output, verbose = TRUE)
+guri_convert(art_path, art_id, output, verbose = TRUE, lang = NULL)
 }
 \arguments{
 \item{art_path}{A string with the path to the article folder.}
@@ -15,6 +15,9 @@ guri_convert(art_path, art_id, output, verbose = TRUE)
 
 \item{verbose}{Logical. Specifies whether to display verbose output (default
 \code{TRUE}).}
+
+\item{lang}{Optional uppercase ISO 639-1 code (e.g. \code{"ES"}) for a translated
+version (\code{NULL} or \code{NA} for the main version).}
 }
 \value{
 Invisible TRUE

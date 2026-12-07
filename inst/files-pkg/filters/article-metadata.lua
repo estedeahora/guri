@@ -43,7 +43,7 @@ function Meta(m)
         m.subtitle = m.metadata.subtitle
     end
 
-    if stringify(m.title_word) ~= stringify(m.metadata.title) then
+    if m.title_word and stringify(m.title_word) ~= stringify(m.metadata.title) then
         warn("WARNING: Title does not match in docx and yaml file.\n")
 
         io.write('* Title in Word:', '"' .. stringify(m.title_word) .. "'\n") 

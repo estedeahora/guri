@@ -7,6 +7,7 @@
 #' @param output Format to generate: `md`, `jats`, `html`, `tex`,
 #'   `crossref`, `AST` or `scielo`.
 #' @param message Progress message for the conversion.
+#' @param lang Optional uppercase ISO 639-1 code passed to [guri_convert()].
 #'
 #' @details
 #' `guri_compile_pdf()` compiles the article's TeX file with LuaLaTeX.
@@ -22,10 +23,16 @@
 #'   functions return invisible `TRUE` on success. `guri_to_crossref()`
 #'   returns invisible `FALSE` when the article has no DOI.
 
-guri_to_format <- function(art_path, art_id, output, message, verbose = TRUE){
+guri_to_format <- function(art_path, art_id, output, message, verbose = TRUE,
+                           lang = NULL){
+  if (!is.null(lang) && !is.na(lang)) {
+    message <- stringr::str_replace(message, " \\(", paste0(" [", lang, "] ("))
+  }
+
   cli_process_start(col_yellow(message))
   guri_convert(art_path = art_path, art_id = art_id,
-               output = output, verbose = verbose)
+               output = output, verbose = verbose,
+               lang = lang)
   cli_process_done(msg_done = col_grey(message))
 
   invisible(TRUE)
@@ -33,14 +40,46 @@ guri_to_format <- function(art_path, art_id, output, message, verbose = TRUE){
 
 #' @rdname guri_to_format
 
+guri_to_md <- function(art_path, art_id, verbose = TRUE){
+  translations <- .guri_list_translations(art_path, art_id)
+
+  purrr::walk(translations, \(lang) {
+    guri_to_format(
+      art_path = art_path,
+      art_id = paste0(art_id, "_", lang),
+      output = "md_lang",
+      message = "Creating translation markdown (docx -> md).",
+      verbose = verbose,
+      lang = lang
+    )
+  })
+
+  guri_to_format(
+    art_path = art_path,
+    art_id = art_id,
+    output = "md",
+    message = "Creating markdown file (docx -> md).",
+    verbose = verbose
+  )
+}
+
+#' @rdname guri_to_format
+
 guri_compile_pdf <- function(art_path, art_id){
+  langs <- c(NA_character_, .guri_list_translations(art_path, art_id))
 
   proj_dir <- setwd(fs::path_wd(art_path))
   on.exit(setwd(proj_dir), add = TRUE)
 
-  cli_process_start(col_yellow("Compiling pdf file (tex -> pdf)."))
-  tinytex::lualatex(fs::path(art_id, ext = "tex"))
-  cli_process_done(msg_done = col_grey("Compiling pdf file (tex -> pdf)."))
+  purrr::walk(langs, \(lang) {
+    doc_id <- if (is.na(lang)) art_id else paste0(art_id, "_", lang)
+    tag <- if (is.na(lang)) "" else paste0(" [", lang, "]")
+    msg <- paste0("Compiling pdf file", tag, " (tex -> pdf).")
+
+    cli_process_start(col_yellow(msg))
+    tinytex::lualatex(fs::path(doc_id, ext = "tex"))
+    cli_process_done(msg_done = col_grey(msg))
+  })
 
   invisible(TRUE)
 }

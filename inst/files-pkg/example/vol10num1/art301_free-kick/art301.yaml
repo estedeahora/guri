@@ -40,12 +40,14 @@ metadata:
 #   'keyword_title' (es un campo obligatorio si lang no es es/en/pt, si es uno de estos lenguajes es optativo y modifica comportamiento predeterminado)
 metadata_lang:
   - lang: en                # Using ISO 639-1 Code. See: https://www.loc.gov/standards/iso639-2/php/English_list.php
-    title: Free Kicks in Football. A Scientific Analysis
-    # abstract: |
-    #   colocar abstract en segundo idioma
-    # keyword: 
-    #   - kw1
-    #   - kw2
+    title: Free Kicks in Football
+    subtitle: A Scientific Analysis
+    abstract: |
+      This article analyzes the biomechanical, physical, and psychological factors involved in executing free kicks in football, drawing on specialized scientific literature.
+    keyword:
+      - Football
+      - Free kicks
+      - Biomechanics
 
 # Autores (un bloque por autor)
 # -----------------------------

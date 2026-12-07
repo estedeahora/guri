@@ -161,7 +161,10 @@ golden_collect <- function(journal, articles, target, jats_schema = NULL) {
     id <- sub("_.*", "", article)
     path <- file.path(journal, "vol10num1", article)
     appendices <- list.files(path, pattern = paste0("^", id, "_app[0-9]+\\.docx$"))
+    trans_files <- list.files(path, pattern = paste0("^", id, "_[A-Z]{2}\\.docx$"))
+    trans_ids <- sub("\\.docx$", "", trans_files)
     names <- c(paste0(id, c(".md", ".tex", ".html", ".xml", "_scielo.xml", "_AST.native")),
+               as.vector(outer(trans_ids, c(".md", ".tex", ".html"), paste0)),
                sub("\\.docx$", ".md", appendices))
     md <- file.path(path, "_temp", paste0(id, ".md"))
     if (file.exists(md) && !is.null(rmarkdown::yaml_front_matter(md)$article$doi))
@@ -288,8 +291,12 @@ golden_run <- function(root = getwd(), pandoc_dir = Sys.getenv("GURI_TEST_PANDOC
     if (length(success) != length(input$articles) || !all(success) ||
         !setequal(names(success), input$articles))
       stop("guri_outputs no completó todos los artículos; revisar generation.log.")
-    pdfs <- file.path("vol10num1", input$articles, "_output",
-                      paste0(sub("_.*", "", input$articles), ".pdf"))
+    pdfs <- unlist(lapply(input$articles, function(article) {
+      id <- sub("_.*", "", article)
+      trans <- sub("\\.docx$", "", list.files(file.path(journal, "vol10num1", article),
+                                              pattern = paste0("^", id, "_[A-Z]{2}\\.docx$")))
+      file.path("vol10num1", article, "_output", paste0(c(id, trans), ".pdf"))
+    }), use.names = FALSE)
     pdf_paths <- file.path(journal, pdfs)
     if (pdf) {
       if (any(!file.exists(pdf_paths)) || any(file.size(pdf_paths) == 0))

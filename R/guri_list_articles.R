@@ -23,10 +23,12 @@ guri_list_articles <- function(path_issue, art_id = "all"){
              "(example: art301_my-article).")
   }
 
-  art <- dplyr::tibble(path = fs::dir_ls(path_issue, type = "directory") |> fs::path_abs(),
-                       dir = fs::path_file(path),
-                       id = stringr::str_extract(dir, "^art[0-9]{3}")) |>
-    dplyr::filter(!is.na(id))
+  paths <- fs::dir_ls(path_issue, type = "directory") |> fs::path_abs()
+  dirs <- fs::path_file(paths)
+  art <- dplyr::tibble(path = paths,
+                       dir = dirs,
+                       id = stringr::str_extract(dirs, "^art[0-9]{3}"))
+  art <- art[!is.na(art$id), , drop = FALSE]
 
   if(!identical(art_id, "all")) {
 

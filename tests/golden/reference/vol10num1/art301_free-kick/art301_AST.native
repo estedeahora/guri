@@ -78,6 +78,25 @@
     , Str "del"
     , Space
     , Str "juego."
+    , Note
+        [ Para
+            [ Str "Nota"
+            , Space
+            , Str "ilustrativa"
+            , Space
+            , Str "incluida"
+            , Space
+            , Str "en"
+            , Space
+            , Str "la"
+            , Space
+            , Str "versi\243n"
+            , Space
+            , Str "en"
+            , Space
+            , Str "espa\241ol."
+            ]
+        ]
     , Space
     , Str "La"
     , Space
@@ -286,29 +305,17 @@
     , Space
     , Str "Seg\250n"
     , Space
-    , Str "el"
+    , Str "la"
     , Space
-    , Str "trabajo"
+    , Str "literatura"
     , Space
-    , Str "de"
-    , Space
-    , Str "Garc\237a"
-    , Space
-    , Str "et"
-    , Space
-    , Str "al.\160(2019)"
+    , Str "especializada"
     , Space
     , Str "en"
     , Space
-    , Str "la"
+    , Str "biomec\225nica"
     , Space
-    , Str "\"Revista"
-    , Space
-    , Str "de"
-    , Space
-    , Str "Biomec\225nica"
-    , Space
-    , Str "Deportiva\","
+    , Str "deportiva,"
     , Space
     , Str "la"
     , Space
@@ -655,13 +662,36 @@
           , Space
           , Str "tiro"
           , Space
-          , Str "(Garc\237a"
-          , Space
-          , Str "et"
-          , Space
-          , Str "al.,"
-          , Space
-          , Str "2019)."
+          , Cite
+              [ Citation
+                  { citationId = "90001"
+                  , citationPrefix = []
+                  , citationSuffix =
+                      [ Str "," , Space , Str "p.\160\&42" ]
+                  , citationMode = NormalCitation
+                  , citationNoteNum = 5
+                  , citationHash = 0
+                  }
+              ]
+              [ Str "("
+              , Link
+                  ( "" , [] , [] )
+                  [ Str "Garc\237a,"
+                  , Space
+                  , Str "P\233rez,"
+                  , Space
+                  , Str "y"
+                  , Space
+                  , Str "D\237az"
+                  , Space
+                  , Str "2019,"
+                  , Space
+                  , Str "42"
+                  ]
+                  ( "#ref-90001" , "" )
+              , Str ")"
+              ]
+          , Str "."
           ]
       ]
     , [ Para
@@ -815,29 +845,50 @@
     , Space
     , Str "la"
     , Space
-    , Str "\"Revista"
+    , Quoted
+        DoubleQuote
+        [ Str "Revista"
+        , Space
+        , Str "de"
+        , Space
+        , Str "Ciencias"
+        , Space
+        , Str "del"
+        , Space
+        , Str "Deporte"
+        , Space
+        , Str "y"
+        , Space
+        , Str "la"
+        , Space
+        , Str "Tecnolog\237a"
+        ]
     , Space
-    , Str "de"
-    , Space
-    , Str "Ciencias"
-    , Space
-    , Str "del"
-    , Space
-    , Str "Deporte"
-    , Space
-    , Str "y"
-    , Space
-    , Str "la"
-    , Space
-    , Str "Tecnolog\237a\""
-    , Space
-    , Str "(Smith"
-    , Space
-    , Str "y"
-    , Space
-    , Str "Johnson,"
-    , Space
-    , Str "2021),"
+    , Cite
+        [ Citation
+            { citationId = "90002"
+            , citationPrefix = []
+            , citationSuffix = []
+            , citationMode = NormalCitation
+            , citationNoteNum = 6
+            , citationHash = 0
+            }
+        ]
+        [ Str "("
+        , Link
+            ( "" , [] , [] )
+            [ Str "Smith"
+            , Space
+            , Str "y"
+            , Space
+            , Str "Johnson"
+            , Space
+            , Str "2021"
+            ]
+            ( "#ref-90002" , "" )
+        , Str ")"
+        ]
+    , Str ","
     , Space
     , Str "se"
     , Space
@@ -949,111 +1000,6 @@
     , Str "puede"
     , Space
     , Str "variar."
-    , Space
-    , Str "Investigaciones"
-    , Space
-    , Str "recientes,"
-    , Space
-    , Str "como"
-    , Space
-    , Str "el"
-    , Space
-    , Str "estudio"
-    , Space
-    , Str "de"
-    , Space
-    , Str "Smith"
-    , Space
-    , Str "y"
-    , Space
-    , Str "Johnson"
-    , Space
-    , Str "(2021)"
-    , Space
-    , Str "en"
-    , Space
-    , Str "la"
-    , Space
-    , Str "\"Revista"
-    , Space
-    , Str "de"
-    , Space
-    , Str "Ciencias"
-    , Space
-    , Str "del"
-    , Space
-    , Str "Deporte"
-    , Space
-    , Str "y"
-    , Space
-    , Str "la"
-    , Space
-    , Str "Tecnolog\237a\","
-    , Space
-    , Str "han"
-    , Space
-    , Str "examinado"
-    , Space
-    , Str "c\243mo"
-    , Space
-    , Str "la"
-    , Space
-    , Str "superficie"
-    , Space
-    , Str "del"
-    , Space
-    , Str "campo"
-    , Space
-    , Str "afecta"
-    , Space
-    , Str "la"
-    , Space
-    , Str "ejecuci\243n"
-    , Space
-    , Str "de"
-    , Space
-    , Str "tiros"
-    , Space
-    , Str "libres."
-    ]
-, Para
-    [ Str "La"
-    , Space
-    , Str "superficie"
-    , Space
-    , Str "del"
-    , Space
-    , Str "campo"
-    , Space
-    , Str "puede"
-    , Space
-    , Str "influir"
-    , Space
-    , Str "en"
-    , Space
-    , Str "la"
-    , Space
-    , Str "distancia"
-    , Space
-    , Str "y"
-    , Space
-    , Str "la"
-    , Space
-    , Str "curvatura"
-    , Space
-    , Str "de"
-    , Space
-    , Str "la"
-    , Space
-    , Str "pelota"
-    , Space
-    , Str "durante"
-    , Space
-    , Str "un"
-    , Space
-    , Str "tiro"
-    , Space
-    , Str "libre."
     , Space
     , Str "Superficies"
     , Space
@@ -1192,45 +1138,7 @@
     , Space
     , Str "cient\237fica."
     , Space
-    , Str "En"
-    , Space
-    , Str "un"
-    , Space
-    , Str "art\237culo"
-    , Space
-    , Str "de"
-    , Space
-    , Str "revisi\243n"
-    , Space
-    , Str "de"
-    , Space
-    , Str "la"
-    , Space
-    , Str "\"Revista"
-    , Space
-    , Str "de"
-    , Space
-    , Str "Entrenamiento"
-    , Space
-    , Str "Deportivo"
-    , Space
-    , Str "Avanzado\""
-    , Space
-    , Str "(Mart\237nez,"
-    , Space
-    , Str "2018),"
-    , Space
-    , Str "se"
-    , Space
-    , Str "destac\243"
-    , Space
-    , Str "la"
-    , Space
-    , Str "importancia"
-    , Space
-    , Str "de"
-    , Space
-    , Str "la"
+    , Str "La"
     , Space
     , Str "pr\225ctica"
     , Space
@@ -1242,213 +1150,11 @@
     , Space
     , Str "retroalimentaci\243n"
     , Space
-    , Str "para"
+    , Str "estructurada"
     , Space
-    , Str "mejorar"
+    , Str "son"
     , Space
-    , Str "la"
-    , Space
-    , Str "precisi\243n"
-    , Space
-    , Str "y"
-    , Space
-    , Str "la"
-    , Space
-    , Str "potencia"
-    , Space
-    , Str "de"
-    , Space
-    , Str "los"
-    , Space
-    , Str "tiros"
-    , Space
-    , Str "libres."
-    , Space
-    , Str "Adem\225s,"
-    , Space
-    , Str "se"
-    , Space
-    , Str "sugiere"
-    , Space
-    , Str "que"
-    , Space
-    , Str "el"
-    , Space
-    , Str "entrenamiento"
-    , Space
-    , Str "de"
-    , Space
-    , Str "la"
-    , Space
-    , Str "concentraci\243n"
-    , Space
-    , Str "mental"
-    , Space
-    , Str "puede"
-    , Space
-    , Str "aumentar"
-    , Space
-    , Str "la"
-    , Space
-    , Str "efectividad"
-    , Space
-    , Str "de"
-    , Space
-    , Str "los"
-    , Space
-    , Str "tiros"
-    , Space
-    , Str "libres,"
-    , Space
-    , Str "como"
-    , Space
-    , Str "se"
-    , Space
-    , Str "menciona"
-    , Space
-    , Str "en"
-    , Space
-    , Str "el"
-    , Space
-    , Str "estudio"
-    , Space
-    , Str "de"
-    , Space
-    , Str "L\243pez"
-    , Space
-    , Str "et"
-    , Space
-    , Str "al.\160(2020)"
-    , Space
-    , Str "en"
-    , Space
-    , Str "la"
-    , Space
-    , Str "\"Revista"
-    , Space
-    , Str "de"
-    , Space
-    , Str "Psicolog\237a"
-    , Space
-    , Str "del"
-    , Space
-    , Str "Deporte\"."
-    ]
-, Para
-    [ Str "El"
-    , Space
-    , Str "entrenamiento"
-    , Space
-    , Str "espec\237fico"
-    , Space
-    , Str "para"
-    , Space
-    , Str "tiros"
-    , Space
-    , Str "libres"
-    , Space
-    , Str "es"
-    , Space
-    , Str "una"
-    , Space
-    , Str "parte"
-    , Space
-    , Str "esencial"
-    , Space
-    , Str "del"
-    , Space
-    , Str "desarrollo"
-    , Space
-    , Str "de"
-    , Space
-    , Str "las"
-    , Space
-    , Str "habilidades"
-    , Space
-    , Str "de"
-    , Space
-    , Str "un"
-    , Space
-    , Str "jugador."
-    , Space
-    , Str "Como"
-    , Space
-    , Str "se"
-    , Space
-    , Str "destaca"
-    , Space
-    , Str "en"
-    , Space
-    , Str "el"
-    , Space
-    , Str "art\237culo"
-    , Space
-    , Str "de"
-    , Space
-    , Str "revisi\243n"
-    , Space
-    , Str "de"
-    , Space
-    , Str "Mart\237nez"
-    , Space
-    , Str "(2018)"
-    , Space
-    , Str "en"
-    , Space
-    , Str "la"
-    , Space
-    , Str "\"Revista"
-    , Space
-    , Str "de"
-    , Space
-    , Str "Entrenamiento"
-    , Space
-    , Str "Deportivo"
-    , Space
-    , Str "Avanzado\","
-    , Space
-    , Str "el"
-    , Space
-    , Str "entrenamiento"
-    , Space
-    , Str "de"
-    , Space
-    , Str "tiros"
-    , Space
-    , Str "libres"
-    , Space
-    , Str "debe"
-    , Space
-    , Str "ser"
-    , Space
-    , Str "meticuloso"
-    , Space
-    , Str "y"
-    , Space
-    , Str "enfocado"
-    , Space
-    , Str "en"
-    , Space
-    , Str "aspectos"
-    , Space
-    , Str "espec\237ficos."
-    ]
-, Para
-    [ Str "Se"
-    , Space
-    , Str "recomienda"
-    , Space
-    , Str "la"
-    , Space
-    , Str "pr\225ctica"
-    , Space
-    , Str "constante"
-    , Space
-    , Str "y"
-    , Space
-    , Str "la"
-    , Space
-    , Str "retroalimentaci\243n"
+    , Str "fundamentales"
     , Space
     , Str "para"
     , Space
@@ -1486,63 +1192,25 @@
     , Space
     , Str "mental"
     , Space
-    , Str "es"
+    , Str "contribuye"
     , Space
-    , Str "una"
+    , Str "a"
     , Space
-    , Str "estrategia"
-    , Space
-    , Str "importante"
-    , Space
-    , Str "para"
-    , Space
-    , Str "aumentar"
+    , Str "incrementar"
     , Space
     , Str "la"
     , Space
     , Str "efectividad"
     , Space
-    , Str "de"
-    , Space
-    , Str "los"
-    , Space
-    , Str "tiros"
-    , Space
-    , Str "libres,"
-    , Space
-    , Str "como"
-    , Space
-    , Str "se"
-    , Space
-    , Str "menciona"
-    , Space
     , Str "en"
     , Space
-    , Str "el"
+    , Str "situaciones"
     , Space
-    , Str "estudio"
-    , Space
-    , Str "de"
-    , Space
-    , Str "L\243pez"
-    , Space
-    , Str "et"
-    , Space
-    , Str "al.\160(2020)"
-    , Space
-    , Str "en"
-    , Space
-    , Str "la"
-    , Space
-    , Str "\"Revista"
+    , Str "reales"
     , Space
     , Str "de"
     , Space
-    , Str "Psicolog\237a"
-    , Space
-    , Str "del"
-    , Space
-    , Str "Deporte\"."
+    , Str "partido."
     ]
 , Header
     1
@@ -1589,193 +1257,7 @@
     , Space
     , Str "psicol\243gica."
     , Space
-    , Str "En"
-    , Space
-    , Str "el"
-    , Space
-    , Str "art\237culo"
-    , Space
-    , Str "de"
-    , Space
-    , Str "la"
-    , Space
-    , Str "\"Revista"
-    , Space
-    , Str "de"
-    , Space
-    , Str "Psicolog\237a"
-    , Space
-    , Str "del"
-    , Space
-    , Str "Rendimiento"
-    , Space
-    , Str "Deportivo\""
-    , Space
-    , Str "de"
-    , Space
-    , Str "Rodr\237guez"
-    , Space
-    , Str "(2017),"
-    , Space
-    , Str "se"
-    , Space
-    , Str "exploran"
-    , Space
-    , Str "las"
-    , Space
-    , Str "estrategias"
-    , Space
-    , Str "mentales"
-    , Space
-    , Str "utilizadas"
-    , Space
-    , Str "por"
-    , Space
-    , Str "los"
-    , Space
-    , Str "jugadores"
-    , Space
-    , Str "para"
-    , Space
-    , Str "mantener"
-    , Space
-    , Str "la"
-    , Space
-    , Str "concentraci\243n"
-    , Space
-    , Str "y"
-    , Space
-    , Str "la"
-    , Space
-    , Str "calma"
-    , Space
-    , Str "durante"
-    , Space
-    , Str "un"
-    , Space
-    , Str "tiro"
-    , Space
-    , Str "libre"
-    , Space
-    , Str "importante."
-    ]
-, Para
-    [ Str "Los"
-    , Space
-    , Str "factores"
-    , Space
-    , Str "psicol\243gicos"
-    , Space
-    , Str "desempe\241an"
-    , Space
-    , Str "un"
-    , Space
-    , Str "papel"
-    , Space
-    , Str "crucial"
-    , Space
-    , Str "en"
-    , Space
-    , Str "la"
-    , Space
-    , Str "ejecuci\243n"
-    , Space
-    , Str "de"
-    , Space
-    , Str "tiros"
-    , Space
-    , Str "libres,"
-    , Space
-    , Str "especialmente"
-    , Space
-    , Str "en"
-    , Space
-    , Str "situaciones"
-    , Space
-    , Str "de"
-    , Space
-    , Str "alta"
-    , Space
-    , Str "presi\243n"
-    , Space
-    , Str "durante"
-    , Space
-    , Str "un"
-    , Space
-    , Str "partido."
-    , Space
-    , Str "En"
-    , Space
-    , Str "el"
-    , Space
-    , Str "art\237culo"
-    , Space
-    , Str "de"
-    , Space
-    , Str "la"
-    , Space
-    , Str "\"Revista"
-    , Space
-    , Str "de"
-    , Space
-    , Str "Psicolog\237a"
-    , Space
-    , Str "del"
-    , Space
-    , Str "Rendimiento"
-    , Space
-    , Str "Deportivo\""
-    , Space
-    , Str "de"
-    , Space
-    , Str "Rodr\237guez"
-    , Space
-    , Str "(2017),"
-    , Space
-    , Str "se"
-    , Space
-    , Str "exploran"
-    , Space
-    , Str "las"
-    , Space
-    , Str "estrategias"
-    , Space
-    , Str "mentales"
-    , Space
-    , Str "utilizadas"
-    , Space
-    , Str "por"
-    , Space
-    , Str "los"
-    , Space
-    , Str "jugadores"
-    , Space
-    , Str "para"
-    , Space
-    , Str "mantener"
-    , Space
-    , Str "la"
-    , Space
-    , Str "concentraci\243n"
-    , Space
-    , Str "y"
-    , Space
-    , Str "la"
-    , Space
-    , Str "calma"
-    , Space
-    , Str "durante"
-    , Space
-    , Str "un"
-    , Space
-    , Str "tiro"
-    , Space
-    , Str "libre"
-    , Space
-    , Str "importante."
-    ]
-, Para
-    [ Str "Los"
+    , Str "Los"
     , Space
     , Str "aspectos"
     , Space
@@ -2016,197 +1498,6 @@
     , Space
     , Str "mundo."
     ]
-, Para
-    [ Str "En"
-    , Space
-    , Str "resumen,"
-    , Space
-    , Str "la"
-    , Space
-    , Str "ejecuci\243n"
-    , Space
-    , Str "de"
-    , Space
-    , Str "tiros"
-    , Space
-    , Str "libres"
-    , Space
-    , Str "en"
-    , Space
-    , Str "f\250tbol"
-    , Space
-    , Str "es"
-    , Space
-    , Str "una"
-    , Space
-    , Str "habilidad"
-    , Space
-    , Str "compleja"
-    , Space
-    , Str "que"
-    , Space
-    , Str "involucra"
-    , Space
-    , Str "aspectos"
-    , Space
-    , Str "biomec\225nicos,"
-    , Space
-    , Str "f\237sicos"
-    , Space
-    , Str "y"
-    , Space
-    , Str "psicol\243gicos."
-    , Space
-    , Str "La"
-    , Space
-    , Str "investigaci\243n"
-    , Space
-    , Str "cient\237fica"
-    , Space
-    , Str "en"
-    , Space
-    , Str "este"
-    , Space
-    , Str "campo"
-    , Space
-    , Str "ha"
-    , Space
-    , Str "proporcionado"
-    , Space
-    , Str "conocimientos"
-    , Space
-    , Str "valiosos"
-    , Space
-    , Str "sobre"
-    , Space
-    , Str "la"
-    , Space
-    , Str "mec\225nica,"
-    , Space
-    , Str "la"
-    , Space
-    , Str "influencia"
-    , Space
-    , Str "de"
-    , Space
-    , Str "la"
-    , Space
-    , Str "superficie"
-    , Space
-    , Str "del"
-    , Space
-    , Str "campo,"
-    , Space
-    , Str "el"
-    , Space
-    , Str "entrenamiento"
-    , Space
-    , Str "espec\237fico"
-    , Space
-    , Str "y"
-    , Space
-    , Str "los"
-    , Space
-    , Str "factores"
-    , Space
-    , Str "psicol\243gicos"
-    , Space
-    , Str "que"
-    , Space
-    , Str "influyen"
-    , Space
-    , Str "en"
-    , Space
-    , Str "la"
-    , Space
-    , Str "precisi\243n"
-    , Space
-    , Str "y"
-    , Space
-    , Str "efectividad"
-    , Space
-    , Str "de"
-    , Space
-    , Str "los"
-    , Space
-    , Str "tiros"
-    , Space
-    , Str "libres."
-    , Space
-    , Str "Estos"
-    , Space
-    , Str "estudios"
-    , Space
-    , Str "han"
-    , Space
-    , Str "contribuido"
-    , Space
-    , Str "significativamente"
-    , Space
-    , Str "al"
-    , Space
-    , Str "desarrollo"
-    , Space
-    , Str "y"
-    , Space
-    , Str "la"
-    , Space
-    , Str "mejora"
-    , Space
-    , Str "de"
-    , Space
-    , Str "las"
-    , Space
-    , Str "habilidades"
-    , Space
-    , Str "de"
-    , Space
-    , Str "ejecuci\243n"
-    , Space
-    , Str "de"
-    , Space
-    , Str "tiros"
-    , Space
-    , Str "libres"
-    , Space
-    , Str "en"
-    , Space
-    , Str "el"
-    , Space
-    , Str "f\250tbol"
-    , Space
-    , Str "y"
-    , Space
-    , Str "contin\250an"
-    , Space
-    , Str "siendo"
-    , Space
-    , Str "una"
-    , Space
-    , Str "fuente"
-    , Space
-    , Str "importante"
-    , Space
-    , Str "de"
-    , Space
-    , Str "informaci\243n"
-    , Space
-    , Str "para"
-    , Space
-    , Str "entrenadores"
-    , Space
-    , Str "y"
-    , Space
-    , Str "jugadores"
-    , Space
-    , Str "en"
-    , Space
-    , Str "todo"
-    , Space
-    , Str "el"
-    , Space
-    , Str "mundo."
-    ]
 , Div
     ( "Credit" , [ "Paratext" ] , [] )
     [ Para
@@ -2335,6 +1626,130 @@
         , Str "inteligencia"
         , Space
         , Str "artificial."
+        ]
+    ]
+, Header
+    1
+    ( "referencias-bibliogr\225ficas" , [] , [] )
+    [ Str "Referencias" , Space , Str "bibliogr\225ficas" ]
+, Div
+    ( "refs"
+    , [ "references" , "csl-bib-body" , "hanging-indent" ]
+    , [ ( "entry-spacing" , "0" ) ]
+    )
+    [ Div
+        ( "ref-90001" , [ "csl-entry" ] , [] )
+        [ Para
+            [ Str "Garc\237a,"
+            , Space
+            , Str "Carlos,"
+            , Space
+            , Str "Ana"
+            , Space
+            , Str "P\233rez,"
+            , Space
+            , Str "y"
+            , Space
+            , Str "Mart\237n"
+            , Space
+            , Str "D\237az."
+            , Space
+            , Str "2019."
+            , Space
+            , Span
+                ( "" , [] , [] )
+                [ Str "\171"
+                , Str "Biomechanics"
+                , Space
+                , Str "of"
+                , Space
+                , Str "free-kick"
+                , Space
+                , Str "execution"
+                , Space
+                , Str "in"
+                , Space
+                , Str "football"
+                , Str "\187"
+                ]
+            , Str "."
+            , Space
+            , Emph
+                [ Str "Journal"
+                , Space
+                , Str "of"
+                , Space
+                , Str "Sports"
+                , Space
+                , Str "Biomechanics"
+                ]
+            , Space
+            , Str "14"
+            , Space
+            , Str "(2):"
+            , Space
+            , Str "38-52."
+            ]
+        ]
+    , Div
+        ( "ref-90002" , [ "csl-entry" ] , [] )
+        [ Para
+            [ Str "Smith,"
+            , Space
+            , Str "John,"
+            , Space
+            , Str "y"
+            , Space
+            , Str "Emily"
+            , Space
+            , Str "Johnson."
+            , Space
+            , Str "2021."
+            , Space
+            , Span
+                ( "" , [] , [] )
+                [ Str "\171"
+                , Str "Pitch"
+                , Space
+                , Str "surface"
+                , Space
+                , Str "effects"
+                , Space
+                , Str "on"
+                , Space
+                , Str "ball"
+                , Space
+                , Str "trajectory"
+                , Space
+                , Str "during"
+                , Space
+                , Str "free"
+                , Space
+                , Str "kicks"
+                , Str "\187"
+                ]
+            , Str "."
+            , Space
+            , Emph
+                [ Str "Journal"
+                , Space
+                , Str "of"
+                , Space
+                , Str "Sports"
+                , Space
+                , Str "Science"
+                , Space
+                , Str "and"
+                , Space
+                , Str "Technology"
+                ]
+            , Space
+            , Str "9"
+            , Space
+            , Str "(1):"
+            , Space
+            , Str "15-29."
+            ]
         ]
     ]
 ]

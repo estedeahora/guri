@@ -41,10 +41,9 @@ guri_batch_scielo <- function(list_art, path_issue){
   issue_dir <- paste0(if ("volume" %in% names(aux_scielo2)) paste0("v", aux_scielo2["volume"]) else "",
                       if ("issue" %in% names(aux_scielo2)) paste0("n", aux_scielo2["issue"]) else "")
 
-  list_art <- list_art |>
-    dplyr::select(-dir) |>
-    # Construir prefijo de artículo (`<SCIELO>-e<ID>)
-    dplyr::mutate(file_prefix = paste(SCIELO, stringr::str_replace(id, "^art", "e"), sep = "-") )
+  list_art$dir <- NULL
+  # Construir prefijo de artículo (`<SCIELO>-e<ID>)
+  list_art$file_prefix <- paste(SCIELO, stringr::str_replace(list_art$id, "^art", "e"), sep = "-")
 
   # 2. Generando archivos xml-scielo (`guri_convert` + modiffied xml)
   purrr::walk2(.x = list_art[["path"]], .y = list_art[["id"]],

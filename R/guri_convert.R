@@ -1,6 +1,8 @@
 #' Converts the corrected manuscript between the formats required by `~!guri_`.
 #'
 #' @param output A string. The desired output format (see ).
+#' @param lang Optional uppercase ISO 639-1 code (e.g. `"ES"`) for a translated
+#'   version (`NULL` or `NA` for the main version).
 #'
 #' @inheritParams guri_article
 #'
@@ -14,7 +16,8 @@
 
 guri_convert <- function(art_path, art_id,
                          output,
-                         verbose = TRUE){
+                         verbose = TRUE,
+                         lang = NULL){
 
   # Working directory
   if(!fs::is_absolute_path(art_path)){
@@ -27,8 +30,11 @@ guri_convert <- function(art_path, art_id,
   opt_type <- pandoc_options$type[[output]]
   names(opt_type) <- pandoc_options$type[["type"]]
 
+  is_lang <- !is.null(lang) && !is.na(lang)
+  out_id <- if (is_lang && output != "md_lang") paste0(art_id, "_", lang) else art_id
+
   file_input  <- stringr::str_replace(opt_type["file_ext_input"], "%a", art_id) |> fs::path_norm()
-  file_output <- stringr::str_replace(opt_type["file_ext_output"], "%a", art_id) |> fs::path_norm()
+  file_output <- stringr::str_replace(opt_type["file_ext_output"], "%a", out_id) |> fs::path_norm()
 
   # Geth paths: Program files ('GURI/inst/') and customised journal configuration files ('./JOURNAL/_config').
   program_path <- pkg_file()
@@ -43,8 +49,20 @@ guri_convert <- function(art_path, art_id,
                 paste0("--metadata=config_path:", fs::path(program_path, "filters")),
                 paste0("--metadata=GURI_VERSION:", utils::packageVersion("guri")))
 
+  if (is_lang) {
+    meta_key <- if (output == "md_lang") "lang" else "render_lang"
+    opt_gral <- c(opt_gral, paste0("--metadata=", meta_key, ":", stringr::str_to_lower(lang)))
+  }
+  if (output == "md") {
+    translations <- .guri_list_translations(wdir, art_id)
+    if (length(translations) > 0L) {
+      opt_gral <- c(opt_gral, paste0("--metadata=translations:", art_id, "_", translations, ".md"))
+    }
+  }
+
   if(verbose){
-    opt_gral <- c(opt_gral, paste0("--log=log-", output, ".log"))
+    log_suffix <- if (is_lang) paste0("_", lang) else ""
+    opt_gral <- c(opt_gral, paste0("--log=log-", output, log_suffix, ".log"))
   }
 
   # Lua Filters

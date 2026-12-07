@@ -1,0 +1,9 @@
+"option","md","md_lang","jats","html","tex","AST","crossref","scielo"
+"-s",1,1,1,1,1,NA,1,1
+"--wrap=none",2,2,2,2,NA,1,2,2
+"--extract-media=./",3,NA,NA,NA,NA,NA,NA,NA
+"--metadata=link-citations",NA,NA,3,3,NA,2,3,3
+"--mathml",NA,NA,4,4,NA,3,4,4
+"--reference-links=true",NA,NA,5,5,NA,4,5,5
+"--ascii=true",NA,NA,6,NA,NA,NA,6,6
+"--pdf-engine=lualatex",NA,NA,NA,NA,2,NA,NA,NA

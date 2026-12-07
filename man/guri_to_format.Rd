@@ -2,6 +2,7 @@
 % Please edit documentation in R/guri_to_format.R
 \name{guri_to_format}
 \alias{guri_to_format}
+\alias{guri_to_md}
 \alias{guri_compile_pdf}
 \alias{guri_to_crossref}
 \alias{guri_biblio}
@@ -9,7 +10,9 @@
 \alias{guri_redalyc}
 \title{Convert a manuscript between formats.}
 \usage{
-guri_to_format(art_path, art_id, output, message, verbose = TRUE)
+guri_to_format(art_path, art_id, output, message, verbose = TRUE, lang = NULL)
+
+guri_to_md(art_path, art_id, verbose = TRUE)
 
 guri_compile_pdf(art_path, art_id)
 
@@ -33,6 +36,8 @@ guri_redalyc(art_path, art_id, file_prefix)
 
 \item{verbose}{Logical. Specifies whether to display verbose output (default
 \code{TRUE}).}
+
+\item{lang}{Optional uppercase ISO 639-1 code passed to \code{\link[=guri_convert]{guri_convert()}}.}
 
 \item{bib_type}{Bibliography format, \code{csljson} or \code{biblatex}.}
 

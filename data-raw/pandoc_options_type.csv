@@ -1,0 +1,11 @@
+"type","md","md_lang","jats","html","tex","AST","crossref","scielo"
+"file_ext_input","%a.docx","%a.docx","%a.md","%a.md","%a.md","%a.md","%a.md","_temp/%a.md"
+"file_ext_output","%a.md","%a.md","%a.xml","%a.html","%a.tex","%a_AST.native","%a_crossref.xml","_temp/%a_scielo.xml"
+"from","docx+citations","docx+citations","markdown","markdown","markdown","markdown","markdown","markdown"
+"to","markdown","markdown","jats_publishing+element_citations","html","latex","native","jats_publishing","jats_publishing"
+"appendix","x",NA,NA,NA,NA,NA,NA,NA
+"biblio","x",NA,NA,NA,NA,NA,NA,NA
+"metadata","x",NA,NA,"html","latex",NA,NA,NA
+"template",NA,NA,"jats_publishing","html","latex",NA,"crossref","scielo"
+"custom",NA,NA,NA,"x","x",NA,NA,NA
+"by_lang",NA,NA,NA,"x","x",NA,NA,NA

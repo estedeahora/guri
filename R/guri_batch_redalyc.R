@@ -44,14 +44,15 @@ guri_batch_redalyc <- function(list_art, path_issue){
                       if ("issue" %in% names(aux_redalyc2)) paste0("n", aux_redalyc2["issue"]) else "")
 
 
-  list_art <- list_art |>
-    dplyr::select(-dir) |>
-    dplyr::mutate(file_prefix = paste0(redalyc, issue_prefix,
-                                       stringr::str_remove(id, "^art")))
+  list_art$dir <- NULL
+  list_art$file_prefix <- paste0(redalyc, issue_prefix,
+                                 stringr::str_remove(list_art$id, "^art"))
 
   # 2. Generar los XML de Redalyc
-  list_art |> dplyr::select(art_path = path, art_id = id, file_prefix) |>
-    purrr::pwalk(.f = guri_redalyc)
+  purrr::pwalk(
+    list(art_path = list_art$path, art_id = list_art$id, file_prefix = list_art$file_prefix),
+    .f = guri_redalyc
+  )
 
   # 3. Armar el lote en una carpeta temporal
   dir_temp <- fs::file_temp("redalyc-batch-")

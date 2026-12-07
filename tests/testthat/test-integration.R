@@ -36,7 +36,7 @@ test_that("la edición de ejemplo coincide con el estándar de oro", {
 
   html <- list.files(file.path(result$path, "actual"), recursive = TRUE,
                      full.names = TRUE, pattern = "\\.html$")
-  expect_length(html, 3L)
+  expect_length(html, 4L)
   for (file in html) {
     generator <- xml2::xml_find_first(xml2::read_html(file), "//meta[@name='generator']")
     expect_true(startsWith(xml2::xml_attr(generator, "content"), paste("pandoc", pandoc_req, "")))

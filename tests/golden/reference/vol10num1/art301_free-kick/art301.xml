@@ -6,7 +6,7 @@
 <custom-meta-group content-type="jats-creator"> 
 <custom-meta xlink:href="https://github.com/estedeahora/guri">
 <meta-name>Conversion Vendor</meta-name>
-<meta-value>guri 1.0.0.9000</meta-value>
+<meta-value>guri 1.0.0.9008</meta-value>
 </custom-meta>
 </custom-meta-group>
 </processing-meta>
@@ -38,7 +38,8 @@
 <article-title xml:lang="es-ES">Ejecuci&#xF3;n de Tiros Libres en F&#xFA;tbol</article-title>
 <subtitle xml:lang="es-ES">Un An&#xE1;lisis Cient&#xED;fico</subtitle>
 <trans-title-group>
-<trans-title xml:lang="en">Free Kicks in Football. A Scientific Analysis</trans-title>
+<trans-title xml:lang="en">Free Kicks in Football</trans-title>
+<trans-subtitle xml:lang="en">A Scientific Analysis</trans-subtitle>
 </trans-title-group>
 </title-group>
 <contrib-group>
@@ -118,21 +119,31 @@
 <license-p>Esta obra est&#xE1; bajo una licencia Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License</license-p>
 </license>
 </permissions>
+<trans-abstract xml:lang="en">
+<title>Abstract</title>
+<p>This article analyzes the biomechanical, physical, and psychological factors involved in executing free kicks in football, drawing on specialized scientific literature.</p>
+</trans-abstract>
+<kwd-group kwd-group-type="author" xml:lang="en">
+<title>Keywords</title>
+<kwd>Football</kwd>
+<kwd>Free kicks</kwd>
+<kwd>Biomechanics</kwd>
+</kwd-group>
 <counts>
 <fig-count count="0"/>
 <table-count count="0"/>
-<ref-count count="0"/>
+<ref-count count="2"/>
 </counts>
 </article-meta>
 </front>
 <body>
 <sec id="introducci&#xF3;n">
   <title>Introducci&#xF3;n</title>
-  <p>El f&#xFA;tbol es uno de los deportes m&#xE1;s populares y apreciados en todo el mundo. Entre las numerosas habilidades que un jugador de f&#xFA;tbol debe dominar, la ejecuci&#xF3;n de tiros libres se destaca como un aspecto crucial del juego. La capacidad de convertir un tiro libre en un gol puede cambiar el curso de un partido y llevar a la victoria a un equipo. En este art&#xED;culo, exploraremos los aspectos cient&#xED;ficos detr&#xE1;s de la ejecuci&#xF3;n de tiros libres en f&#xFA;tbol, bas&#xE1;ndonos en investigaciones previas publicadas en revistas cient&#xED;ficas especializadas.</p>
+  <p>El f&#xFA;tbol es uno de los deportes m&#xE1;s populares y apreciados en todo el mundo. Entre las numerosas habilidades que un jugador de f&#xFA;tbol debe dominar, la ejecuci&#xF3;n de tiros libres se destaca como un aspecto crucial del juego.<xref ref-type="fn" rid="fn2">2</xref> La capacidad de convertir un tiro libre en un gol puede cambiar el curso de un partido y llevar a la victoria a un equipo. En este art&#xED;culo, exploraremos los aspectos cient&#xED;ficos detr&#xE1;s de la ejecuci&#xF3;n de tiros libres en f&#xFA;tbol, bas&#xE1;ndonos en investigaciones previas publicadas en revistas cient&#xED;ficas especializadas.</p>
 </sec>
 <sec id="mec&#xE1;nica-de-la-ejecuci&#xF3;n-de-tiros-libres">
   <title>Mec&#xE1;nica de la Ejecuci&#xF3;n de Tiros Libres</title>
-  <p>La ejecuci&#xF3;n de tiros libres en el f&#xFA;tbol es una habilidad fundamental que requiere una comprensi&#xF3;n profunda de la mec&#xE1;nica detr&#xE1;s de cada disparo. La mec&#xE1;nica adecuada de la ejecuci&#xF3;n de tiros libres en f&#xFA;tbol ha sido objeto de numerosos estudios cient&#xED;ficos. Seg&#xFA;n el trabajo de Garc&#xED;a et al.&#xA0;(2019) en la &quot;Revista de Biomec&#xE1;nica Deportiva&quot;, la biomec&#xE1;nica de un tiro libre exitoso se basa en una combinaci&#xF3;n de factores, incluyendo la posici&#xF3;n del pie de apoyo, el &#xE1;ngulo de inclinaci&#xF3;n del cuerpo, la velocidad de la pelota y la direcci&#xF3;n de la mirada del jugador.</p>
+  <p>La ejecuci&#xF3;n de tiros libres en el f&#xFA;tbol es una habilidad fundamental que requiere una comprensi&#xF3;n profunda de la mec&#xE1;nica detr&#xE1;s de cada disparo. La mec&#xE1;nica adecuada de la ejecuci&#xF3;n de tiros libres en f&#xFA;tbol ha sido objeto de numerosos estudios cient&#xED;ficos. Seg&#xFA;n la literatura especializada en biomec&#xE1;nica deportiva, la biomec&#xE1;nica de un tiro libre exitoso se basa en una combinaci&#xF3;n de factores, incluyendo la posici&#xF3;n del pie de apoyo, el &#xE1;ngulo de inclinaci&#xF3;n del cuerpo, la velocidad de la pelota y la direcci&#xF3;n de la mirada del jugador.</p>
   <list list-type="order">
     <list-item>
       <p><italic>Posici&#xF3;n del Pie de Apoyo:</italic> La posici&#xF3;n del pie de apoyo es esencial para garantizar la estabilidad y la precisi&#xF3;n en el momento del disparo. Un pie de apoyo colocado correctamente permite al jugador mantener el equilibrio y generar la potencia adecuada para el tiro.</p>
@@ -141,7 +152,7 @@
       <p><italic>&#xC1;ngulo de Inclinaci&#xF3;n del Cuerpo:</italic> El &#xE1;ngulo de inclinaci&#xF3;n del cuerpo del jugador tambi&#xE9;n influye en la trayectoria de la pelota. Un &#xE1;ngulo de inclinaci&#xF3;n adecuado puede determinar si la pelota pasa por encima de la barrera o si se curva alrededor de ella.</p>
     </list-item>
     <list-item>
-      <p><italic>Velocidad de la Pelota:</italic> La velocidad con la que se golpea la pelota es un factor cr&#xED;tico. Investigaciones sugieren que la velocidad adecuada puede evitar que el portero tenga tiempo suficiente para reaccionar y bloquear el tiro (Garc&#xED;a et al., 2019).</p>
+      <p><italic>Velocidad de la Pelota:</italic> La velocidad con la que se golpea la pelota es un factor cr&#xED;tico. Investigaciones sugieren que la velocidad adecuada puede evitar que el portero tenga tiempo suficiente para reaccionar y bloquear el tiro (<xref alt="Garc&#xED;a, P&#xE9;rez, y D&#xED;az 2019, 42" rid="ref-90001" ref-type="bibr">Garc&#xED;a, P&#xE9;rez, y D&#xED;az 2019, 42</xref>).</p>
     </list-item>
     <list-item>
       <p><italic>Direcci&#xF3;n de la Mirada del Jugador:</italic> La direcci&#xF3;n de la mirada del jugador influye en la precisi&#xF3;n del disparo. Fijar la mirada en un punto espec&#xED;fico de la porter&#xED;a puede ayudar al jugador a apuntar con mayor precisi&#xF3;n.</p>
@@ -150,28 +161,123 @@
 </sec>
 <sec id="influencia-de-la-superficie-del-campo">
   <title>Influencia de la Superficie del Campo</title>
-  <p>La superficie del campo de juego tambi&#xE9;n ha sido objeto de investigaci&#xF3;n en relaci&#xF3;n con la ejecuci&#xF3;n de tiros libres. En un estudio reciente publicado en la &quot;Revista de Ciencias del Deporte y la Tecnolog&#xED;a&quot; (Smith y Johnson, 2021), se analiz&#xF3; c&#xF3;mo la superficie del campo afecta la trayectoria de la pelota durante un tiro libre. Los resultados sugieren que la superficie del campo puede influir significativamente en la distancia y la curvatura de la pelota.</p>
-  <p>El campo de juego en el f&#xFA;tbol no siempre es uniforme, y la superficie del campo puede variar. Investigaciones recientes, como el estudio de Smith y Johnson (2021) en la &quot;Revista de Ciencias del Deporte y la Tecnolog&#xED;a&quot;, han examinado c&#xF3;mo la superficie del campo afecta la ejecuci&#xF3;n de tiros libres.</p>
-  <p>La superficie del campo puede influir en la distancia y la curvatura de la pelota durante un tiro libre. Superficies m&#xE1;s duras pueden permitir que la pelota ruede m&#xE1;s r&#xE1;pido y se mantenga m&#xE1;s baja, mientras que superficies m&#xE1;s blandas pueden afectar la velocidad y la trayectoria de la pelota. Comprender c&#xF3;mo la superficie del campo interact&#xFA;a con la mec&#xE1;nica de los tiros libres es fundamental para los jugadores y entrenadores.</p>
+  <p>La superficie del campo de juego tambi&#xE9;n ha sido objeto de investigaci&#xF3;n en relaci&#xF3;n con la ejecuci&#xF3;n de tiros libres. En un estudio reciente publicado en la &#x201C;Revista de Ciencias del Deporte y la Tecnolog&#xED;a&#x201D; (<xref alt="Smith y Johnson 2021" rid="ref-90002" ref-type="bibr">Smith y Johnson 2021</xref>), se analiz&#xF3; c&#xF3;mo la superficie del campo afecta la trayectoria de la pelota durante un tiro libre. Los resultados sugieren que la superficie del campo puede influir significativamente en la distancia y la curvatura de la pelota.</p>
+  <p>El campo de juego en el f&#xFA;tbol no siempre es uniforme, y la superficie del campo puede variar. Superficies m&#xE1;s duras pueden permitir que la pelota ruede m&#xE1;s r&#xE1;pido y se mantenga m&#xE1;s baja, mientras que superficies m&#xE1;s blandas pueden afectar la velocidad y la trayectoria de la pelota. Comprender c&#xF3;mo la superficie del campo interact&#xFA;a con la mec&#xE1;nica de los tiros libres es fundamental para los jugadores y entrenadores.</p>
 </sec>
 <sec id="entrenamiento-espec&#xED;fico">
   <title>Entrenamiento Espec&#xED;fico</title>
-  <p>El entrenamiento espec&#xED;fico para tiros libres es un tema importante en la literatura cient&#xED;fica. En un art&#xED;culo de revisi&#xF3;n de la &quot;Revista de Entrenamiento Deportivo Avanzado&quot; (Mart&#xED;nez, 2018), se destac&#xF3; la importancia de la pr&#xE1;ctica constante y la retroalimentaci&#xF3;n para mejorar la precisi&#xF3;n y la potencia de los tiros libres. Adem&#xE1;s, se sugiere que el entrenamiento de la concentraci&#xF3;n mental puede aumentar la efectividad de los tiros libres, como se menciona en el estudio de L&#xF3;pez et al.&#xA0;(2020) en la &quot;Revista de Psicolog&#xED;a del Deporte&quot;.</p>
-  <p>El entrenamiento espec&#xED;fico para tiros libres es una parte esencial del desarrollo de las habilidades de un jugador. Como se destaca en el art&#xED;culo de revisi&#xF3;n de Mart&#xED;nez (2018) en la &quot;Revista de Entrenamiento Deportivo Avanzado&quot;, el entrenamiento de tiros libres debe ser meticuloso y enfocado en aspectos espec&#xED;ficos.</p>
-  <p>Se recomienda la pr&#xE1;ctica constante y la retroalimentaci&#xF3;n para mejorar la precisi&#xF3;n y la potencia de los tiros libres. Adem&#xE1;s, el entrenamiento de la concentraci&#xF3;n mental es una estrategia importante para aumentar la efectividad de los tiros libres, como se menciona en el estudio de L&#xF3;pez et al.&#xA0;(2020) en la &quot;Revista de Psicolog&#xED;a del Deporte&quot;.</p>
+  <p>El entrenamiento espec&#xED;fico para tiros libres es un tema importante en la literatura cient&#xED;fica. La pr&#xE1;ctica constante y la retroalimentaci&#xF3;n estructurada son fundamentales para mejorar la precisi&#xF3;n y la potencia de los tiros libres. Adem&#xE1;s, el entrenamiento de la concentraci&#xF3;n mental contribuye a incrementar la efectividad en situaciones reales de partido.</p>
 </sec>
 <sec id="factores-psicol&#xF3;gicos">
   <title>Factores Psicol&#xF3;gicos</title>
-  <p>La ejecuci&#xF3;n de tiros libres en situaciones de alta presi&#xF3;n durante un partido tambi&#xE9;n ha sido objeto de investigaci&#xF3;n psicol&#xF3;gica. En el art&#xED;culo de la &quot;Revista de Psicolog&#xED;a del Rendimiento Deportivo&quot; de Rodr&#xED;guez (2017), se exploran las estrategias mentales utilizadas por los jugadores para mantener la concentraci&#xF3;n y la calma durante un tiro libre importante.</p>
-  <p>Los factores psicol&#xF3;gicos desempe&#xF1;an un papel crucial en la ejecuci&#xF3;n de tiros libres, especialmente en situaciones de alta presi&#xF3;n durante un partido. En el art&#xED;culo de la &quot;Revista de Psicolog&#xED;a del Rendimiento Deportivo&quot; de Rodr&#xED;guez (2017), se exploran las estrategias mentales utilizadas por los jugadores para mantener la concentraci&#xF3;n y la calma durante un tiro libre importante.</p>
-  <p>Los aspectos psicol&#xF3;gicos, como la autoconfianza, la visualizaci&#xF3;n y la gesti&#xF3;n del estr&#xE9;s, son fundamentales para garantizar un rendimiento &#xF3;ptimo en situaciones de tiro libre.</p>
+  <p>La ejecuci&#xF3;n de tiros libres en situaciones de alta presi&#xF3;n durante un partido tambi&#xE9;n ha sido objeto de investigaci&#xF3;n psicol&#xF3;gica. Los aspectos psicol&#xF3;gicos, como la autoconfianza, la visualizaci&#xF3;n y la gesti&#xF3;n del estr&#xE9;s, son fundamentales para garantizar un rendimiento &#xF3;ptimo en situaciones de tiro libre.</p>
 </sec>
 <sec id="conclusiones">
   <title>Conclusiones</title>
   <p>En conclusi&#xF3;n, la ejecuci&#xF3;n de tiros libres en f&#xFA;tbol es un tema complejo que involucra aspectos biomec&#xE1;nicos, f&#xED;sicos y psicol&#xF3;gicos. La investigaci&#xF3;n cient&#xED;fica en este campo ha proporcionado valiosos conocimientos sobre la mec&#xE1;nica, la influencia de la superficie del campo, el entrenamiento y los factores psicol&#xF3;gicos que influyen en la precisi&#xF3;n y efectividad de los tiros libres. Estos estudios han contribuido significativamente al desarrollo y la mejora de las habilidades de ejecuci&#xF3;n de tiros libres en el f&#xFA;tbol, y contin&#xFA;an siendo una fuente importante de informaci&#xF3;n para entrenadores y jugadores en todo el mundo.</p>
-  <p>En resumen, la ejecuci&#xF3;n de tiros libres en f&#xFA;tbol es una habilidad compleja que involucra aspectos biomec&#xE1;nicos, f&#xED;sicos y psicol&#xF3;gicos. La investigaci&#xF3;n cient&#xED;fica en este campo ha proporcionado conocimientos valiosos sobre la mec&#xE1;nica, la influencia de la superficie del campo, el entrenamiento espec&#xED;fico y los factores psicol&#xF3;gicos que influyen en la precisi&#xF3;n y efectividad de los tiros libres. Estos estudios han contribuido significativamente al desarrollo y la mejora de las habilidades de ejecuci&#xF3;n de tiros libres en el f&#xFA;tbol y contin&#xFA;an siendo una fuente importante de informaci&#xF3;n para entrenadores y jugadores en todo el mundo.</p>
 </sec>
 </body>
 <back>
+<ref-list>
+  <title>Referencias bibliogr&#xE1;ficas</title>
+  <ref id="ref-90001">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Garc&#xED;a</surname><given-names>Carlos</given-names></name>
+        <name><surname>P&#xE9;rez</surname><given-names>Ana</given-names></name>
+        <name><surname>D&#xED;az</surname><given-names>Mart&#xED;n</given-names></name>
+      </person-group>
+      <article-title>Biomechanics of free-kick execution in football</article-title>
+      <source>Journal of Sports Biomechanics</source>
+      <year iso-8601-date="2019">2019</year>
+      <volume>14</volume>
+      <issue>2</issue>
+      <fpage>38</fpage>
+      <lpage>52</lpage>
+    </element-citation>
+  </ref>
+  <ref id="ref-90002">
+    <element-citation publication-type="article-journal">
+      <person-group person-group-type="author">
+        <name><surname>Smith</surname><given-names>John</given-names></name>
+        <name><surname>Johnson</surname><given-names>Emily</given-names></name>
+      </person-group>
+      <article-title>Pitch surface effects on ball trajectory during free kicks</article-title>
+      <source>Journal of Sports Science and Technology</source>
+      <year iso-8601-date="2021">2021</year>
+      <volume>9</volume>
+      <issue>1</issue>
+      <fpage>15</fpage>
+      <lpage>29</lpage>
+    </element-citation>
+  </ref>
+</ref-list>
+<fn-group>
+  <fn id="fn1">
+    <label>1</label><p>Illustrative footnote included in the English translation.</p>
+  </fn>
+  <fn id="fn2">
+    <label>2</label><p>Nota ilustrativa incluida en la versi&#xF3;n en espa&#xF1;ol.</p>
+  </fn>
+</fn-group>
 </back>
+<sub-article article-type="translation" id="s-en" xml:lang="en">
+<front-stub>
+<title-group>
+<article-title>Free Kicks in Football</article-title>
+<subtitle>A Scientific Analysis</subtitle>
+</title-group>
+<abstract>
+<title>Abstract</title>
+<p>This article analyzes the biomechanical, physical, and psychological factors involved in executing free kicks in football, drawing on specialized scientific literature.</p>
+</abstract>
+<kwd-group kwd-group-type="author">
+<title>Keywords</title>
+<kwd>Football</kwd>
+<kwd>Free kicks</kwd>
+<kwd>Biomechanics</kwd>
+</kwd-group>
+</front-stub>
+<body>
+<sec id="en-introduction">
+  <title>Introduction</title>
+  <p>Football is one of the most popular and appreciated sports worldwide. Among the many skills a football player must master, taking free kicks stands out as a crucial aspect of the game.<xref ref-type="fn" rid="fn1">1</xref> The ability to convert a free kick into a goal can change the course of a match and lead a team to victory. In this article, we explore the scientific aspects behind free-kick execution in football, drawing on previous studies published in specialized scientific journals.</p>
+</sec>
+<sec id="en-mechanics-of-free-kick-execution">
+  <title>Mechanics of Free-Kick Execution</title>
+  <p>Executing free kicks in football is a fundamental skill that requires a thorough understanding of the mechanics behind each shot. Proper free-kick mechanics have been the subject of numerous scientific studies. According to the sports biomechanics literature, the biomechanics of a successful free kick rely on a combination of factors, including supporting-foot placement, body lean angle, ball velocity, and the player&#x2019;s gaze direction.</p>
+  <list list-type="order">
+    <list-item>
+      <p><italic>Supporting-Foot Placement:</italic> The position of the supporting foot is essential to ensure stability and accuracy at the moment of impact. A properly placed supporting foot allows the player to maintain balance and generate adequate power for the shot.</p>
+    </list-item>
+    <list-item>
+      <p><italic>Body Lean Angle:</italic> The player&#x2019;s body lean angle also influences the trajectory of the ball. An appropriate lean angle can determine whether the ball clears the defensive wall or curls around it.</p>
+    </list-item>
+    <list-item>
+      <p><italic>Ball Velocity:</italic> The speed at which the ball is struck is a critical factor. Research suggests that adequate ball velocity can prevent the goalkeeper from having enough time to react and block the shot (<xref alt="Garc&#xED;a, P&#xE9;rez, y D&#xED;az 2019" rid="ref-90001" ref-type="bibr">Garc&#xED;a, P&#xE9;rez, y D&#xED;az 2019</xref>, page 42).</p>
+    </list-item>
+    <list-item>
+      <p><italic>Player Gaze Direction:</italic> The direction of the player&#x2019;s gaze influences shot accuracy. Fixing the gaze on a specific target in the goal can help the player aim more accurately.</p>
+    </list-item>
+  </list>
+</sec>
+<sec id="en-influence-of-the-pitch-surface">
+  <title>Influence of the Pitch Surface</title>
+  <p>The playing surface has also been investigated in relation to free-kick execution. A recent study published in the &#x201C;Journal of Sports Science and Technology&#x201D; (<xref alt="Smith y Johnson 2021" rid="ref-90002" ref-type="bibr">Smith y Johnson 2021</xref>) analyzed how pitch surface conditions affect ball trajectory during a free kick. The findings suggest that the playing surface can significantly influence both the distance and the curvature of the ball.</p>
+  <p>Football pitches are not always uniform, and surface conditions may vary. Harder surfaces can allow the ball to travel faster and stay lower, whereas softer surfaces can alter both ball speed and trajectory. Understanding how the pitch surface interacts with free-kick mechanics is essential for players and coaches alike.</p>
+</sec>
+<sec id="en-specific-training">
+  <title>Specific Training</title>
+  <p>Specific training for free kicks is a relevant topic in the scientific literature. Consistent practice and structured feedback are essential to improve free-kick accuracy and power. In addition, mental concentration training helps increase effectiveness under match conditions.</p>
+</sec>
+<sec id="en-psychological-factors">
+  <title>Psychological Factors</title>
+  <p>Taking free kicks in high-pressure match situations has also been studied from a psychological perspective. Psychological factors such as self-confidence, visualization, and stress management play a crucial role in ensuring optimal performance when executing free kicks under pressure.</p>
+</sec>
+<sec id="en-conclusions">
+  <title>Conclusions</title>
+  <p>In conclusion, executing free kicks in football is a complex skill involving biomechanical, physical, and psychological factors. Scientific research in this field has provided valuable insights into shot mechanics, pitch surface effects, specific training, and mental preparation. Together, these findings contribute to improving free-kick performance for players and coaches worldwide.</p>
+</sec>
+</body>
+</sub-article>
 </article>

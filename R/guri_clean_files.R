@@ -20,15 +20,17 @@ guri_clean_files <- function(art_path, art_id, verbose){
 
   archivos <- fs::dir_ls(art_path, recurse = F, type = "file")
 
+  art_pattern <- paste0(art_id, "(_[A-Z]{2})?")
+
   sel_temp <- c("\\.md", "_app[0-9]\\.md", "_credit\\.csv",
                 "\\.tex", "_crossref\\.xml", "\\_AST.native",
                 "_biblio\\.((json)|(bib))")
-  pattern_temp <- make_pattern(sel_temp, art_id )
+  pattern_temp <- make_pattern(sel_temp, art_pattern)
   move_files(pattern_temp, path_dest = path_temp, file_list = archivos)
   # ui_alert_success("Move temporary files to './_temp/'")
 
   sel_out <- c("\\.pdf", "\\.xml", "\\.html")
-  pattern_out <- make_pattern(sel_out, art_id )
+  pattern_out <- make_pattern(sel_out, art_pattern)
   move_files(pattern_out, path_dest = path_out, file_list = archivos)
   # ui_alert_success("Move output files to './_output/'")
 

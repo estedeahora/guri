@@ -16,8 +16,17 @@ local dic
 -- Meta(meta) ------------------------------------------------------------------------------------
 
 function Meta(meta)
-  dic = {TAB = meta.floats['table-title'],
-         FIG = meta.floats['figure-title']}
+  if meta.floats then
+    dic = {TAB = meta.floats['table-title'],
+           FIG = meta.floats['figure-title']}
+  elseif meta.lang and meta.config_path then
+    local lang = pandoc.text.lower(stringify(meta.lang):match('^..'))
+    local lang_dic = pandoc.system.with_working_directory(
+      stringify(meta.config_path),
+      function() return dofile('lang-dic.lua') end
+    )
+    dic = lang_dic.elements[lang] or {}
+  end
 end
 
 -- Str(str) --------------------------------------------------------------------------------------
