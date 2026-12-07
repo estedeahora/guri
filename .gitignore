@@ -7,8 +7,7 @@ release/*
 docs/.quarto/
 /.github/**/*.html
 docs/*.yml
-docs/*.qmd
-docs/articles/*.qmd
+!docs/_quarto.yml
 .vscode/*
 
 .guri
