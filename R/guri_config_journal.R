@@ -29,7 +29,7 @@ guri_config_journal <- function(journal_folder = NULL,
 
   # templates files
   templates_files <- c("custom_journal.sty", "template.latex",
-                       "styles.html", "template.html")
+                       "styles.html", "template.html", "index_metadata.html")
   file.copy(from = pkg_file("template", templates_files),
             to = fs::path(journal_folder, "_config", templates_files))
 
