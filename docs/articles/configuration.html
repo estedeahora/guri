@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.4.549">
+<meta name="generator" content="quarto-1.9.37">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>~!gurí_ - Instalación y configuración</title>
+<title>Instalación y configuración – ~!gurí_</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -21,8 +24,9 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -64,15 +68,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<script src="../site_libs/quarto-html/quarto.js"></script>
+<link href="../figures/guri_logo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -87,7 +93,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "Sin resultados",
+    "search-no-results-text": "No se han encontrado resultados",
     "search-matching-documents-text": "documentos encontrados",
     "search-copy-link-title": "Copiar el enlace en la búsqueda",
     "search-hide-matches-text": "Ocultar resultados adicionales",
@@ -102,10 +108,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 
 
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed">
+<body class="nav-sidebar floating nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -117,13 +123,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </a>
   </div>
             <div id="quarto-search" class="" title="Buscar"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navegación de palanca" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link active" href="../index.html" aria-current="page"> 
+    <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Descripción</span></a>
   </li>  
   <li class="nav-item">
@@ -131,7 +137,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Inicio rápido</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-documentación" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-documentación" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Documentación</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-documentación">    
@@ -148,12 +154,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="dropdown-text">Preparación de archivos</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../articles/customization.html">
- <span class="dropdown-text">Personalización</span></a>
+    <a class="dropdown-item" href="../articles/floats.html">
+ <span class="dropdown-text">Figuras y tablas</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/multilingual.html">
+ <span class="dropdown-text">Artículos multilingües</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../articles/doi_batch.html">
- <span class="dropdown-text">Depósito DOI</span></a>
+ <span class="dropdown-text">Lotes (DOI, SciELO y Redalyc)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/customization.html">
+ <span class="dropdown-text">Personalización</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-referencia" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Referencia</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-referencia">    
+        <li>
+    <a class="dropdown-item" href="../articles/reference.html">
+ <span class="dropdown-text">Funciones del paquete</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/architecture.html">
+ <span class="dropdown-text">Arquitectura y filtros Lua</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/news.html">
+ <span class="dropdown-text">Novedades (NEWS)</span></a>
   </li>  
     </ul>
   </li>
@@ -162,19 +195,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Acerca de</span></a>
   </li>  
 </ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-es" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-globe" role="img">
+</i> 
+ <span class="menu-text">ES</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-es">    
+        <li>
+    <a class="dropdown-item" href="../#lang-es">
+ <span class="dropdown-text">Español</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../#lang-en">
+ <span class="dropdown-text">English</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../#lang-pt">
+ <span class="dropdown-text">Português</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../#lang-fr">
+ <span class="dropdown-text">Français</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/estedeahora/guri"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
           </div> <!-- /navcollapse -->
-          <div class="quarto-navbar-tools">
-    <a href="https://github.com/estedeahora/guri" title="Github" class="quarto-navigation-tool px-1" aria-label="Github"><i class="bi bi-github"></i></a>
+            <div class="quarto-navbar-tools">
 </div>
       </div> <!-- /container-fluid -->
     </nav>
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Instalación y configuración</li></ol></nav>
-        <a class="flex-grow-1" role="button" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -185,7 +249,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
       <a href="../index.html" class="sidebar-logo-link">
-      <img src="../figures/guri_logo.png" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
+      <img src="../figures/guri_logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../figures/guri_logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
       </a>
       </div>
 </nav>
@@ -226,54 +291,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="instalación-de-programas-y-dependencias" class="level1">
 <h1>Instalación de programas y dependencias</h1>
-<p>Para utilizar <code>~!gurí_</code> deberá previamente tener instalado <a href="https://cran.r-project.org/">R</a>. Además, es conveniente tener instalado el entorno de desarrollo <a href="https://posit.co/products/open-source/rstudio/">RStudio</a>, que facilita el uso de R.</p>
-<p>El paquete <code>{gurí}</code> no está aún disponible en <em>CRAN</em>, por lo cual debe instalarlo de forma directa desde el repositorio <em>Github</em>. Para ello puede utilizar el paquete <code>{pak}</code> que permite instalar paquetes desde <em>Github</em> de forma simple.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="sc">!</span><span class="fu">require</span>(<span class="st">"pak"</span>)) <span class="fu">install.packages</span>(<span class="st">"pak"</span>)</span>
+<p>Para utilizar <code>~!gurí_</code> deberá tener previamente instalado <a href="https://cran.r-project.org/">R</a> (versión 4.1.0 o superior; se recomienda 4.3 o superior). Además, resulta conveniente disponer del entorno de desarrollo <a href="https://posit.co/products/open-source/rstudio/">RStudio</a>, que facilita el trabajo cotidiano con R.</p>
+<p>El paquete <code>{guri}</code> aún no está disponible en <em>CRAN</em>, por lo cual debe instalarlo directamente desde el repositorio en <em>GitHub</em>. Para ello puede utilizar el paquete <code>{pak}</code>:<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">require</span>(<span class="st">"pak"</span>)) <span class="fu">install.packages</span>(<span class="st">"pak"</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pkg_install</span>(<span class="st">"estedeahora/guri"</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Luego cargue el paquete en su ambiente de trabajo ejecutando:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(guri)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Si es la primera vez que usa <code>~!gurí_</code>, luego de que haya instalado el paquete <code>{gurí}</code> y cargado el mismo en su ambiente de trabajo, deberá instalar las dependencias necesarias para que funcione correctamente. En concreto, necesitará instalar <a href="https://pandoc.org/"><em>Pandoc</em></a>, la distribución <a href="https://yihui.org/tinytex/"><em>tinytex</em></a> de LaTeX y las librerías de LaTeX necesarias para que ~!gurí pueda funcionar correctamente.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Dependiendo de si ya tiene instalada estos programas esto puede tardar más o menos tiempo, por lo cual asegúrese de contar con una conexión estable a internet antes de comenzar. Para instalar estas dependencias ejecute en la consola de R lo siguiente:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">guri_install</span>(<span class="at">pandoc =</span> T, <span class="at">tinytex =</span> T)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Una vez realizado lo anterior, ya tiene instalado todo lo que necesita para comenzar a utilizar <code>~!gurí_</code>. Para verificar que toda la instalación se haya realizado correctamente puede utilizar la revista de ejemplo que viene incorporado con el paquete (ver <a href="articles/get_started.html">Inicio rápido</a>).</p>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pkg_install</span>(<span class="st">"estedeahora/guri"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Luego cargue el paquete en su sesión de trabajo ejecutando:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(guri)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Si es la primera vez que utiliza <code>~!gurí_</code>, después de instalar y cargar <code>{guri}</code> deberá instalar las dependencias externas necesarias: <a href="https://pandoc.org/"><em>Pandoc</em></a>, la distribución <a href="https://yihui.org/tinytex/"><em>TinyTeX</em></a> de LaTeX y las librerías de LaTeX que emplean las plantillas.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> La duración de este paso depende de los programas que ya tenga instalados, por lo cual conviene contar con una conexión estable a internet. Para instalar estas dependencias ejecute en la consola de R:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">guri_install</span>(<span class="at">pandoc =</span> <span class="cn">TRUE</span>, <span class="at">tinytex =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>{guri}</code> 1.1.0 utiliza Pandoc <code>3.5</code> como versión exacta. <code>guri_install()</code> instala y activa la versión requerida por la copia del paquete cargada en R. Si solo necesita reinstalar una de las dependencias, puede usar <code>pandoc = FALSE</code> o <code>tinytex = FALSE</code>, así como <code>force = TRUE</code> para forzar la reinstalación.</p>
+<p>Una vez concluido este paso, ya cuenta con todo lo necesario para trabajar con <code>~!gurí_</code>. Para comprobar que la instalación funciona correctamente, puede probar la revista de ejemplo incorporada en el paquete (ver <a href="../articles/get_started.html">Inicio rápido</a>).</p>
 </section>
 <section id="creación-de-una-nueva-revista" class="level1">
 <h1>Creación de una nueva revista</h1>
-<p>Para comenzar a utilizar <code>~!gurí_</code> deberá crear un nuevo ‘proyecto’ de R en el cual almacenará los archivos de su revista o repositorio de revistas. Una pequeña recomendación sobre este punto: dado que <code>~!guri_</code> es, además de un paquete de R, un flujo de trabajo que interaccina con su estructura de directorios, es muy recomendable que trabaje con proyectos este ejemplo desde un proyecto nuevo (más información sobre <a href="https://r4ds.had.co.nz/workflow-projects.html">Proyectos de R</a>). Para iniciar un nuevo proyecto en RStudio, vaya a <code>File &gt; New Project...</code> y seleccione <code>New Directory</code>. Luego, seleccione <code>New Project</code> y elija la carpeta donde guardará su proyecto. La carpeta que utilice para su proyecto será la que alojará su revista o repositorio de revistas (ver más adelante). Como resultado, se abrirá una sesión de R y RStudio, que dirá el nombre de su proyecto en la parte superior derecha (“gurí” en el ejemplo de la imagen).</p>
-<p><img src="..\figures/project.png" class="img-fluid"></p>
-<p>Una vez que haya cargado su proyecto, deberá cargar el paquete {gurí} para que esté disponible en su ambiente de trabajo:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(guri)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p><code>~!gurí_</code> está pensado para que pueda administrar una “única revista” o un “repositorio de revistas” (un conjunto de revistas). La elección entre ambos modelos es algo que deberá elegir al inicio del poceso de creación de archivos. La diferencia fundamental entre ambos modelos es que en el caso de que elija administrar una <em>única revista</em>, toda la estructura de archivos estará en el directorio raíz de su proyecto, mientras que si elige administrar un <em>repositorio de revistas</em> cada revista tendrá su propio directorio dentro del directorio raíz. En este último caso, cada revista tendrá su propio conjunto de archivos y directorios, por lo cual podrá personalizar cada una de las revistas de forma independiente. La opción de repositorio de revistas es recomendable, sobre todo cuando se administran varias revistas que pueden estar relacionados entre sí, como por ejemplo, revistas de una misma editorial o de un mismo campo de estudio.</p>
-<p>Para crear una revista (en cualquiera de los modelos) debe utilizar la función <code>GURI_make_journal</code>. Esto generará la estructura de directorios necesaria para su revista. A la función es necesario suministrarle los siguientes parámetros:</p>
-<ol type="a">
-<li><code>journal</code>: con el nombre abreviado de su revista (este parámetro sólo debe utilizarse si utiliza el modelo de “repositorio de revistas”). Este nombre será el utilizado para crear la carpeta con los archivos de su revista, por lo cual es recomendable no utilizar espacios ni símbolos especiales;</li>
-<li><code>repository</code>: que debe ser <code>TRUE</code> or <code>FALSE</code> dependiendo de si su revista sigue el modelo de revista única o de repositorio de revistas. Si en el proyecto tiene ya una revista creada, debe respetar el modelo que haya elegido en ese momento. Además, en el modelo de revista única sólo puede generar una única revista por proyecto. Por defecto tiene valor <code>FALSE</code>, por lo que si no se especifica se generará una revista única;</li>
-<li><code>config_options</code>: una lista con las opciones para la configuración de su revista (ver más <a href="articles/customization.html">Personalización de la apariencia de la revista</a>);</li>
-<li><code>force</code>: que le permite generar la revista aunque ya exista una revista en la carpeta (modolo de revista única) o una revista con el mismo nombre (modelo de repositorio de revistas). Por defecto tiene valor <code>FALSE</code>.</li>
-</ol>
-<p>debe ser <code>TRUE</code> or <code>FALSE</code> dependiendo de si quiere sobreescribir los archivos existentes en caso de que ya haya una revista creada en el proyecto.</p>
-<p>Existen una última opción que puede utilizar: si quiere generar una revista de ejemplo, deberá colcoar <code>example = TRUE</code> y</p>
-<p>o para generar una revista con un conjunto de archivos de ejemplo (<code>example_files = TRUE</code>). Estas opciones son útiles para entender cómo se estructuran los archivos de su revista y cómo se generan los documentos finales.</p>
-<p>En el siguiente ejemplo se muestra cómo crear una revista con el nombre <code>NEW_JOURNAL</code> y siguiendo el modelo de repositorio de revistas:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">guri_make_journal</span>(<span class="st">"NEW_JOURNAL"</span>, <span class="at">repository =</span> <span class="cn">TRUE</span>)</span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Durante la ejecución de la función, se mostrarán mensajes en la consola que indicarán el progreso de la creación de la revista . Una vez que finalice, se abrirá en el visor de archivos de RStudio el archivo <code>./NEW_JOURNAL/_journal.yaml</code> para que edite las características globales de de toda su revista (volveremos sobre los campos presentes en este archivo en la <a href="#yournal-yaml">siguiente sección</a>). Como resultado de la ejecución de <code>guri_make_journal</code> encontrará que en su directorio de trabajo se creó la carpeta <code>NEW_JOURNAL</code> (o el nombre que haya elegido), la cual contendrá una carpeta <code>_config</code> (vacía inicialmente) y una carpeta <code>_default-files</code> (con archivos que puede utilizar durante el proceso de producción editorial). Además, dentro de la carpeta de su revista se generará el archivo <code>_journal.yaml</code>, que contiene los datos básicos de la revista. Por último, en el directorio raíz de su proyecto se generará un archivo oculto (<code>.guri</code>) que contiene elementos referidos a la configuración de su proyecto (no modifique este archivo de forma manual).</p>
-<p>Un resumen de lo anterior puede verse en la siguiente imagen:</p>
-<p><img src="..\figures/make_journal.png" class="img-fluid"></p>
+<p>Para comenzar a trabajar con <code>~!gurí_</code> conviene crear un nuevo <em>proyecto</em> de R donde almacenará los archivos de su revista o repositorio de revistas. Dado que <code>~!gurí_</code> es un flujo de trabajo estrechamente vinculado a la estructura de directorios, trabajar dentro de un proyecto dedicado evita conflictos de rutas (más información sobre <a href="https://r4ds.had.co.nz/workflow-projects.html">Proyectos de R</a>). Para crear un proyecto nuevo en RStudio, vaya a <code>File &gt; New Project...</code>, elija <code>New Directory</code> y luego <code>New Project</code>, seleccionando la carpeta de destino. Al finalizar, RStudio abrirá una sesión vinculada a ese directorio (como se observa en la esquina superior derecha de la imagen).</p>
+<p><img src="../figures/project.png" class="img-fluid"></p>
+<p>Una vez abierto el proyecto, cargue el paquete <code>{guri}</code> en su sesión:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(guri)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>~!gurí_</code> permite trabajar bajo dos modelos organizativos: <strong>única revista</strong> o <strong>repositorio de revistas</strong> (un conjunto de revistas gestionadas desde el mismo proyecto). Debe elegir el modelo al crear la primera revista:</p>
+<ul>
+<li>En el modelo de <strong>única revista</strong> (<code>repository = FALSE</code>), toda la estructura de archivos se aloja directamente en el directorio raíz del proyecto y solo puede gestionarse una revista por proyecto.</li>
+<li>En el modelo de <strong>repositorio de revistas</strong> (<code>repository = TRUE</code>), cada revista posee su propia subcarpeta dentro del directorio raíz, con configuraciones y plantillas independientes. Este modelo es recomendable cuando una misma editorial o institución administra varias revistas.</li>
+</ul>
+<p>Para crear la estructura inicial en cualquiera de los dos modelos debe utilizar la función <code>guri_make_journal()</code>, cuyos parámetros son:</p>
+<ul>
+<li><code>journal</code>: nombre abreviado de la revista (obligatorio solo cuando <code>repository = TRUE</code>; para revista única debe permanecer <code>NULL</code>). Debe comenzar con una letra y contener únicamente letras, números o guiones bajos (<code>_</code>). El nombre <code>example</code> está reservado para la revista de ejemplo.</li>
+<li><code>repository</code>: valor lógico (<code>TRUE</code> o <code>FALSE</code>, por defecto <code>FALSE</code>) que indica si el proyecto sigue el modelo de repositorio de revistas o de revista única. Si ya existe una revista en el proyecto, debe respetar el modelo elegido inicialmente.</li>
+<li><code>config_options</code>: controla si se copian archivos de personalización en <code>_config/</code>. Por defecto es <code>FALSE</code>, por lo que <code>_config/</code> se crea vacía y se usan las plantillas internas del paquete. Si indica <code>TRUE</code> o <code>"default"</code>, se copian las plantillas y archivos de metadatos predeterminados para que pueda editarlos; también puede pasar una lista nombrada con argumentos de <code>guri_config_journal()</code> (ver <a href="../articles/customization.html">Personalización</a>).</li>
+<li><code>example</code>: valor lógico (por defecto <code>FALSE</code>). Si se establece en <code>TRUE</code>, crea la revista de ejemplo con archivos completos para realizar pruebas.</li>
+<li><code>force</code>: valor lógico (por defecto <code>FALSE</code>). Si es <code>TRUE</code>, permite regenerar la revista aunque ya exista en el proyecto, ignorando el archivo <code>.guri</code>.</li>
+</ul>
+<p>El siguiente ejemplo crea una revista llamada <code>NEW_JOURNAL</code> bajo el modelo de repositorio de revistas:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">guri_make_journal</span>(<span class="st">"NEW_JOURNAL"</span>, <span class="at">repository =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Durante la ejecución, la consola informará cada paso realizado y, al concluir, abrirá el archivo <code>./NEW_JOURNAL/_journal.yaml</code> para que complete los datos globales de su revista (detallados en la <a href="#journal-yaml">siguiente sección</a>). En la carpeta creada encontrará:</p>
+<ul>
+<li><code>_config/</code>: inicialmente vacía (salvo que haya especificado <code>config_options = TRUE</code>), destinada a plantillas, estilos y filtros personalizados.</li>
+<li><code>_default-files/</code>: archivos modelo (<code>_issue.yaml</code>, <code>article.yaml</code>, <code>default.docx</code>, plantilla CRediT) para la producción de cada número.</li>
+<li><code>_journal.yaml</code>: archivo de metadatos globales de la revista.</li>
+</ul>
+<p>Además, en el directorio raíz del proyecto se crea un archivo oculto <code>.guri</code> que registra la configuración del entorno de trabajo; no modifique este archivo manualmente.</p>
+<p>Un resumen de esta estructura puede observarse en la siguiente imagen:</p>
+<p><img src="../figures/make_journal.png" class="img-fluid"></p>
 </section>
 <section id="journal-yaml" class="level1">
 <h1>Configuraciones globales de la revista: <code>_journal.yaml</code></h1>
-<p>Las características globales de su revista se definen en el archivo <code>_journal.yaml</code> que se encuentra en la carpeta principal de su revista. Este es un archivo de texto plano que contiene los metadatos de su revista (como el título, el ISSN, el editor, etc.). Este archivo se utiliza para generar los metadatos de los documentos finales de su revista, por lo cual es importante completar la mayor cantidad de datos posibles antes de comenzar a generar sus documentos.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Si bien puede editar este archivo en cualquier momento para actualizar los metadatos de su revista, si ya editó un número de su revista con <code>~!gurí_</code> es recomendable hacer copias de seguridad cada vez que modifique el archivo <code>_journal.yaml</code>, de manera que pueda generar la misma salida que en el número original.</p>
-<p>A continuación se presenta un fragmento de ejemplo del archivo <code>_journal.yaml</code> en el cual se define la información básica de la revista como parte del campo <code>journal</code>. Este campo contiene los campos <code>title</code>, <code>eissn</code>, <code>publisher-name</code> y <code>publisher-loc</code>. A su vez, el campo <code>publisher-loc</code> contiene anidados dentro los campos <code>country</code>, <code>email</code> e <code>institution</code>.</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">journal</span><span class="kw">:</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">title</span><span class="kw">:</span><span class="at"> journal title</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">eissn</span><span class="kw">:</span><span class="at"> 0123-4567</span><span class="co">          # electronic ISSN</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">publisher-name</span><span class="kw">:</span><span class="at"> Publisher name</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">publisher-loc</span><span class="kw">:</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">country</span><span class="kw">:</span><span class="at"> Publisher institution country</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">email</span><span class="kw">:</span><span class="at"> publisher@university.edu</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">institution</span><span class="kw">:</span><span class="at"> Institution</span></span></code><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>En el archivo <code>_journal.yaml</code> encontrará cuatro campos principales: <code>lang</code>, <code>journal</code>, <code>license</code> y <code>doi_register</code>. El campo <code>lang</code> identifica el idioma en el que se encuentra la revista, utilizando el código ISO 639-1 (este campo es obligatorio). El campo <code>journal</code> permite definir los metadatos de la revista, como el título, el título abreviado, el ISSN (impreso y electrónico), el prefijo DOI, el nombre del editor e información de la institución editora. Sólo el título y el ISSN son campos obligatorios, aunque es recomendable completar el resto de los campos. En particular, si comenta el campo “DOI”, <code>~!gurí_</code> no asignará DOI a todos los documentos de la revista y no intentará generar los metadatos necesarios para el depósito en CrossRef. El campo <code>license</code> le permite definir la licencia bajo la cual se publicarán los documentos de la revista. Puede utilizar el campo <code>text</code> para definir el texto que figurará en su publicación y el campo <code>link</code> para hacer referencia a la página web de la licencia. La definición de una licencia es obligatoria en la configuración por defecto de las plantillas (aunque puede deshabilitarse si modifica las plantillas de forma personalizada). Por último, el campo <code>doi_register</code> le permite registrar la información necesaria para el depósito DOI en CrossRef (ver detalles en la sección sobre <a href="articles/doi_batch.html">depósito DOI</a>). Este campo en su conjunto es opcional (y su uso depende de la configuración de DOI de la revista).</p>
-<p>Una vez que haya modificado el archivo <code>_journal.yaml</code> con la información de su revista, puede comenzar a generar los números de su revista utilizando el diseño y estilo que viene por defecto (ver <a href="articles/journal.html">Generación de números de la revista</a>). Si lo desea, antes de avanzar en esta etapa, puede personalizar la apariencia y el estilo de su revista (ver <a href="articles/customization.html">Personalización de la apariencia de la revista</a>).</p>
+<p>Las características globales de su revista se definen en el archivo <code>_journal.yaml</code>, ubicado en la carpeta principal de la revista. Se trata de un archivo de texto plano que reúne los metadatos institucionales y editoriales utilizados para generar todas las salidas finales, por lo cual conviene completarlo cuidadosamente antes de iniciar la producción.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Aunque puede actualizarlo en cualquier momento, si ya publicó números anteriores es recomendable conservar una copia de respaldo antes de modificarlo para poder reproducir fielmente ediciones previas.</p>
+<p>A continuación se presenta un fragmento ilustrativo del bloque <code>journal</code> dentro de <code>_journal.yaml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">journal</span><span class="kw">:</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">title</span><span class="kw">:</span><span class="at"> Título de la revista</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">abbrev-title</span><span class="kw">:</span><span class="at"> Tít. rev.</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">eissn</span><span class="kw">:</span><span class="at"> 0123-4567</span><span class="co">          # ISSN electrónico</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">  # scielo: 0123-4567       # Código requerido si exporta lotes SciELO</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">  # redalyc: 1234           # Código requerido si exporta lotes Redalyc</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">publisher-name</span><span class="kw">:</span><span class="at"> Nombre de la editorial</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">publisher-loc</span><span class="kw">:</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">country</span><span class="kw">:</span><span class="at"> País de la institución editora</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">email</span><span class="kw">:</span><span class="at"> editorial@universidad.edu</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">institution</span><span class="kw">:</span><span class="at"> Institución</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>El archivo <code>_journal.yaml</code> se organiza en cuatro bloques principales:</p>
+<ul>
+<li><code>lang</code>: idioma predeterminado de la revista según código ISO 639-1 (por ejemplo, <code>es</code>, <code>es-ES</code>, <code>en</code>, <code>pt</code>, <code>fr</code>). Es obligatorio.</li>
+<li><code>journal</code>: metadatos de la revista (título, título abreviado, ISSN impreso y electrónico, prefijo DOI, identificadores en índices como <code>scielo</code>, <code>redalyc</code> o <code>publisher-id</code>, editorial e institución). El título y el ISSN son fundamentales; si comenta <code>doi_prefix</code>, <code>~!gurí_</code> no asignará DOI ni generará registros para Crossref.</li>
+<li><code>license</code>: licencia de publicación de los artículos (<code>text</code>, <code>link</code> y <code>free_to_read: true</code>). En las plantillas predeterminadas su definición es obligatoria (aunque puede adaptarse mediante plantillas personalizadas).</li>
+<li><code>doi_register</code>: configuración opcional para la construcción de sufijos DOI, URLs de recursos y depósito en Crossref (ver detalles en <a href="../articles/doi_batch.html">Lotes editoriales</a>).</li>
+</ul>
+<p>Una vez completado <code>_journal.yaml</code>, puede comenzar a producir los números de su revista con el diseño predeterminado (ver <a href="../articles/editing.html">Uso de gurí</a>) o personalizar primero la apariencia de las salidas en <a href="../articles/customization.html">Personalización</a>.</p>
 
 
 </section>
@@ -282,49 +365,111 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Notas</h2>
 
 <ol>
-<li id="fn1"><p>Alternativamente puede utilizar el paqete {remotes} que también permite instalar paquetes desde <em>Github</em> usando <code>remotes::install_github("estedeahora/guri")</code>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>De forma predeterminada se instalarán los siguientes paquetes de <code>LaTeX</code> que son utilizados por la pantilla de Pandoc: <a href="https://ctan.org/pkg/amsfonts"><code>amsfonts</code></a>, <a href="https://ctan.org/pkg/amsmath"><code>amsmath</code></a>, <a href="https://ctan.org/pkg/lm"><code>lm</code></a>, <a href="https://ctan.org/pkg/unicode-math"><code>unicode-math</code></a>, <a href="https://ctan.org/pkg/iftex"><code>iftex</code></a>, <a href="https://ctan.org/pkg/listings"><code>listings</code></a>, <a href="https://ctan.org/pkg/fancyvrb"><code>fancyvrb</code></a>, <a href="https://ctan.org/pkg/longtable"><code>longtable</code></a>, <a href="https://ctan.org/pkg/booktabs"><code>booktabs</code></a>, <a href="https://ctan.org/pkg/graphicx"><code>graphicx</code></a>, <a href="https://ctan.org/pkg/hyperref"><code>hyperref</code></a>, <a href="https://ctan.org/pkg/xcolor"><code>xcolor</code></a>, <a href="https://ctan.org/pkg/soul"><code>soul</code></a>, <a href="https://ctan.org/pkg/geometry"><code>geometry</code></a>, <a href="https://ctan.org/pkg/setspace"><code>setspace</code></a>, <a href="https://ctan.org/pkg/babel"><code>babel</code></a>, <a href="https://ctan.org/pkg/xecjk"><code>xeCJK</code></a>, <a href="https://ctan.org/pkg/fontspec"><code>fontspec</code></a>, <a href="https://ctan.org/pkg/selnolig"><code>selnolig</code></a>, <a href="https://ctan.org/pkg/mathspec"><code>mathspec</code></a>, <a href="https://ctan.org/pkg/biblatex"><code>biblatex</code></a>, <a href="https://ctan.org/pkg/bibtex"><code>bibtex</code></a>, <a href="https://ctan.org/pkg/biber"><code>biber</code></a>, <a href="https://ctan.org/pkg/upquote"><code>upquote</code></a>, <a href="https://ctan.org/pkg/microtype"><code>microtype</code></a>, <a href="https://ctan.org/pkg/csquotes"><code>csquotes</code></a>, <a href="https://ctan.org/pkg/natbib"><code>natbib</code></a>, <a href="https://ctan.org/pkg/bookmark"><code>bookmark</code></a>, <a href="https://ctan.org/pkg/footnotehyper"><code>footnotehyper</code></a>, <a href="https://ctan.org/pkg/footnote"><code>footnote</code></a>, <a href="https://ctan.org/pkg/xurl"><code>xurl</code></a>, <a href="https://ctan.org/pkg/parskip"><code>parskip</code></a> y <a href="https://ctan.org/pkg/svg">svg</a>. A su vez, la adaptación de la plantilla utiliza los siguientes paquetes: <a href="https://ctan.org/pkg/adjustbox"><code>adjustbox</code></a>, <a href="https://ctan.org/pkg/fontawesome5"><code>fontawesome5</code></a>, <a href="https://ctan.org/pkg/caption"><code>caption</code></a>, <a href="https://ctan.org/pkg/ccicons"><code>ccicons</code></a>, <a href="https://ctan.org/pkg/relsize">relsize</a>, <a href="https://ctan.org/pkg/truncate"><code>truncate</code></a>, <a href="https://ctan.org/pkg/lastpage"><code>lastpage</code></a> y <a href="https://ctan.org/pkg/koma-script"><code>koma-script</code></a>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p><a href="https://es.wikipedia.org/wiki/YAML">YAML</a> es un formato permite la definición de datos, conservando la legibilidad para humanos. En este tipo de archivos, los datos se organizan en pares de clave-valor, donde la clave se separa del valor por dos puntos y un espacio (<code>:</code>). Los valores pueden ser de distinto tipo (cadenas de texto, números, listas, etc). Cada par clave-valor se separa de los demás por un salto de línea y la indentación se utiliza para indicar la jerarquía de los datos. Además, estos campos pueden contener “listas” de valores, que se definen con una nueva línea y un guión (<code>-</code>) al inicio de la línea (con la correspondiente identación para indicar el anidamiento). Además, se pueden incluir comentarios en el archivo utilizando el símbolo <code>#</code>, que indica que el texto que sigue no debe ser considerado como parte del archivo. Para más información sobre el formato YAML puede consultar el siguiente <a href="https://www.redhat.com/en/topics/automation/what-is-yaml">enlace</a>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Alternativamente, puede instalar el paquete desde <em>GitHub</em> con <code>{remotes}</code> ejecutando <code>remotes::install_github("estedeahora/guri")</code>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>De forma predeterminada, <code>guri_install()</code> verifica e instala en TinyTeX los siguientes paquetes de <code>LaTeX</code>: <a href="https://ctan.org/pkg/amsmath"><code>amsmath</code></a>, <a href="https://ctan.org/pkg/amsfonts"><code>amsfonts</code></a>, <a href="https://ctan.org/pkg/lm"><code>lm</code></a>, <a href="https://ctan.org/pkg/unicode-math"><code>unicode-math</code></a>, <a href="https://ctan.org/pkg/iftex"><code>iftex</code></a>, <a href="https://ctan.org/pkg/fancyvrb"><code>fancyvrb</code></a>, <a href="https://ctan.org/pkg/booktabs"><code>booktabs</code></a>, <a href="https://ctan.org/pkg/hyperref"><code>hyperref</code></a>, <a href="https://ctan.org/pkg/xcolor"><code>xcolor</code></a>, <a href="https://ctan.org/pkg/geometry"><code>geometry</code></a>, <a href="https://ctan.org/pkg/babel"><code>babel</code></a>, <a href="https://ctan.org/pkg/fontspec"><code>fontspec</code></a>, <a href="https://ctan.org/pkg/selnolig"><code>selnolig</code></a>, <a href="https://ctan.org/pkg/etoolbox"><code>etoolbox</code></a>, <a href="https://ctan.org/pkg/bibtex"><code>bibtex</code></a>, <a href="https://ctan.org/pkg/natbib"><code>natbib</code></a>, <a href="https://ctan.org/pkg/bookmark"><code>bookmark</code></a>, <a href="https://ctan.org/pkg/upquote"><code>upquote</code></a>, <a href="https://ctan.org/pkg/microtype"><code>microtype</code></a>, <a href="https://ctan.org/pkg/csquotes"><code>csquotes</code></a>, <a href="https://ctan.org/pkg/xurl"><code>xurl</code></a>, <a href="https://ctan.org/pkg/parskip"><code>parskip</code></a>, <a href="https://ctan.org/pkg/luacolor"><code>luacolor</code></a>, <a href="https://ctan.org/pkg/lua-ul"><code>lua-ul</code></a>, <a href="https://ctan.org/pkg/svg"><code>svg</code></a>, <a href="https://ctan.org/pkg/multirow"><code>multirow</code></a>, <a href="https://ctan.org/pkg/adjustbox"><code>adjustbox</code></a>, <a href="https://ctan.org/pkg/caption"><code>caption</code></a>, <a href="https://ctan.org/pkg/fontawesome5"><code>fontawesome5</code></a>, <a href="https://ctan.org/pkg/ccicons"><code>ccicons</code></a>, <a href="https://ctan.org/pkg/rorlink"><code>rorlink</code></a>, <a href="https://ctan.org/pkg/koma-script"><code>koma-script</code></a>, <a href="https://ctan.org/pkg/truncate"><code>truncate</code></a>, <a href="https://ctan.org/pkg/lastpage"><code>lastpage</code></a>, <a href="https://ctan.org/pkg/relsize"><code>relsize</code></a>, <a href="https://ctan.org/pkg/listings"><code>listings</code></a>, <a href="https://ctan.org/pkg/soul"><code>soul</code></a>, <a href="https://ctan.org/pkg/setspace"><code>setspace</code></a>, <a href="https://ctan.org/pkg/mathspec"><code>mathspec</code></a> y <a href="https://ctan.org/pkg/biblatex"><code>biblatex</code></a>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://es.wikipedia.org/wiki/YAML">YAML</a> es un formato de definición de datos legible para humanos. Organiza la información en pares clave-valor separados por dos puntos y un espacio (<code>:</code>), usando saltos de línea e indentación para expresar la jerarquía. Las listas se escriben con un guion y un espacio (<code>-</code>) al comienzo de cada elemento, y los comentarios comienzan con el símbolo <code>#</code> (el texto posterior se ignora). Puede consultar más detalles en esta <a href="https://www.redhat.com/en/topics/automation/what-is-yaml">introducción a YAML</a>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main> <!-- /main -->
-<script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var defaultLang = "es";
+  var supported = ["es", "en", "pt", "fr"];
+  var currentLang = (document.documentElement.lang || defaultLang).toLowerCase().split("-")[0];
+  if (supported.indexOf(currentLang) === -1) {
+    currentLang = defaultLang;
   }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
+
+  var offsetMeta = document.querySelector('meta[name="quarto:offset"]');
+  var offset = offsetMeta ? offsetMeta.getAttribute("content") || "./" : "./";
+  var depth = (offset.match(/\.\.\//g) || []).length;
+
+  var pathname = window.location.pathname || "/";
+  var endsWithSlash = pathname.endsWith("/");
+  var segments = pathname.split("/").filter(function (s) { return s.length > 0; });
+
+  var relPage;
+  if (endsWithSlash) {
+    var dirParts = depth > 0 ? segments.slice(-depth) : [];
+    relPage = (dirParts.length ? dirParts.join("/") + "/" : "") + "index.html";
+  } else {
+    var take = depth + 1;
+    relPage = segments.length >= take ? segments.slice(-take).join("/") : "index.html";
   }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
+
+  if (relPage === "404.html" || relPage === "404") {
+    relPage = "index.html";
+  }
+
+  var upLevels = depth + (currentLang === defaultLang ? 0 : 1);
+  var siteRoot = upLevels > 0 ? "../".repeat(upLevels) : "./";
+  var hash = window.location.hash || "";
+
+  supported.forEach(function (lang) {
+    var links = document.querySelectorAll('a[href$="#lang-' + lang + '"]');
+    links.forEach(function (link) {
+      var prefix = lang === defaultLang ? "" : lang + "/";
+      link.setAttribute("href", siteRoot + prefix + relPage + hash);
+      if (lang === currentLang) {
+        link.classList.add("active");
+        link.setAttribute("aria-current", "page");
       }
+    });
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
     }
-    return false;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button', {
-    text: function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
@@ -332,162 +477,184 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       }
       return codeEl.innerText;
     }
-  });
-  clipboard.on('success', function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copiado");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copiado");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
-      }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  });
-  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-    const config = {
-      allowHTML: true,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start',
-    };
-    if (contentFn) {
-      config.content = contentFn;
-    }
-    if (onTriggerFn) {
-      config.onTrigger = onTriggerFn;
-    }
-    if (onUntriggerFn) {
-      config.onUntrigger = onUntriggerFn;
-    }
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      return note.innerHTML;
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
     });
-  }
-  const xrefs = window.document.querySelectorAll('a.quarto-xref');
-  const processXRef = (id, note) => {
-    // Strip column container classes
-    const stripColumnClz = (el) => {
-      el.classList.remove("page-full", "page-columns");
-      if (el.children) {
-        for (const child of el.children) {
-          stripColumnClz(child);
-        }
-      }
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
     }
-    stripColumnClz(note)
-    if (id === null || id.startsWith('sec-')) {
-      // Special case sections, only their first couple elements
-      const container = document.createElement("div");
-      if (note.children && note.children.length > 2) {
-        container.appendChild(note.children[0].cloneNode(true));
-        for (let i = 1; i < note.children.length; i++) {
-          const child = note.children[i];
-          if (child.tagName === "P" && child.innerText === "") {
-            continue;
-          } else {
-            container.appendChild(child.cloneNode(true));
-            break;
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/estedeahora\.github\.io\/guri\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
           }
         }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(container);
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
         }
-        return container.innerHTML
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
       } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        return note.innerHTML;
-      }
-    } else {
-      // Remove any anchor links if they are present
-      const anchorLink = note.querySelector('a.anchorjs-link');
-      if (anchorLink) {
-        anchorLink.remove();
-      }
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(note);
-      }
-      // TODO in 1.5, we should make sure this works without a callout special case
-      if (note.classList.contains("callout")) {
-        return note.outerHTML;
-      } else {
-        return note.innerHTML;
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
       }
     }
-  }
-  for (var i=0; i<xrefs.length; i++) {
-    const xref = xrefs[i];
-    tippyHover(xref, undefined, function(instance) {
-      instance.disable();
-      let url = xref.getAttribute('href');
-      let hash = undefined; 
-      if (url.startsWith('#')) {
-        hash = url;
-      } else {
-        try { hash = new URL(url).hash; } catch {}
-      }
-      if (hash) {
-        const id = hash.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note !== null) {
-          try {
-            const html = processXRef(id, note.cloneNode(true));
-            instance.setContent(html);
-          } finally {
-            instance.enable();
-            instance.show();
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
           }
         } else {
-          // See if we can fetch this
-          fetch(url.split('#')[0])
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.getElementById(id);
+            const note = htmlDoc.querySelector('main.content');
             if (note !== null) {
-              const html = processXRef(id, note);
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -495,185 +662,161 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             instance.show();
           });
         }
-      } else {
-        // See if we can fetch a full url (with no hash to target)
-        // This is a special case and we should probably do some content thinning / targeting
-        fetch(url)
-        .then(res => res.text())
-        .then(html => {
-          const parser = new DOMParser();
-          const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.querySelector('main.content');
-          if (note !== null) {
-            // This should only happen for chapter cross references
-            // (since there is no id in the URL)
-            // remove the first header
-            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-              note.children[0].remove();
-            }
-            const html = processXRef(null, note);
-            instance.setContent(html);
-          } 
-        }).finally(() => {
-          instance.enable();
-          instance.show();
-        });
-      }
-    }, function(instance) {
-    });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
-            const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
-            }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            div.style.left = 0;
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
-            }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
-          }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-        // Handle positioning of the toggle
-    window.addEventListener(
-      "resize",
-      throttle(() => {
-        elRect = undefined;
-        if (selectedAnnoteEl) {
-          selectCodeLines(selectedAnnoteEl);
-        }
-      }, 10)
-    );
-    function throttle(fn, ms) {
-    let throttle = false;
-    let timer;
-      return (...args) => {
-        if(!throttle) { // first call gets through
-            fn.apply(this, args);
-            throttle = true;
-        } else { // all the others get throttled
-            if(timer) clearTimeout(timer); // cancel #2
-            timer = setTimeout(() => {
-              fn.apply(this, args);
-              timer = throttle = false;
-            }, ms);
-        }
-      };
-    }
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
-          }
-          popup.appendChild(citeDiv);
-        });
-        return popup.innerHTML;
+      }, function(instance) {
       });
     }
-  }
-});
-</script>
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
 </div> <!-- /content -->
 
 

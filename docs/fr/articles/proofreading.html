@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Préparation des fichiers – ~!gurí_</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../figures/guri_logo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">~!gurí_</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Présentation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../articles/get_started.html"> 
+<span class="menu-text">Démarrage rapide</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-documentation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Documentation</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-documentation">    
+        <li>
+    <a class="dropdown-item" href="../articles/configuration.html">
+ <span class="dropdown-text">Configuration</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/editing.html">
+ <span class="dropdown-text">Utilisation de gurí</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/proofreading.html">
+ <span class="dropdown-text">Préparation des fichiers</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/floats.html">
+ <span class="dropdown-text">Figures et tableaux</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/multilingual.html">
+ <span class="dropdown-text">Articles multilingues</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/doi_batch.html">
+ <span class="dropdown-text">Lots (DOI, SciELO et Redalyc)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/customization.html">
+ <span class="dropdown-text">Personnalisation</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-référence" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Référence</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-référence">    
+        <li>
+    <a class="dropdown-item" href="../articles/reference.html">
+ <span class="dropdown-text">Fonctions du paquet</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/architecture.html">
+ <span class="dropdown-text">Architecture et filtres Lua</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/news.html">
+ <span class="dropdown-text">Nouveautés (NEWS)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">À propos</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-fr" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-globe" role="img">
+</i> 
+ <span class="menu-text">FR</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-fr">    
+        <li>
+    <a class="dropdown-item" href="../#lang-es">
+ <span class="dropdown-text">Español</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../#lang-en">
+ <span class="dropdown-text">English</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../#lang-pt">
+ <span class="dropdown-text">Português</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../#lang-fr">
+ <span class="dropdown-text">Français</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/estedeahora/guri"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Préparation des fichiers</li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../figures/guri_logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../figures/guri_logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sur cette page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#sec-plantillado" id="toc-sec-plantillado" class="nav-link" data-scroll-target="#sec-plantillado">Processus de mise en gabarit</a>
+  <ul class="collapse">
+  <li><a href="#liste-des-styles-de-paragraphe-disponibles" id="toc-liste-des-styles-de-paragraphe-disponibles" class="nav-link" data-scroll-target="#liste-des-styles-de-paragraphe-disponibles">Liste des styles de paragraphe disponibles</a></li>
+  <li><a href="#étapes-de-la-mise-en-gabarit" id="toc-étapes-de-la-mise-en-gabarit" class="nav-link" data-scroll-target="#étapes-de-la-mise-en-gabarit">Étapes de la mise en gabarit</a></li>
+  </ul></li>
+  <li><a href="#sec-content" id="toc-sec-content" class="nav-link" data-scroll-target="#sec-content">Correction du contenu</a></li>
+  <li><a href="#sec-float" id="toc-sec-float" class="nav-link" data-scroll-target="#sec-float">Éléments flottants</a>
+  <ul class="collapse">
+  <li><a href="#enregistrer-les-fichiers-à-part" id="toc-enregistrer-les-fichiers-à-part" class="nav-link" data-scroll-target="#enregistrer-les-fichiers-à-part">Enregistrer les fichiers à part</a></li>
+  <li><a href="#balisage-des-éléments-flottants" id="toc-balisage-des-éléments-flottants" class="nav-link" data-scroll-target="#balisage-des-éléments-flottants">Balisage des éléments flottants</a></li>
+  <li><a href="#renvois-internes-vers-les-éléments-flottants" id="toc-renvois-internes-vers-les-éléments-flottants" class="nav-link" data-scroll-target="#renvois-internes-vers-les-éléments-flottants">Renvois internes vers les éléments flottants</a></li>
+  </ul></li>
+  <li><a href="#sec-references" id="toc-sec-references" class="nav-link" data-scroll-target="#sec-references">Références bibliographiques</a>
+  <ul class="collapse">
+  <li><a href="#extraire-les-références" id="toc-extraire-les-références" class="nav-link" data-scroll-target="#extraire-les-références">Extraire les références</a></li>
+  <li><a href="#vérifier-et-corriger-les-références" id="toc-vérifier-et-corriger-les-références" class="nav-link" data-scroll-target="#vérifier-et-corriger-les-références">Vérifier et corriger les références</a></li>
+  <li><a href="#lier-les-références-dans-le-manuscrit" id="toc-lier-les-références-dans-le-manuscrit" class="nav-link" data-scroll-target="#lier-les-références-dans-le-manuscrit">Lier les références dans le manuscrit</a></li>
+  </ul></li>
+  <li><a href="#sec-appendix" id="toc-sec-appendix" class="nav-link" data-scroll-target="#sec-appendix">Traitement des annexes</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Préparation des fichiers</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>Ce document présente les consignes relatives à l’étape de <em>révision éditoriale</em> ou de <em>correction d’épreuves</em> dans la chaîne de production de <code>~!gurí_</code>.</p>
+<p>À partir du manuscrit accepté à l’issue de l’évaluation par les pairs (<code>.docx</code>), le <em>Correcteur d’épreuves</em> travaille en coordination avec le <em>Coordinateur de production</em> afin de structurer les contenus textuels, les références et les éléments complémentaires de manière à permettre leur transformation automatique en épreuves finales (voir le schéma général dans <a href="../articles/editing.html#fig-esquema">Utilisation de gurí</a>).</p>
+<p>Les tâches spécifiques du <em>Correcteur d’épreuves</em> sont les suivantes :</p>
+<ol type="a">
+<li>Baliser et différencier les blocs de contenu à l’aide du gabarit normalisé (voir <a href="#sec-plantillado">Processus de mise en gabarit</a>).</li>
+<li>Effectuer une relecture complète de l’article afin de corriger les problèmes de rédaction, de grammaire et d’orthographe (voir <a href="#sec-content">Correction du contenu</a>).</li>
+<li>Extraire et baliser les <em>éléments flottants</em> (tableaux et figures) ainsi que leurs renvois internes (voir <a href="#sec-float">Éléments flottants</a>).</li>
+<li>Identifier et lier les références bibliographiques à l’aide de Zotero (voir <a href="#sec-references">Références bibliographiques</a>).</li>
+<li>Mettre en gabarit, corriger ou préparer les annexes lorsqu’il y en a (voir <a href="#sec-appendix">Traitement des annexes</a>).</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Astuce
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Bien que la section consacrée aux <a href="#sec-references">Références bibliographiques</a> figure vers la fin de ce guide afin de suivre l’ordre d’un article, il est plus pratique, dans la réalité, d’importer d’abord la liste bibliographique dans <em>Zotero</em> afin d’insérer les citations au fil de la lecture et de la mise en gabarit du manuscrit.</p>
+</div>
+</div>
+</section>
+<section id="sec-plantillado" class="level1">
+<h1>Processus de mise en gabarit</h1>
+<p>L’<em>objectif de la mise en gabarit</em> est de normaliser, au moyen de <em>styles typographiques</em>, les différentes catégories de texte du manuscrit (titre, sous-titres, corps de texte, citations longues, notes de bas de page, etc.). Ce balisage définit la hiérarchie sémantique de l’article et indique à <code>~!gurí_</code> comment restituer chaque segment en PDF, HTML et XML-JATS.</p>
+<p>Pour réaliser cette opération, utilisez comme base le modèle <code>default.docx</code> (disponible dans <code>_default-files/</code> au sein du dossier de la revue). Il est essentiel de travailler directement à partir de ce fichier, car toute la conversion ultérieure dépend des styles qui y sont définis.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>La mise en gabarit consiste à copier le texte du manuscrit d’origine dans <code>default.docx</code> et à appliquer à chaque bloc le style de paragraphe approprié. Vous ne devez appliquer que des <em>styles typographiques de paragraphe</em> ; les enrichissements de caractère (comme le <strong>gras</strong>, l’<em>italique</em>, le <strong><em>gras italique</em></strong> ou les <span class="smallcaps">petites capitales</span>) s’appliquent à l’aide des commandes habituelles de Microsoft Word.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Veillez à ne pas effacer ces mises en forme locales lors de l’attribution d’un style de paragraphe (une bonne pratique consiste à placer le curseur à l’intérieur du paragraphe sans le sélectionner entièrement avant d’appliquer le style).</p>
+<p>Une fois la mise en gabarit terminée, enregistrez le fichier dans le dossier de l’article en utilisant son identifiant comme nom de fichier (par exemple <code>art302.docx</code>). Dans le cas des traductions d’un article multilingue, ajoutez le suffixe de langue correspondant (par exemple <code>art302_EN.docx</code> ; voir <a href="../articles/multilingual.html">Articles multilingues</a>).</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Comment appliquer les styles typographiques ?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Dans <em>Microsoft Word</em>, ouvrez la galerie ou le volet des styles depuis l’onglet <strong>Accueil</strong>, placez le curseur dans le paragraphe (ou sélectionnez plusieurs paragraphes consécutifs de même nature) et cliquez sur le style correspondant. Répétez l’opération jusqu’à ce qu’aucun bloc ne reste sans style.</p>
+</div>
+</div>
+<section id="liste-des-styles-de-paragraphe-disponibles" class="level2">
+<h2 class="anchored" data-anchor-id="liste-des-styles-de-paragraphe-disponibles">Liste des styles de paragraphe disponibles</h2>
+<p>Utilisez exclusivement les styles suivants du modèle (l’intitulé correspondant dans l’interface anglaise de Word est indiqué entre parenthèses) :</p>
+<ul>
+<li><code>Titre</code> (<code>Title</code>) : titre principal de l’article.</li>
+<li><code>Sous-titre</code> (<code>Subtitle</code>) : sous-titre principal de l’article (le cas échéant).</li>
+<li><code>Titre 1</code> (<code>Heading 1</code>) : intertitres de premier niveau (sans numérotation manuelle si la revue numérote automatiquement).</li>
+<li><code>Titre 2</code> (<code>Heading 2</code>) : intertitres de deuxième niveau.</li>
+<li><code>Titre 3</code> (<code>Heading 3</code>) : intertitres de troisième niveau.</li>
+<li><code>Corps de texte</code> (<code>Body Text</code>) : tous les paragraphes du corps de texte courant.</li>
+<li><code>Texte en bloc</code> (<code>Block Text</code>) : citations textuelles longues et extraits d’entretiens mis en retrait.</li>
+</ul>
+<p>Pour les blocs ou extraits de code informatique, utilisez le style <code>SourceCode</code> (n’utilisez ni <code>Citation</code> ni <code>Blockquote</code>). Pour les formules mathématiques, utilisez l’éditeur d’équations intégré à <em>Microsoft Word</em> dans un paragraphe de style <code>Corps de texte</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les informations relatives aux auteurs, aux affiliations, aux résumés et aux mots-clés ne doivent <strong>pas</strong> subsister dans <code>artXXX.docx</code>, puisqu’elles sont renseignées dans le fichier de métadonnées <code>artXXX.yaml</code>. Les <em>éléments flottants</em> (tableaux et figures) sont remplacés par des marqueurs dédiés (voir <a href="#sec-float">Éléments flottants</a>).</p>
+</div>
+</div>
+</section>
+<section id="étapes-de-la-mise-en-gabarit" class="level2">
+<h2 class="anchored" data-anchor-id="étapes-de-la-mise-en-gabarit">Étapes de la mise en gabarit</h2>
+<p><em>Étape I. Création du fichier</em></p>
+<ol type="1">
+<li>Faites une copie du modèle <code>default.docx</code> depuis <code>_default-files/</code>.</li>
+<li>Ouvrez-la dans <em>Microsoft Word</em>.</li>
+<li>Enregistrez-la dans le dossier de l’article en utilisant son identifiant (par exemple <code>art301.docx</code>).</li>
+</ol>
+<p><em>Étape II. Insertion du texte et attribution des styles</em></p>
+<ol start="4" type="1">
+<li>Copiez et collez le corps du manuscrit original dans le nouveau document.</li>
+<li>Appliquez les styles typographiques de paragraphe disponibles dans le modèle à chaque bloc de texte de l’article.</li>
+</ol>
+</section>
+</section>
+<section id="sec-content" class="level1">
+<h1>Correction du contenu</h1>
+<p>Procédez à une relecture intégrale du manuscrit afin de corriger les fautes d’orthographe, de grammaire et de style conformément aux normes éditoriales de votre revue.</p>
+</section>
+<section id="sec-float" class="level1">
+<h1>Éléments flottants</h1>
+<p>Après la révision stylistique, il convient d’extraire et de baliser les <em>éléments flottants</em> (tableaux et figures) du manuscrit. Cette procédure comporte trois étapes : (a) enregistrer les fichiers dans le dossier <code>float/</code> ; (b) insérer un marqueur (<em>flag</em>) dans le texte ; et (c) baliser les renvois internes.</p>
+<section id="enregistrer-les-fichiers-à-part" class="level2">
+<h2 class="anchored" data-anchor-id="enregistrer-les-fichiers-à-part">Enregistrer les fichiers à part</h2>
+<p>Les tableaux et les figures sont placés dans un sous-dossier nommé exactement <code>float</code> (en minuscules et au singulier) à l’intérieur du dossier de l’article.</p>
+<ul>
+<li><strong>Figures :</strong> dans <em>Microsoft Word</em>, effectuez un clic droit sur l’image et sélectionnez <em>Enregistrer en tant qu’image</em> au format <code>.png</code>, <code>.jpg</code> ou <code>.jpeg</code>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></li>
+<li><strong>Tableaux :</strong> pendant la correction d’épreuves, vous pouvez copier et coller chaque tableau dans un fichier tableur distinct (par exemple Excel) afin de le remettre au <em>Coordinateur de production</em>, qui préparera les versions finales <code>TAB_XX.tex</code> et <code>TAB_XX.html</code> requises par <code>~!gurí_</code> (voir <a href="../articles/floats.html">Figures et tableaux</a>).</li>
+</ul>
+<p>Les fichiers doivent être nommés <code>FIG_XX</code> ou <code>TAB_XX</code>, où <code>XX</code> est un numéro séquentiel à deux chiffres (par exemple <code>FIG_01.png</code>, <code>TAB_02.html</code> et <code>TAB_02.tex</code> ; voir <a href="../articles/editing.html#fig-folder">l’arborescence des dossiers</a>).</p>
+</section>
+<section id="balisage-des-éléments-flottants" class="level2">
+<h2 class="anchored" data-anchor-id="balisage-des-éléments-flottants">Balisage des éléments flottants</h2>
+<p>À l’emplacement du manuscrit où chaque figure ou tableau doit apparaître, remplacez l’élément par un marqueur comprenant :</p>
+<ul>
+<li><strong>Étiquette</strong> (<code>~!include=</code>) : obligatoire. Elle doit correspondre exactement au nom du fichier dans <code>float/</code> sans extension (par exemple <code>FIG_01</code> ou <code>TAB_03</code>). Dans les articles multilingues, la même étiquette de base est utilisée dans toutes les langues (voir <a href="../articles/multilingual.html">Articles multilingues</a>).</li>
+<li><strong>Titre</strong> (<code>~!title=</code>) : obligatoire. Indiquez uniquement l’intitulé descriptif, sans écrire « Figure 1 » ni « Tableau 2 », car ces libellés sont ajoutés automatiquement lors de la composition.</li>
+<li><strong>Source</strong> (<code>~!source=</code>) : facultative. Indiquez uniquement la source (le préfixe « Source : » est généré automatiquement).</li>
+<li><strong>Note</strong> (<code>~!note=</code>) : facultative. À utiliser de manière exceptionnelle pour de brèves précisions (le préfixe « Note : » est ajouté automatiquement).</li>
+</ul>
+<p>Il est préférable de placer chaque marqueur immédiatement après la première mention de l’élément dans le texte. Gardez à l’esprit que, dans la sortie PDF, LaTeX peut déplacer l’élément flottant vers l’emplacement visuel le plus approprié à proximité de ce point.</p>
+<p>Le marqueur doit être saisi dans un paragraphe qui lui est propre (style <code>Corps de texte</code>) sous la forme de paires <code>clé=valeur</code>, chaque clé commençant par un tilde (<code>~</code>)<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> suivi d’un point d’exclamation (<code>!</code>), dans l’ordre <code>~!include=</code> -&gt; <code>~!title=</code> -&gt; <code>~!source=</code> -&gt; <code>~!note=</code>. N’insérez pas d’espace avant le signe <code>=</code> (il est également recommandé de ne pas laisser d’espace après <code>=</code>, bien que <code>~!gurí_</code> tolère les espaces après <code>=</code> et supprime les espaces superflus aux extrémités). Les champs facultatifs (<code>~!source=</code> et <code>~!note=</code>) peuvent rester vides ou être omis s’ils ne s’appliquent pas.</p>
+<div id="tbl-keyvalue" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-keyvalue-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Récapitulatif des champs pour le balisage des éléments flottants
+</figcaption>
+<div aria-describedby="tbl-keyvalue-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 40%">
+<col style="width: 22%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Clé=Valeur</th>
+<th>Description de <code>valeur</code></th>
+<th style="text-align: center;">Obligatoire</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>~!include=valeur</code></td>
+<td>Étiquette et nom de base du fichier dans <code>float/</code> (sans extension).</td>
+<td style="text-align: center;">x</td>
+<td><code>~!include=FIG_01</code></td>
+</tr>
+<tr class="even">
+<td><code>~!title=valeur</code></td>
+<td>Titre de la figure ou du tableau (sans libellé ni numéro).</td>
+<td style="text-align: center;">x</td>
+<td><code>~!title=Répartition des cas par année.</code></td>
+</tr>
+<tr class="odd">
+<td><code>~!source=valeur</code></td>
+<td>Source de la figure ou du tableau.</td>
+<td style="text-align: center;"></td>
+<td><code>~!source=Élaboration propre d'après les données de l'INSEE.</code></td>
+</tr>
+<tr class="even">
+<td><code>~!note=valeur</code></td>
+<td>Brève note explicative associée à l’élément.</td>
+<td style="text-align: center;"></td>
+<td><code>~!note=Les valeurs correspondent au premier semestre.</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Tous les champs d’un même marqueur doivent appartenir au même paragraphe, mais vous pouvez les séparer visuellement par des retours à la ligne forcés (<code>Maj</code> + <code>Entrée</code>), comme l’illustre <code>FIG_01</code> sur la <a href="#fig-marking" class="quarto-xref">Figure&nbsp;1</a>. Si vous le souhaitez, vous pouvez surligner ce paragraphe en couleur afin de le repérer rapidement lors de la relecture.</p>
+<div id="fig-marking" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-marking-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/float_elements.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-marking-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Exemple de balisage d’éléments flottants
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Automatiser le bloc de balisage dans <em>Microsoft Word</em>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pour gagner du temps, vous pouvez enregistrer dans <em>Microsoft Word</em> un bloc réutilisable contenant la structure de base (vous pouvez la copier sans mise en forme depuis le bloc d’exemple placé à la fin de <code>default.docx</code>) :</p>
+<pre class="text"><code>~!include= ~!title= ~!source= ~!note=</code></pre>
+<ol type="1">
+<li>Sélectionnez ce texte, puis allez dans l’onglet <strong>Insertion</strong> -&gt; <strong>QuickPart</strong> -&gt; <strong>Enregistrer la sélection dans la galerie de composants QuickPart</strong>.</li>
+<li>Attribuez-lui un nom explicite (par exemple <em>Balisage d’élément flottant</em>) et, dans <strong>Options</strong>, choisissez <em>Insérer le contenu dans son propre paragraphe</em>.</li>
+<li>Vous pourrez dès lors l’insérer depuis <strong>Insertion</strong> -&gt; <strong>QuickPart</strong> (voir <a href="#fig-float-block" class="quarto-xref">Figure&nbsp;2</a>) ou le gérer via l’<em>Organisateur de blocs de construction</em>. À la fermeture de Word, enregistrez les modifications apportées au modèle si le logiciel vous y invite.</li>
+</ol>
+<div id="fig-float-block" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-float-block-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/float-block.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-float-block-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Exemple d’insertion automatique d’un bloc de balisage
+</figcaption>
+</figure>
+</div>
+<p>Vous pouvez également lui associer un raccourci clavier via <strong>Fichier</strong> -&gt; <strong>Options</strong> -&gt; <strong>Personnaliser le ruban</strong> -&gt; <strong>Raccourcis clavier : Personnaliser…</strong>, en choisissant la catégorie <em>Blocs de construction</em> puis votre bloc enregistré (par exemple <code>Ctrl</code> + <code>Alt</code> + <code>M</code>).</p>
+</div>
+</div>
+</section>
+<section id="renvois-internes-vers-les-éléments-flottants" class="level2">
+<h2 class="anchored" data-anchor-id="renvois-internes-vers-les-éléments-flottants">Renvois internes vers les éléments flottants</h2>
+<p>Toutes les mentions de figures ou de tableaux dans le texte doivent être balisées à l’aide de <code>&lt;!FIG_XX&gt;</code> ou <code>&lt;!TAB_XX&gt;</code>, avec un numéro à deux chiffres. Idéalement, chaque élément flottant inclus dans l’article devrait faire l’objet d’au moins un renvoi dans le corps du texte.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Exemple de renvoi interne vers des éléments flottants
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Si le texte original indique :</p>
+<blockquote class="blockquote">
+<p>Comme le montre la Figure 1, ce phénomène […] Tandis que dans le Tableau 2, on observe un autre comportement.</p>
+</blockquote>
+<p>Il doit être remplacé par :</p>
+<blockquote class="blockquote">
+<p>Comme le montre la <code>&lt;!FIG_01&gt;</code>, ce phénomène […] Tandis que dans le <code>&lt;!TAB_02&gt;</code>, on observe un autre comportement.</p>
+</blockquote>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-references" class="level1">
+<h1>Références bibliographiques</h1>
+<section id="extraire-les-références" class="level2">
+<h2 class="anchored" data-anchor-id="extraire-les-références">Extraire les références</h2>
+<p>Copiez la liste bibliographique figurant à la fin du manuscrit original et collez-la dans <a href="https://anystyle.io/">AnyStyle</a>. Cliquez sur <em>Parse references</em> et téléchargez le fichier au format <strong>BibTeX</strong> (<code>.bib</code>). Il est recommandé de le renommer avec un identifiant explicite de l’article (par exemple <code>REVUE_N25_304.bib</code>).</p>
+</section>
+<section id="vérifier-et-corriger-les-références" class="level2">
+<h2 class="anchored" data-anchor-id="vérifier-et-corriger-les-références">Vérifier et corriger les références</h2>
+<p>Ouvrez <em>Zotero</em> et importez le fichier <code>.bib</code> via <code>Fichier -&gt; Importer...</code> en sélectionnant <em>Un fichier (BibTeX, RIS, Zotero RDF, etc.)</em> et en vérifiant que l’option <em>Placer les collections et documents importés dans une nouvelle collection</em> est cochée. Contrôlez chaque notice de la collection afin de vérifier les auteurs, années, titres, volumes, pages et DOI.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Lors de la conversion, <code>~!gurí_</code> valide et normalise automatiquement les DOI présents dans les références bibliographiques. Si une référence comporte un DOI mal formé, le processus s’interrompt en signalant l’erreur afin que vous puissiez la corriger dans Zotero avant de produire les sorties définitives.</p>
+</div>
+</div>
+</section>
+<section id="lier-les-références-dans-le-manuscrit" class="level2">
+<h2 class="anchored" data-anchor-id="lier-les-références-dans-le-manuscrit">Lier les références dans le manuscrit</h2>
+<p>Avec <em>Zotero</em> ouvert, insérez les citations dans <em>Microsoft Word</em> en les liant aux notices de la collection de l’article. Si vous repérez une citation dont la référence manque dans la bibliographie de l’auteur, surlignez-la en couleur et consultez l’équipe éditoriale pour l’ajouter ou la supprimer. Les références listées en fin d’article qui ne sont pas citées dans le texte sont automatiquement écartées.</p>
+<p>À la fin du manuscrit, ajoutez un intertitre de niveau 1 (<code>Titre 1</code>) portant l’intitulé de la section bibliographique (par exemple <em>Références bibliographiques</em>), suivi de la bibliographie générée à l’aide du bouton <strong>Add/Edit Bibliography</strong> du module Zotero pour Word.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Installation de <em>Zotero</em> et configuration de l’environnement de travail
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Les références doivent être gérées exclusivement avec <a href="https://www.zotero.org/">Zotero</a> (<em>Mendeley</em> et <em>EndNote</em> ne sont pas pris en charge). Vérifiez que l’onglet <strong>Zotero</strong> apparaît bien dans <em>Microsoft Word</em> ; à défaut, installez le module depuis les préférences de Zotero.</p>
+<p>Il est en outre conseillé d’installer l’extension <a href="https://retorque.re/zotero-better-bibtex/installation/">Better BibTeX</a> en téléchargeant le fichier <code>.xpi</code> de la dernière version (<em>latest release</em>) et en l’installant dans Zotero via <code>Outils -&gt; Modules complémentaires -&gt; Installer un module depuis un fichier...</code>. Après avoir redémarré Zotero, rendez-vous dans <code>Outils -&gt; Better BibTeX -&gt; Préférences</code> :</p>
+<ul>
+<li>Définissez une formule de clé de citation (<em>Citation key formula</em>), par exemple <code>auth.capitalize + year</code>.</li>
+<li>Dans <em>Keep keys unique</em>, sélectionnez <code>across all libraries</code>.</li>
+<li>Dans <em>On conflict with a pinned key, non-pinned keys will be</em>, sélectionnez <code>postfixed (causes key changes)</code>.</li>
+</ul>
+<p>Enfin, vous pouvez configurer un raccourci rapide dans <em>Microsoft Word</em> pour insérer ou modifier des citations : allez dans <code>Fichier -&gt; Options -&gt; Personnaliser le ruban -&gt; Raccourcis clavier : Personnaliser...</code>, choisissez la catégorie <strong>Macros</strong>, sélectionnez <code>ZoteroAddEditCitation</code> et attribuez une combinaison commode (par exemple <code>Alt</code> + <code>Z</code>).</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-appendix" class="level1">
+<h1>Traitement des annexes</h1>
+<p>Les annexes rassemblent des matériaux complémentaires autonomes : tableaux ou figures supplémentaires, précisions méthodologiques, démonstrations mathématiques ou inventaires de sources documentaires qui ne relèvent pas de la bibliographie scientifique ordinaire.</p>
+<p>Chaque annexe doit être enregistrée dans un fichier <code>.docx</code> distinct au sein du dossier de l’article, nommé à partir de l’identifiant de l’article suivi de <code>_app</code> et d’un chiffre séquentiel : par exemple <code>art302_app1.docx</code> et <code>art302_app2.docx</code>.</p>
+<p>Les annexes sont préparées à partir du même modèle <code>default.docx</code>, en suivant les mêmes règles pour les styles, les éléments flottants et les citations. Chaque annexe doit débuter par un intertitre de premier niveau (<code>Titre 1</code>) de la forme <code>Annexe A. Titre de l'annexe</code>, et utiliser <code>Titre 2</code> pour ses sous-sections internes.</p>
+
+
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Notes de bas de page</h2>
+
+<ol>
+<li id="fn1"><p>Même si un type de bloc inhabituel peut exceptionnellement se présenter, les styles inclus dans le modèle couvrent la grande majorité des cas rencontrés dans un article scientifique.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Un <em>style typographique de paragraphe</em> qualifie un bloc complet de texte (corps de texte, intertitre, citation en bloc, etc.). Les <em>styles de caractère</em>, en revanche, mettent en évidence des segments porteurs d’une valeur sémantique particulière à l’intérieur d’un paragraphe.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Conservez une seule extension par étiquette de figure dans <code>float/</code> (par exemple <code>FIG_01.png</code>).<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Sur un clavier AZERTY sous Windows, le tilde s’obtient généralement avec <code>Alt Gr</code> + <code>2</code> (suivi d’un espace) ou <code>Alt</code> + <code>126</code> ; sous macOS, avec <code>Option</code> + <code>N</code>.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var defaultLang = "es";
+  var supported = ["es", "en", "pt", "fr"];
+  var currentLang = (document.documentElement.lang || defaultLang).toLowerCase().split("-")[0];
+  if (supported.indexOf(currentLang) === -1) {
+    currentLang = defaultLang;
+  }
+
+  var offsetMeta = document.querySelector('meta[name="quarto:offset"]');
+  var offset = offsetMeta ? offsetMeta.getAttribute("content") || "./" : "./";
+  var depth = (offset.match(/\.\.\//g) || []).length;
+
+  var pathname = window.location.pathname || "/";
+  var endsWithSlash = pathname.endsWith("/");
+  var segments = pathname.split("/").filter(function (s) { return s.length > 0; });
+
+  var relPage;
+  if (endsWithSlash) {
+    var dirParts = depth > 0 ? segments.slice(-depth) : [];
+    relPage = (dirParts.length ? dirParts.join("/") + "/" : "") + "index.html";
+  } else {
+    var take = depth + 1;
+    relPage = segments.length >= take ? segments.slice(-take).join("/") : "index.html";
+  }
+
+  if (relPage === "404.html" || relPage === "404") {
+    relPage = "index.html";
+  }
+
+  var upLevels = depth + (currentLang === defaultLang ? 0 : 1);
+  var siteRoot = upLevels > 0 ? "../".repeat(upLevels) : "./";
+  var hash = window.location.hash || "";
+
+  supported.forEach(function (lang) {
+    var links = document.querySelectorAll('a[href$="#lang-' + lang + '"]');
+    links.forEach(function (link) {
+      var prefix = lang === defaultLang ? "" : lang + "/";
+      link.setAttribute("href", siteRoot + prefix + relPage + hash);
+      if (lang === currentLang) {
+        link.classList.add("active");
+        link.setAttribute("aria-current", "page");
+      }
+    });
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/estedeahora\.github\.io\/guri\/fr\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

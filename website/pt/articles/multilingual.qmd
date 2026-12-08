@@ -1,0 +1,101 @@
+---
+title: 'Artigos multilíngues'
+---
+
+A partir da versão `1.1.0`, `~!gurí_` permite produzir artigos em dois ou mais idiomas com base em um manuscrito principal, um ou mais manuscritos traduzidos e um único arquivo de metadados compartilhado.
+
+# Preparação dos arquivos
+
+Salve juntos na pasta do artigo o manuscrito principal, cada tradução e o arquivo YAML comum:
+
+``` text
+art301_free-kick/
+├── art301.docx       # manuscrito principal (por exemplo, em espanhol)
+├── art301_EN.docx    # tradução para o inglês
+├── art301.yaml       # metadados compartilhados de todas as versões
+└── float/            # figuras e tabelas (base e variantes por idioma)
+```
+
+O manuscrito principal leva o identificador do artigo sem sufixo (`art301.docx`), qualquer que seja o seu idioma. Cada tradução é nomeada acrescentando-se um sublinhado e o código de idioma de duas letras maiúsculas antes de `.docx`. `{guri}` 1.1.0 reconhece os códigos `EN`, `ES`, `PT`, `FR`, `IT`, `DE`, `ZH` e `LA`. Qualquer sufixo de duas letras maiúsculas fora dessa lista interrompe o processo com erro; arquivos auxiliares que não seguem esse padrão (como `art301_orig.docx`) são ignorados.
+
+Todos os documentos Word (principal e traduções) devem ser preparados seguindo as mesmas diretrizes de [Preparação de arquivos](proofreading.qmd).
+
+# Metadados compartilhados em `artXXX.yaml`
+
+No bloco `metadata`, preencha os campos correspondentes ao idioma principal do artigo. Em `metadata_lang`, adicione uma entrada para cada idioma adicional, usando o código de idioma em minúsculas (`lang`), o título traduzido (`title`) e, quando aplicáveis, `subtitle`, `abstract` e `keyword`. Se o idioma principal do artigo diferir do idioma global definido em `_journal.yaml`, declare-o em `customized.artic-lang`.
+
+O trecho a seguir ilustra os blocos específicos de um artigo bilíngue (que convivem com `article`, `author`, `affiliation` e `history` no mesmo YAML):
+
+``` yaml
+metadata:
+  title: Execução de cobranças de falta no futebol
+  subtitle: Uma análise científica
+  abstract: |
+    Este artigo analisa os fatores que incidem na execução de cobranças de falta.
+  keyword:
+    - Futebol
+    - Cobranças de falta
+metadata_lang:
+  - lang: en
+    title: Free Kicks in Football
+    subtitle: A Scientific Analysis
+    abstract: |
+      This article analyzes the factors involved in executing free kicks.
+    keyword:
+      - Football
+      - Free kicks
+    # heading: Research Article   # Opcional: nome da seção traduzido para SciELO
+customized:
+  artic-lang: pt
+```
+
+- Se o idioma de uma entrada em `metadata_lang` não for `es`, `en` nem `pt`, inclua também `abstract_title` e `keyword_title`.
+- É possível incluir uma entrada em `metadata_lang` apenas com metadados traduzidos (sem arquivo `artXXX_LL.docx`); nesse caso, os metadados traduzidos são incorporados às saídas sem gerar composições finais nem corpo traduzido para esse idioma.
+- O campo opcional `heading` dentro de cada entrada de `metadata_lang` permite declarar o nome traduzido da seção no `<sub-article>` de lotes SciELO.
+
+# Citações e referências bibliográficas
+
+Insira as citações no manuscrito principal e em cada tradução utilizando o Zotero com os mesmos registros bibliográficos. `~!gurí_` exige simetria exata no conjunto de identificadores citados entre o texto principal e cada tradução. A ordem de aparição e os localizadores (como números de página) podem variar livremente conforme a redação de cada idioma. Caso uma referência apareça apenas em uma das versões ou proceda de um registro distinto no Zotero, a geração é interrompida informando quais identificadores faltam em cada documento.
+
+# Figuras e tabelas por idioma {#sec-multilingual-floats}
+
+Em todos os manuscritos (principal e traduções), utilize sempre a **etiqueta base** sem sufixo de idioma: por exemplo, `~!include=FIG_01` e `<!FIG_01>` no texto. Redija `~!title=`, `~!source=` e `~!note=` no idioma correspondente a cada documento Word.
+
+Na pasta `float/`, salve os arquivos do idioma principal sem sufixo e adicione o sufixo de idioma em maiúsculas às variantes traduzidas correspondentes:
+
+| Elemento | Arquivo base (obrigatório) | Variante traduzida (exemplo em inglês) |
+|----------|----------------------------|----------------------------------------|
+| Figura | `FIG_01.png` | `FIG_01_EN.png` |
+| Tabela para HTML e XML | `TAB_01.html` | `TAB_01_EN.html` |
+| Tabela para TeX e PDF | `TAB_01.tex` | `TAB_01_EN.tex` |
+
+- O arquivo base é sempre obrigatório, mesmo quando todas as traduções dispõem de sua própria variante.
+- Se, para uma tradução e formato, não existir o arquivo com sufixo de idioma, `~!gurí_` reutiliza automaticamente o arquivo base e emite um único aviso consolidado indicando quais elementos recorreram à versão base. Verifique esses avisos antes de publicar, especialmente quando imagens ou tabelas contêm texto traduzível.
+
+# Geração e verificação
+
+A revista de exemplo inclui o artigo bilíngue `art301_free-kick` (espanhol e inglês). Após criar a revista de exemplo (ver [Início rápido](get_started.qmd)), pode testá-lo executando:
+
+``` r
+library(guri)
+resultado <- guri_outputs(
+  art_id = "art301",
+  issue = "vol10num1",
+  journal = "example",
+  pdf = FALSE
+)
+resultado
+```
+
+Para incluir também os PDF, repita a execução com `pdf = TRUE` (requer TinyTeX instalado). As saídas geradas em `_output/` e nos lotes posteriores organizam-se da seguinte forma:
+
+| Produto | Comportamento em artigos multilíngues |
+|---------|---------------------------------------|
+| HTML | Um arquivo por idioma (`art301.html`, `art301_EN.html`). |
+| PDF | Um arquivo por idioma quando `pdf = TRUE` (`art301.pdf`, `art301_EN.pdf`). |
+| XML-JATS editorial | Um único arquivo `art301.xml` com o corpo principal e cada tradução em um bloco `<sub-article>`. |
+| Lote Crossref (DOI) | Mantém um único registro e um único DOI por artigo. |
+| Lote SciELO (SPS 1.9) | Inclui o XML com `<sub-article>` (com notas de rodapé separadas e `xml:lang` em `<kwd-group>`), o PDF principal, os PDF traduzidos (`<prefixo>-<ll>.pdf`) e as figuras. |
+| Lote Redalyc | Inclui o XML com a tradução e `<mixed-citation>`, o PDF principal e as figuras. |
+
+Antes de publicar, revise cada HTML e PDF para verificar se títulos, cabeçalhos, citações, notas de rodapé e elementos flutuantes correspondem ao respectivo idioma, e comprove que o bloco `<sub-article>` do XML reflete corretamente cada tradução.

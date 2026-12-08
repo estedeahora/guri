@@ -1,0 +1,26 @@
+---
+title: 'News and changelog (NEWS)'
+---
+
+This changelog summarizes the updates introduced in each release of `{guri}`, matching the repository's [`NEWS.md`](https://github.com/estedeahora/guri/blob/main/NEWS.md) file.
+
+# `guri 1.1.0`
+
+- **Multilingual articles:** generates separate per-language HTML and PDF files from a primary manuscript (`artXXX.docx`) and language-suffixed translations (`artXXX_EN.docx`, `artXXX_PT.docx`, `artXXX_FR.docx`, etc., supporting `EN`, `ES`, `PT`, `FR`, `IT`, `DE`, `ZH`, and `LA`), while ignoring `_orig` auxiliary files. Editorial XML-JATS 1.3 and SciELO XML combine the primary article and all translations into a single file via `<sub-article>`. Each translation requires a matching entry in `metadata_lang` and exact citation-identifier symmetry with the primary manuscript (see [Multilingual articles](multilingual.qmd)).
+- **Multilingual figures and tables and more flexible markup:** Word markers always use the base identifier (`~!include=FIG_01`, `~!include=TAB_01`), and translations resolve `<LABEL>_<LL>.<ext>` in `float/` with automatic fallback to the required base file and a single consolidated warning per language. In addition, float markers accept spaces after `=` and trim leading/trailing whitespace.
+- **Unified editorial batches with `guri_batch()`:** adds package assembly for **SciELO** (SPS 1.9, with `<sub-article>`, per-translation footnotes, `xml:lang` on `<kwd-group>`, and translated PDFs `<prefix>-<ll>.pdf`), **Redalyc** (preserving `<element-citation>` and adding `<mixed-citation>`), and **Crossref** (single DOI per article, rejection of duplicate DOIs, and support for multiple affiliations per author; see [Editorial batches](doi_batch.qmd)).
+- **Pandoc `3.5` and fast non-PDF mode:** automatically selects Pandoc `3.5` in both `guri_outputs()` and `guri_batch()`. The new `guri_outputs(..., pdf = FALSE)` argument lets you generate and inspect HTML and XML-JATS outputs without compiling PDFs or requiring TinyTeX.
+- **HTML indexing metadata, DOI validation, and advanced tables:** adds web indexing metadata in HTML (`index_metadata.html`, automatically copied by `guri_config_journal()`), validates and normalizes bibliographic reference DOIs with a warning (aborting on malformed DOIs), and improves support for tables (`longtable`, `tabularray`'s `longtblr`, and `landscape` orientation) as well as JATS metadata.
+
+# `guri 1.0.0`
+
+Baseline release used in editorial production (starting from issue 21 of the journal *Quid 16*, origin commit `b4c3e24b27b646aa041f47c0f784a2d17c719a49`).
+
+## Production baseline features
+
+- Packaged the complete editorial workflow as an installable R package with a streamlined API and cross-platform path handling (`file.path` / `{fs}`).
+- Built-in installation of external dependencies (Pandoc and TinyTeX with LaTeX packages) via `guri_install()`.
+- Unified format conversion through the internal `guri_convert()` function, with support for per-stage custom Lua filters in `_config/`.
+- Improved console output using `{cli}` and safe working-directory restoration via `on.exit()`.
+- Support for non-Spanish primary journal languages, articles whose language differs from the journal's language, and multilingual metadata.
+- Updated Pandoc 3.x templates, documentation, and bundled examples (including the optional example journal created by `guri_make_journal()`).

@@ -1,0 +1,10 @@
+---
+title: "Página no encontrada"
+---
+
+La página solicitada no existe o fue movida. Puede utilizar el buscador o volver al inicio en su idioma:
+
+- [Español (inicio)](index.qmd)
+- [English (home)](en/index.html)
+- [Português (início)](pt/index.html)
+- [Français (accueil)](fr/index.html)

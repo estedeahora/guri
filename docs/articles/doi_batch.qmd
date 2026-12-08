@@ -1,7 +1,0 @@
----
-title: 'Configuración de los datos para el depósito DOI en Crossref'
----
-
-::: callout-important
-Esta es una versión preliminar y en proceso de construcción. Muchos aspectos pueden cambiar drásticamente (incluso en sólo un par de días). Tenga presente este aspecto y revise siempre la que esté trabajando con última versión antes de iniciar esta etapa del trabajo editorial.
-:::

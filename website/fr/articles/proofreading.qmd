@@ -1,0 +1,195 @@
+---
+title: 'Préparation des fichiers'
+---
+
+# Introduction
+
+Ce document présente les consignes relatives à l'étape de *révision éditoriale* ou de *correction d'épreuves* dans la chaîne de production de `~!gurí_`.
+
+À partir du manuscrit accepté à l'issue de l'évaluation par les pairs (`.docx`), le *Correcteur d'épreuves* travaille en coordination avec le *Coordinateur de production* afin de structurer les contenus textuels, les références et les éléments complémentaires de manière à permettre leur transformation automatique en épreuves finales (voir le schéma général dans [Utilisation de gurí](editing.qmd#fig-esquema)).
+
+Les tâches spécifiques du *Correcteur d'épreuves* sont les suivantes :
+
+(a) Baliser et différencier les blocs de contenu à l'aide du gabarit normalisé (voir [Processus de mise en gabarit](#sec-plantillado)).
+(b) Effectuer une relecture complète de l'article afin de corriger les problèmes de rédaction, de grammaire et d'orthographe (voir [Correction du contenu](#sec-content)).
+(c) Extraire et baliser les *éléments flottants* (tableaux et figures) ainsi que leurs renvois internes (voir [Éléments flottants](#sec-float)).
+(d) Identifier et lier les références bibliographiques à l'aide de Zotero (voir [Références bibliographiques](#sec-references)).
+(e) Mettre en gabarit, corriger ou préparer les annexes lorsqu'il y en a (voir [Traitement des annexes](#sec-appendix)).
+
+::: callout-tip
+Bien que la section consacrée aux [Références bibliographiques](#sec-references) figure vers la fin de ce guide afin de suivre l'ordre d'un article, il est plus pratique, dans la réalité, d'importer d'abord la liste bibliographique dans *Zotero* afin d'insérer les citations au fil de la lecture et de la mise en gabarit du manuscrit.
+:::
+
+# Processus de mise en gabarit {#sec-plantillado}
+
+L'*objectif de la mise en gabarit* est de normaliser, au moyen de *styles typographiques*, les différentes catégories de texte du manuscrit (titre, sous-titres, corps de texte, citations longues, notes de bas de page, etc.). Ce balisage définit la hiérarchie sémantique de l'article et indique à `~!gurí_` comment restituer chaque segment en PDF, HTML et XML-JATS.
+
+Pour réaliser cette opération, utilisez comme base le modèle `default.docx` (disponible dans `_default-files/` au sein du dossier de la revue). Il est essentiel de travailler directement à partir de ce fichier, car toute la conversion ultérieure dépend des styles qui y sont définis.[^1]
+
+[^1]: Même si un type de bloc inhabituel peut exceptionnellement se présenter, les styles inclus dans le modèle couvrent la grande majorité des cas rencontrés dans un article scientifique.
+
+La mise en gabarit consiste à copier le texte du manuscrit d'origine dans `default.docx` et à appliquer à chaque bloc le style de paragraphe approprié. Vous ne devez appliquer que des *styles typographiques de paragraphe* ; les enrichissements de caractère (comme le **gras**, l'*italique*, le ***gras italique*** ou les [petites capitales]{.smallcaps}) s'appliquent à l'aide des commandes habituelles de Microsoft Word.[^2] Veillez à ne pas effacer ces mises en forme locales lors de l'attribution d'un style de paragraphe (une bonne pratique consiste à placer le curseur à l'intérieur du paragraphe sans le sélectionner entièrement avant d'appliquer le style).
+
+[^2]: Un *style typographique de paragraphe* qualifie un bloc complet de texte (corps de texte, intertitre, citation en bloc, etc.). Les *styles de caractère*, en revanche, mettent en évidence des segments porteurs d'une valeur sémantique particulière à l'intérieur d'un paragraphe.
+
+Une fois la mise en gabarit terminée, enregistrez le fichier dans le dossier de l'article en utilisant son identifiant comme nom de fichier (par exemple `art302.docx`). Dans le cas des traductions d'un article multilingue, ajoutez le suffixe de langue correspondant (par exemple `art302_EN.docx` ; voir [Articles multilingues](multilingual.qmd)).
+
+::: callout-note
+## Comment appliquer les styles typographiques ?
+
+Dans *Microsoft Word*, ouvrez la galerie ou le volet des styles depuis l'onglet **Accueil**, placez le curseur dans le paragraphe (ou sélectionnez plusieurs paragraphes consécutifs de même nature) et cliquez sur le style correspondant. Répétez l'opération jusqu'à ce qu'aucun bloc ne reste sans style.
+:::
+
+## Liste des styles de paragraphe disponibles
+
+Utilisez exclusivement les styles suivants du modèle (l'intitulé correspondant dans l'interface anglaise de Word est indiqué entre parenthèses) :
+
+- `Titre` (`Title`) : titre principal de l'article.
+- `Sous-titre` (`Subtitle`) : sous-titre principal de l'article (le cas échéant).
+- `Titre 1` (`Heading 1`) : intertitres de premier niveau (sans numérotation manuelle si la revue numérote automatiquement).
+- `Titre 2` (`Heading 2`) : intertitres de deuxième niveau.
+- `Titre 3` (`Heading 3`) : intertitres de troisième niveau.
+- `Corps de texte` (`Body Text`) : tous les paragraphes du corps de texte courant.
+- `Texte en bloc` (`Block Text`) : citations textuelles longues et extraits d'entretiens mis en retrait.
+
+Pour les blocs ou extraits de code informatique, utilisez le style `SourceCode` (n'utilisez ni `Citation` ni `Blockquote`). Pour les formules mathématiques, utilisez l'éditeur d'équations intégré à *Microsoft Word* dans un paragraphe de style `Corps de texte`.
+
+::: callout-note
+Les informations relatives aux auteurs, aux affiliations, aux résumés et aux mots-clés ne doivent **pas** subsister dans `artXXX.docx`, puisqu'elles sont renseignées dans le fichier de métadonnées `artXXX.yaml`. Les *éléments flottants* (tableaux et figures) sont remplacés par des marqueurs dédiés (voir [Éléments flottants](#sec-float)).
+:::
+
+## Étapes de la mise en gabarit
+
+*Étape I. Création du fichier*
+
+1. Faites une copie du modèle `default.docx` depuis `_default-files/`.
+2. Ouvrez-la dans *Microsoft Word*.
+3. Enregistrez-la dans le dossier de l'article en utilisant son identifiant (par exemple `art301.docx`).
+
+*Étape II. Insertion du texte et attribution des styles*
+
+4. Copiez et collez le corps du manuscrit original dans le nouveau document.
+5. Appliquez les styles typographiques de paragraphe disponibles dans le modèle à chaque bloc de texte de l'article.
+
+# Correction du contenu {#sec-content}
+
+Procédez à une relecture intégrale du manuscrit afin de corriger les fautes d'orthographe, de grammaire et de style conformément aux normes éditoriales de votre revue.
+
+# Éléments flottants {#sec-float}
+
+Après la révision stylistique, il convient d'extraire et de baliser les *éléments flottants* (tableaux et figures) du manuscrit. Cette procédure comporte trois étapes : (a) enregistrer les fichiers dans le dossier `float/` ; (b) insérer un marqueur (*flag*) dans le texte ; et (c) baliser les renvois internes.
+
+## Enregistrer les fichiers à part
+
+Les tableaux et les figures sont placés dans un sous-dossier nommé exactement `float` (en minuscules et au singulier) à l'intérieur du dossier de l'article.
+
+- **Figures :** dans *Microsoft Word*, effectuez un clic droit sur l'image et sélectionnez *Enregistrer en tant qu'image* au format `.png`, `.jpg` ou `.jpeg`.[^6]
+- **Tableaux :** pendant la correction d'épreuves, vous pouvez copier et coller chaque tableau dans un fichier tableur distinct (par exemple Excel) afin de le remettre au *Coordinateur de production*, qui préparera les versions finales `TAB_XX.tex` et `TAB_XX.html` requises par `~!gurí_` (voir [Figures et tableaux](floats.qmd)).
+
+[^6]: Conservez une seule extension par étiquette de figure dans `float/` (par exemple `FIG_01.png`).
+
+Les fichiers doivent être nommés `FIG_XX` ou `TAB_XX`, où `XX` est un numéro séquentiel à deux chiffres (par exemple `FIG_01.png`, `TAB_02.html` et `TAB_02.tex` ; voir [l'arborescence des dossiers](editing.qmd#fig-folder)).
+
+## Balisage des éléments flottants
+
+À l'emplacement du manuscrit où chaque figure ou tableau doit apparaître, remplacez l'élément par un marqueur comprenant :
+
+- **Étiquette** (`~!include=`) : obligatoire. Elle doit correspondre exactement au nom du fichier dans `float/` sans extension (par exemple `FIG_01` ou `TAB_03`). Dans les articles multilingues, la même étiquette de base est utilisée dans toutes les langues (voir [Articles multilingues](multilingual.qmd)).
+- **Titre** (`~!title=`) : obligatoire. Indiquez uniquement l'intitulé descriptif, sans écrire « Figure 1 » ni « Tableau 2 », car ces libellés sont ajoutés automatiquement lors de la composition.
+- **Source** (`~!source=`) : facultative. Indiquez uniquement la source (le préfixe « Source : » est généré automatiquement).
+- **Note** (`~!note=`) : facultative. À utiliser de manière exceptionnelle pour de brèves précisions (le préfixe « Note : » est ajouté automatiquement).
+
+Il est préférable de placer chaque marqueur immédiatement après la première mention de l'élément dans le texte. Gardez à l'esprit que, dans la sortie PDF, LaTeX peut déplacer l'élément flottant vers l'emplacement visuel le plus approprié à proximité de ce point.
+
+Le marqueur doit être saisi dans un paragraphe qui lui est propre (style `Corps de texte`) sous la forme de paires `clé=valeur`, chaque clé commençant par un tilde (`~`)[^7] suivi d'un point d'exclamation (`!`), dans l'ordre `~!include=` -> `~!title=` -> `~!source=` -> `~!note=`. N'insérez pas d'espace avant le signe `=` (il est également recommandé de ne pas laisser d'espace après `=`, bien que `~!gurí_` tolère les espaces après `=` et supprime les espaces superflus aux extrémités). Les champs facultatifs (`~!source=` et `~!note=`) peuvent rester vides ou être omis s'ils ne s'appliquent pas.
+
+[^7]: Sur un clavier AZERTY sous Windows, le tilde s'obtient généralement avec `Alt Gr` + `2` (suivi d'un espace) ou `Alt` + `126` ; sous macOS, avec `Option` + `N`.
+
+| Clé=Valeur | Description de `valeur` | Obligatoire | Exemple |
+|-------------|------------------------|:-----------:|---------|
+| `~!include=valeur` | Étiquette et nom de base du fichier dans `float/` (sans extension). | x | `~!include=FIG_01` |
+| `~!title=valeur` | Titre de la figure ou du tableau (sans libellé ni numéro). | x | `~!title=Répartition des cas par année.` |
+| `~!source=valeur` | Source de la figure ou du tableau. | | `~!source=Élaboration propre d'après les données de l'INSEE.` |
+| `~!note=valeur` | Brève note explicative associée à l'élément. | | `~!note=Les valeurs correspondent au premier semestre.` |
+
+: Récapitulatif des champs pour le balisage des éléments flottants {#tbl-keyvalue}
+
+Tous les champs d'un même marqueur doivent appartenir au même paragraphe, mais vous pouvez les séparer visuellement par des retours à la ligne forcés (`Maj` + `Entrée`), comme l'illustre `FIG_01` sur la @fig-marking. Si vous le souhaitez, vous pouvez surligner ce paragraphe en couleur afin de le repérer rapidement lors de la relecture.
+
+![Exemple de balisage d'éléments flottants](../figures/float_elements.png){#fig-marking}
+
+::: callout-tip
+## Automatiser le bloc de balisage dans *Microsoft Word*
+
+Pour gagner du temps, vous pouvez enregistrer dans *Microsoft Word* un bloc réutilisable contenant la structure de base (vous pouvez la copier sans mise en forme depuis le bloc d'exemple placé à la fin de `default.docx`) :
+
+``` text
+~!include= ~!title= ~!source= ~!note=
+```
+
+1. Sélectionnez ce texte, puis allez dans l'onglet **Insertion** -> **QuickPart** -> **Enregistrer la sélection dans la galerie de composants QuickPart**.
+2. Attribuez-lui un nom explicite (par exemple *Balisage d'élément flottant*) et, dans **Options**, choisissez *Insérer le contenu dans son propre paragraphe*.
+3. Vous pourrez dès lors l'insérer depuis **Insertion** -> **QuickPart** (voir @fig-float-block) ou le gérer via l'*Organisateur de blocs de construction*. À la fermeture de Word, enregistrez les modifications apportées au modèle si le logiciel vous y invite.
+
+![Exemple d'insertion automatique d'un bloc de balisage](../figures/float-block.png){#fig-float-block}
+
+Vous pouvez également lui associer un raccourci clavier via **Fichier** -> **Options** -> **Personnaliser le ruban** -> **Raccourcis clavier : Personnaliser...**, en choisissant la catégorie *Blocs de construction* puis votre bloc enregistré (par exemple `Ctrl` + `Alt` + `M`).
+:::
+
+## Renvois internes vers les éléments flottants
+
+Toutes les mentions de figures ou de tableaux dans le texte doivent être balisées à l'aide de `<!FIG_XX>` ou `<!TAB_XX>`, avec un numéro à deux chiffres. Idéalement, chaque élément flottant inclus dans l'article devrait faire l'objet d'au moins un renvoi dans le corps du texte.
+
+::: callout-note
+## Exemple de renvoi interne vers des éléments flottants
+
+Si le texte original indique :
+
+> Comme le montre la Figure 1, ce phénomène [...] Tandis que dans le Tableau 2, on observe un autre comportement.
+
+Il doit être remplacé par :
+
+> Comme le montre la `<!FIG_01>`, ce phénomène [...] Tandis que dans le `<!TAB_02>`, on observe un autre comportement.
+:::
+
+# Références bibliographiques {#sec-references}
+
+## Extraire les références
+
+Copiez la liste bibliographique figurant à la fin du manuscrit original et collez-la dans [AnyStyle](https://anystyle.io/). Cliquez sur *Parse references* et téléchargez le fichier au format **BibTeX** (`.bib`). Il est recommandé de le renommer avec un identifiant explicite de l'article (par exemple `REVUE_N25_304.bib`).
+
+## Vérifier et corriger les références
+
+Ouvrez *Zotero* et importez le fichier `.bib` via `Fichier -> Importer...` en sélectionnant *Un fichier (BibTeX, RIS, Zotero RDF, etc.)* et en vérifiant que l'option *Placer les collections et documents importés dans une nouvelle collection* est cochée. Contrôlez chaque notice de la collection afin de vérifier les auteurs, années, titres, volumes, pages et DOI.
+
+::: callout-note
+Lors de la conversion, `~!gurí_` valide et normalise automatiquement les DOI présents dans les références bibliographiques. Si une référence comporte un DOI mal formé, le processus s'interrompt en signalant l'erreur afin que vous puissiez la corriger dans Zotero avant de produire les sorties définitives.
+:::
+
+## Lier les références dans le manuscrit
+
+Avec *Zotero* ouvert, insérez les citations dans *Microsoft Word* en les liant aux notices de la collection de l'article. Si vous repérez une citation dont la référence manque dans la bibliographie de l'auteur, surlignez-la en couleur et consultez l'équipe éditoriale pour l'ajouter ou la supprimer. Les références listées en fin d'article qui ne sont pas citées dans le texte sont automatiquement écartées.
+
+À la fin du manuscrit, ajoutez un intertitre de niveau 1 (`Titre 1`) portant l'intitulé de la section bibliographique (par exemple *Références bibliographiques*), suivi de la bibliographie générée à l'aide du bouton **Add/Edit Bibliography** du module Zotero pour Word.
+
+::: callout-tip
+## Installation de *Zotero* et configuration de l'environnement de travail
+
+Les références doivent être gérées exclusivement avec [Zotero](https://www.zotero.org/) (*Mendeley* et *EndNote* ne sont pas pris en charge). Vérifiez que l'onglet **Zotero** apparaît bien dans *Microsoft Word* ; à défaut, installez le module depuis les préférences de Zotero.
+
+Il est en outre conseillé d'installer l'extension [Better BibTeX](https://retorque.re/zotero-better-bibtex/installation/) en téléchargeant le fichier `.xpi` de la dernière version (*latest release*) et en l'installant dans Zotero via `Outils -> Modules complémentaires -> Installer un module depuis un fichier...`. Après avoir redémarré Zotero, rendez-vous dans `Outils -> Better BibTeX -> Préférences` :
+
+- Définissez une formule de clé de citation (*Citation key formula*), par exemple `auth.capitalize + year`.
+- Dans *Keep keys unique*, sélectionnez `across all libraries`.
+- Dans *On conflict with a pinned key, non-pinned keys will be*, sélectionnez `postfixed (causes key changes)`.
+
+Enfin, vous pouvez configurer un raccourci rapide dans *Microsoft Word* pour insérer ou modifier des citations : allez dans `Fichier -> Options -> Personnaliser le ruban -> Raccourcis clavier : Personnaliser...`, choisissez la catégorie **Macros**, sélectionnez `ZoteroAddEditCitation` et attribuez une combinaison commode (par exemple `Alt` + `Z`).
+:::
+
+# Traitement des annexes {#sec-appendix}
+
+Les annexes rassemblent des matériaux complémentaires autonomes : tableaux ou figures supplémentaires, précisions méthodologiques, démonstrations mathématiques ou inventaires de sources documentaires qui ne relèvent pas de la bibliographie scientifique ordinaire.
+
+Chaque annexe doit être enregistrée dans un fichier `.docx` distinct au sein du dossier de l'article, nommé à partir de l'identifiant de l'article suivi de `_app` et d'un chiffre séquentiel : par exemple `art302_app1.docx` et `art302_app2.docx`.
+
+Les annexes sont préparées à partir du même modèle `default.docx`, en suivant les mêmes règles pour les styles, les éléments flottants et les citations. Chaque annexe doit débuter par un intertitre de premier niveau (`Titre 1`) de la forme `Annexe A. Titre de l'annexe`, et utiliser `Titre 2` pour ses sous-sections internes.

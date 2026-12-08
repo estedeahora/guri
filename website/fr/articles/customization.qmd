@@ -1,0 +1,132 @@
+---
+title: 'Personnalisation des gabarits et des filtres'
+---
+
+`~!gurí_` est opérationnel dès le départ avec ses gabarits et ses feuilles de style par défaut, mais il a été conçu pour s'adapter en profondeur à l'identité visuelle et aux règles éditoriales de chaque revue. L'ensemble de la personnalisation réside dans le dossier `_config/` de la revue et s'articule autour de trois niveaux indépendants et combinables :
+
+1. **Gabarits, feuilles de style et métadonnées de format** (pour PDF/LaTeX et HTML).
+2. **Style bibliographique** au moyen d'un fichier `.csl`.
+3. **Filtres Lua personnalisés par étape de conversion**, applicables à l'un quelconque des huit traitements du pipeline (`md_lang`, `md`, `jats`, `html`, `tex`, `AST`, `crossref` et `scielo`).
+
+# Initialiser les fichiers de base dans `_config/` {#sec-init-config}
+
+Par défaut, `guri_make_journal()` crée un dossier `_config/` vide et `{guri}` utilise les fichiers internes du paquet. Pour obtenir une copie modifiable des fichiers de base dans `_config/`, passez `config_options = TRUE` lors de la création de la revue ou exécutez `guri_config_journal()` à tout moment :
+
+``` r
+# Pour une revue unique (depuis la racine du projet) :
+guri_config_journal()
+
+# Dans un dépôt de revues :
+guri_config_journal(journal_folder = "NEW_JOURNAL")
+```
+
+Chaque fichier dans `_config/` est facultatif : si vous supprimez ou ne modifiez pas l'un d'eux, `{guri}` utilise automatiquement son équivalent interne fourni par le paquet.
+
+# Personnalisation des gabarits et des métadonnées par format {#sec-templates}
+
+La personnalisation directe des gabarits et des fichiers `*_metadata.yaml` s'applique aux formats visuels **`tex` (PDF)** et **`html`**. Les formats d'échange normalisés (`jats`, `crossref` et `scielo`) emploient toujours les gabarits internes du paquet afin de garantir la conformité à leurs schémas XML, mais ils acceptent néanmoins des ajustements au moyen de [filtres Lua personnalisés](#sec-custom-lua).
+
+`guri_config_journal()` copie sept fichiers dans `_config/` :
+
+| Fichier dans `_config/` | Étape / format | Rôle et éléments personnalisables |
+|-----------------------|-----------------|------------------------------|
+| `latex_metadata.yaml` | `tex` (PDF) | Variables Pandoc pour LaTeX : famille typographique, taille de police, marges, interlignage, classe de document, couleurs ou en-têtes déclarés en métadonnées. |
+| `template.latex` | `tex` (PDF) | Gabarit Pandoc principal qui construit `artXXX.tex`. Insère la feuille de styles de la revue au moyen du *partial* `${custom_journal.sty()}`. |
+| `custom_journal.sty` | `tex` (PDF) | Package de styles LaTeX propre à la revue : mise en page de la première page, en-têtes et pieds de page, palette chromatique, styles de titres, tableaux et macros personnalisées. |
+| `html_metadata.yaml` | `html` | Variables Pandoc pour la génération de l'épreuve HTML. |
+| `template.html` | `html` | Structure HTML principale de l'article. Inclut les *partials* `${ index_metadata.html() }` et `$styles.html()$`. |
+| `styles.html` | `html` | Feuille de style CSS (bloc `<style>` ou liens vers des feuilles de style) régissant la typographie, les couleurs, l'affichage adaptatif et la présentation des blocs en HTML. |
+| `index_metadata.html` | `html` | Balises `<meta>` d'indexation académique et de diffusion web (Highwire Press / Google Scholar, Dublin Core, Open Graph et Twitter Cards). |
+
+::: callout-important
+## Résolution des *partials* dans Pandoc (`custom_journal.sty`, `styles.html`, `index_metadata.html`)
+
+Pandoc recherche les *partials* dans le **même répertoire que le gabarit principal**. Par conséquent :
+
+- Pour que `~!gurí_` utilise votre `custom_journal.sty` personnalisé dans `_config/`, vous devez également conserver `template.latex` dans `_config/`.
+- Pour qu'il utilise votre `styles.html` ou votre `index_metadata.html` personnalisé dans `_config/`, vous devez également conserver `template.html` dans `_config/`.
+
+Lorsque vous exécutez `guri_config_journal()`, tous ces fichiers sont copiés ensemble automatiquement, de sorte que les *partials* sont résolus sans configuration supplémentaire.
+:::
+
+Pour approfondir la syntaxe des variables, conditions et boucles de Pandoc (`$if(...)$`, `$for(...)$`, `${partial()}`), consultez la [documentation officielle des gabarits Pandoc](https://pandoc.org/MANUAL.html#templates).
+
+# Style de citations bibliographiques (`.csl`) {#sec-csl}
+
+Si vous placez un fichier `.csl` ([Citation Style Language](https://citationstyles.org/)) dans `_config/`, `~!gurí_` l'applique durant la conversion `md` et assure un style bibliographique uniforme dans toutes les sorties (PDF, HTML, XML-JATS et citations mises en forme). Vous pouvez télécharger des styles validés depuis le [Zotero Style Repository](https://www.zotero.org/styles).
+
+::: callout-important
+Placez au maximum **un** fichier `.csl` dans `_config/`. Si deux fichiers `.csl` ou plus y sont présents, `guri_convert()` interrompt la conversion avec une erreur. S'il n'y en a aucun, le style bibliographique par défaut de Pandoc est appliqué.
+:::
+
+# Filtres Lua personnalisés par étape de sortie {#sec-custom-lua}
+
+Lorsque les gabarits ou les fichiers YAML ne suffisent pas — par exemple pour transformer des blocs de contenu, ajouter des attributs HTML, normaliser des conventions propres à une revue ou ajuster des métadonnées avant le rendu d'un format précis —, vous pouvez ajouter des filtres écrits en **Lua** agissant sur l'arbre syntaxique abstrait (*AST*) de Pandoc.
+
+## Convention de nommage et ordre d'exécution
+
+Enregistrez vos fichiers `.lua` directement dans `_config/` en respectant exactement le motif suivant :
+
+``` text
+<etape>_<ordre>_<nom>.lua
+```
+
+- `<etape>` : identifiant exact du traitement au cours duquel le filtre doit s'exécuter (voir le tableau ci-dessous).
+- `<ordre>` : nombre d'**un ou deux chiffres** (`0` à `99`) fixant l'ordre relatif entre vos filtres personnalisés. Comme `{guri}` trie les noms dans l'ordre lexicographique, utilisez deux chiffres avec un zéro initial (`01`, `02`, ..., `10`) si vous prévoyez plus de neuf filtres pour une même étape.
+- `<nom>` : nom descriptif sans espaces (par exemple `md_01_normaliser-guillemets.lua` ou `html_01_liens-externes.lua`).
+
+À chaque étape, `guri_convert()` exécute d'abord tous les filtres Lua natifs de `{guri}`, puis applique **immédiatement après** les filtres personnalisés détectés dans `_config/` pour cette étape. Pour connaître l'état exact dans lequel les filtres natifs laissent l'AST et les métadonnées avant l'exécution de votre filtre, consultez [Architecture et filtres Lua natifs](architecture.qmd#sec-stages).
+
+## Étapes disponibles pour les filtres personnalisés
+
+| Préfixe `<etape>` | Traitement concerné | Entrée reçue par votre filtre | Cas d'usage courants |
+|-------------------|--------------------------|------------------------------|-------------------------|
+| `md_lang` | Conversion de chaque traduction `artXXX_LL.docx` -> `artXXX_LL.md` | AST de la traduction après suppression des surlignages, localisation des citations, résolution des renvois internes et balisage des flottants | Ajustements linguistiques ou typographiques propres aux traductions avant leur intégration dans `artXXX.md`. |
+| `md` | Conversion principale `artXXX.docx` -> `artXXX.md` | AST et métadonnées unifiés après exécution des 15 filtres natifs de `md` (incluant annexes, CRediT, DOI, flottants et traductions intégrées) | Règles transversales devant s'appliquer à **tous** les formats finaux (HTML, PDF, JATS, SciELO, Crossref). |
+| `html` | Génération de `artXXX.html` (et `artXXX_LL.html`) | AST déjà filtré pour la langue active avec figures et tableaux convertis en HTML | Ajout de classes CSS, d'attributs `target="_blank"`, de conteneurs sémantiques ou d'ajustements visuels propres à la version web. |
+| `tex` | Génération de `artXXX.tex` (et `artXXX_LL.tex`) | AST de la langue active avec flottants LaTeX, environnements `Paratext`/`app` et correspondance `babel` | Injection de commandes LaTeX spécifiques, ajustement d'espaces typographiques ou modification d'environnements avant la compilation par LuaLaTeX. |
+| `jats` | Génération de `artXXX.xml` (JATS 1.3 éditorial) | AST complet (avec traductions dans `metadata_lang[].body`) après conversion des flottants et annexes pour JATS | Ajustements fins des métadonnées ou des blocs XML avant l'application de `template.jats_publishing`. |
+| `crossref` | Génération de `artXXX_crossref.xml` | Métadonnées préparées par les 4 filtres Crossref (`doi_register`, affiliations, ressources, citations) | Modification de champs du dépôt DOI ou ajout de règles institutionnelles avant la génération du XML Crossref. |
+| `scielo` | Génération de `_temp/artXXX_scielo.xml` (via `guri_batch()`) | AST et métadonnées préparés par les 5 filtres natifs de SciELO | Adaptations particulières demandées par le nœud national SciELO avant le post-traitement XML en R. |
+| `AST` | Génération de `_temp/artXXX_AST.native` | Représentation native Pandoc de `artXXX.md` | Inspection ou tests isolés de filtres sur l'AST sans modifier les fichiers finaux. |
+
+## Exemples pratiques
+
+### Exemple 1 : Ouvrir les liens externes dans un nouvel onglet uniquement en HTML
+
+Enregistrez le fichier `_config/html_01_external-links.lua` :
+
+``` lua
+-- _config/html_01_external-links.lua
+function Link(el)
+  if el.target:match("^https?://") then
+    el.attributes["target"] = "_blank"
+    el.attributes["rel"] = "noopener noreferrer"
+  end
+  return el
+end
+```
+
+### Exemple 2 : Ajouter une métadonnée institutionnelle à l'étape `md` (disponible dans toutes les sorties)
+
+Enregistrez le fichier `_config/md_01_editorial-note.lua` :
+
+``` lua
+-- _config/md_01_editorial-note.lua
+function Meta(meta)
+  if not meta["editorial-seal"] then
+    meta["editorial-seal"] = pandoc.MetaString("Accès Ouvert Diamant")
+  end
+  return meta
+end
+```
+
+## Comment déboguer vos gabarits et filtres personnalisés
+
+Pour vérifier que `{guri}` a bien détecté vos fichiers dans `_config/` et diagnostiquer les erreurs dans vos filtres Lua ou gabarits :
+
+1. Exécutez `guri_outputs(..., verbose = TRUE, clean_files = FALSE, pdf = FALSE)` sur un seul article de test.
+2. Dans la console, vérifiez la présence des messages `Customized lua filters used:` et `Customised template is used`.
+3. Inspectez `_temp/artXXX_AST.native` (ou `artXXX_AST.native` à la racine de l'article si vous avez utilisé `clean_files = FALSE`) afin d'examiner la structure exacte des nœuds Pandoc reçus par votre filtre, et consultez `log-<etape>.log` pour lire les avertissements et traces de Pandoc.
+
+Pour l'API complète des nœuds et métadonnées Pandoc en Lua, consultez la [documentation officielle des filtres Lua de Pandoc](https://pandoc.org/lua-filters.html).

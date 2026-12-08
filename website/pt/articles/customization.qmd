@@ -1,0 +1,132 @@
+---
+title: 'Personalização de modelos e filtros'
+---
+
+`~!gurí_` funciona desde o primeiro momento com seus modelos e estilos padrão, mas foi concebido para adaptar-se em profundidade à identidade visual e às regras editoriais de cada revista. Toda a personalização reside na pasta `_config/` da revista e compreende três níveis independentes e combináveis:
+
+1. **Modelos, folhas de estilo e metadados de formato** (para PDF/LaTeX e HTML).
+2. **Estilo bibliográfico** mediante um arquivo `.csl`.
+3. **Filtros Lua personalizados por etapa de conversão**, aplicáveis a qualquer um dos oito processos do pipeline (`md_lang`, `md`, `jats`, `html`, `tex`, `AST`, `crossref` e `scielo`).
+
+# Inicializar os arquivos base em `_config/` {#sec-init-config}
+
+Por padrão, `guri_make_journal()` cria a pasta `_config/` vazia e `{guri}` utiliza os arquivos internos do pacote. Para obter uma cópia editável dos arquivos base em `_config/`, passe `config_options = TRUE` ao criar a revista ou execute `guri_config_journal()` a qualquer momento:
+
+``` r
+# Em uma revista única (a partir da raiz do projeto):
+guri_config_journal()
+
+# Em um repositório de revistas:
+guri_config_journal(journal_folder = "NEW_JOURNAL")
+```
+
+Cada arquivo em `_config/` é opcional: caso remova ou não modifique algum deles, `{guri}` utiliza automaticamente o seu equivalente interno do pacote.
+
+# Personalização de modelos e metadados por formato {#sec-templates}
+
+A personalização direta de modelos e arquivos `*_metadata.yaml` aplica-se aos formatos visuais **`tex` (PDF)** e **`html`**. Os formatos de intercâmbio padronizados (`jats`, `crossref` e `scielo`) utilizam sempre os modelos internos do pacote para assegurar conformidade com seus esquemas XML, mas admitem igualmente ajustes mediante [filtros Lua personalizados](#sec-custom-lua).
+
+`guri_config_journal()` copia sete arquivos para `_config/`:
+
+| Arquivo em `_config/` | Etapa / formato | Papel e o que pode ser personalizado |
+|-----------------------|-----------------|--------------------------------------|
+| `latex_metadata.yaml` | `tex` (PDF) | Variáveis do Pandoc para LaTeX: família tipográfica, tamanho de fonte, margens, entrelinhamento, classe de documento, cores ou cabeçalhos declarados como metadados. |
+| `template.latex` | `tex` (PDF) | Modelo Pandoc principal que constrói `artXXX.tex`. Insere o arquivo de estilos da revista mediante o *partial* `${custom_journal.sty()}`. |
+| `custom_journal.sty` | `tex` (PDF) | Pacote de estilos LaTeX próprio da revista: desenho da folha de rosto, cabeçalhos e rodapés, paleta cromática, estilos de títulos, tabelas e macros personalizados. |
+| `html_metadata.yaml` | `html` | Variáveis do Pandoc para a geração da composição final HTML. |
+| `template.html` | `html` | Estrutura HTML principal do artigo. Inclui os *partials* `${ index_metadata.html() }` e `$styles.html()$`. |
+| `styles.html` | `html` | Folha de estilos CSS (bloco `<style>` ou links para estilos) que controla tipografia, cores, desenho responsivo e apresentação de blocos em HTML. |
+| `index_metadata.html` | `html` | Tags `<meta>` de indexação acadêmica e difusão na web (Highwire Press / Google Scholar, Dublin Core, Open Graph e Twitter Cards). |
+
+::: callout-important
+## Resolução de *partials* no Pandoc (`custom_journal.sty`, `styles.html`, `index_metadata.html`)
+
+O Pandoc procura os *partials* no **mesmo diretório em que se encontra o modelo principal**. Portanto:
+
+- Para que `~!gurí_` utilize seu `custom_journal.sty` personalizado em `_config/`, é necessário manter também `template.latex` em `_config/`.
+- Para que utilize seu `styles.html` ou `index_metadata.html` personalizado em `_config/`, é necessário manter também `template.html` em `_config/`.
+
+Ao executar `guri_config_journal()`, todos esses arquivos são copiados juntos automaticamente, de modo que os *partials* são resolvidos sem configuração adicional.
+:::
+
+Para aprofundar-se na sintaxe de variáveis, condicionais e laços do Pandoc (`$if(...)$`, `$for(...)$`, `${partial()}`), consulte a [documentação oficial de modelos do Pandoc](https://pandoc.org/MANUAL.html#templates).
+
+# Estilo de citações bibliográficas (`.csl`) {#sec-csl}
+
+Se colocar um arquivo `.csl` ([Citation Style Language](https://citationstyles.org/)) em `_config/`, `~!gurí_` o aplica durante a conversão `md` e mantém um estilo bibliográfico uniforme em todas as saídas (PDF, HTML, XML-JATS e citações formatadas). Estilos validados podem ser obtidos no [Zotero Style Repository](https://www.zotero.org/styles).
+
+::: callout-important
+Coloque no máximo **um** arquivo `.csl` dentro de `_config/`. Se existirem dois ou mais arquivos `.csl`, `guri_convert()` interrompe a conversão com erro. Se não houver nenhum, emprega-se o estilo bibliográfico padrão do Pandoc.
+:::
+
+# Filtros Lua personalizados por etapa de saída {#sec-custom-lua}
+
+Quando os modelos ou os arquivos YAML não bastam — por exemplo, para transformar blocos de conteúdo, adicionar atributos HTML, normalizar convenções internas da revista ou ajustar metadados antes de renderizar um formato específico —, é possível incorporar filtros escritos em **Lua** que operam sobre a árvore de sintaxe abstrata (*AST*) do Pandoc.
+
+## Convenção de nomenclatura e ordem de execução
+
+Salve os arquivos `.lua` diretamente em `_config/` respeitando exatamente o padrão:
+
+``` text
+<etapa>_<ordem>_<nome>.lua
+```
+
+- `<etapa>`: identificador exato do processo no qual o filtro deve ser executado (ver tabela a seguir).
+- `<ordem>`: número de **um ou dois dígitos** (`0` a `99`) que define a ordem relativa entre os filtros personalizados. Como `{guri}` ordena os nomes lexicograficamente, utilize dois dígitos com zero à esquerda (`01`, `02`, ..., `10`) caso preveja mais de nove filtros em uma mesma etapa.
+- `<nome>`: nome descritivo sem espaços (por exemplo, `md_01_normalizar-aspas.lua` ou `html_01_links-externos.lua`).
+
+Em cada etapa, `guri_convert()` executa primeiro todos os filtros Lua nativos do `{guri}` e, **imediatamente depois**, aplica os filtros personalizados encontrados em `_config/` para essa etapa. Para saber em qual estado exato os filtros nativos deixam a AST e os metadados antes da execução do seu filtro, consulte [Arquitetura e filtros Lua nativos](architecture.qmd#sec-stages).
+
+## Etapas disponíveis para filtros personalizados
+
+| Prefixo `<etapa>` | Processo em que é executado | Entrada recebida pelo filtro | Casos de uso habituais |
+|-------------------|-----------------------------|------------------------------|------------------------|
+| `md_lang` | Conversão de cada tradução `artXXX_LL.docx` -> `artXXX_LL.md` | AST da tradução após limpar realces, localizar citações, resolver referências cruzadas e marcar flutuantes | Ajustes linguísticos ou tipográficos específicos das traduções antes de incorporá-las em `artXXX.md`. |
+| `md` | Conversão principal `artXXX.docx` -> `artXXX.md` | AST e metadados unificados após a execução dos 15 filtros nativos de `md` (incluindo anexos, CRediT, DOI, flutuantes e traduções incorporadas) | Regras transversais que devem impactar **todos** os formatos finais (HTML, PDF, JATS, SciELO, Crossref). |
+| `html` | Geração de `artXXX.html` (e `artXXX_LL.html`) | AST já filtrada para o idioma ativo com figuras e tabelas convertidas para HTML | Adicionar classes CSS, atributos `target="_blank"`, contêineres semânticos ou ajustes visuais exclusivos da versão web. |
+| `tex` | Geração de `artXXX.tex` (e `artXXX_LL.tex`) | AST do idioma ativo com flutuantes LaTeX, ambientes `Paratext`/`app` e mapeamento `babel` | Injetar comandos LaTeX específicos, ajustar espaçamentos tipográficos ou modificar ambientes antes de compilar com LuaLaTeX. |
+| `jats` | Geração de `artXXX.xml` (JATS 1.3 editorial) | AST completa (com traduções em `metadata_lang[].body`) após converter flutuantes e anexos para JATS | Ajustes finos em metadados ou blocos XML antes de aplicar `template.jats_publishing`. |
+| `crossref` | Geração de `artXXX_crossref.xml` | Metadados preparados pelos 4 filtros da Crossref (`doi_register`, afiliações, recursos, citações) | Modificar campos do depósito DOI ou adicionar regras institucionais antes de gerar o XML da Crossref. |
+| `scielo` | Geração de `_temp/artXXX_scielo.xml` (via `guri_batch()`) | AST e metadados preparados pelos 5 filtros nativos da SciELO | Adaptações específicas exigidas pelo nó nacional da SciELO antes do pós-processamento XML em R. |
+| `AST` | Geração de `_temp/artXXX_AST.native` | Representação nativa do Pandoc de `artXXX.md` | Inspeção ou testes isolados de filtros sobre a AST sem alterar os arquivos finais. |
+
+## Exemplos práticos
+
+### Exemplo 1: Abrir links externos em uma nova aba somente em HTML
+
+Salve o arquivo `_config/html_01_external-links.lua`:
+
+``` lua
+-- _config/html_01_external-links.lua
+function Link(el)
+  if el.target:match("^https?://") then
+    el.attributes["target"] = "_blank"
+    el.attributes["rel"] = "noopener noreferrer"
+  end
+  return el
+end
+```
+
+### Exemplo 2: Adicionar um metadado institucional na etapa `md` (disponível em todas as saídas)
+
+Salve o arquivo `_config/md_01_editorial-note.lua`:
+
+``` lua
+-- _config/md_01_editorial-note.lua
+function Meta(meta)
+  if not meta["editorial-seal"] then
+    meta["editorial-seal"] = pandoc.MetaString("Acesso Aberto Diamante")
+  end
+  return meta
+end
+```
+
+## Como depurar modelos e filtros personalizados
+
+Para verificar se `{guri}` detectou os arquivos em `_config/` e diagnosticar erros em filtros Lua ou modelos:
+
+1. Execute `guri_outputs(..., verbose = TRUE, clean_files = FALSE, pdf = FALSE)` em um único artigo de teste.
+2. No console, verifique as mensagens `Customized lua filters used:` e `Customised template is used`.
+3. Inspecione `_temp/artXXX_AST.native` (ou `artXXX_AST.native` na raiz do artigo caso tenha usado `clean_files = FALSE`) para examinar a estrutura exata de nós Pandoc recebida pelo filtro, e revise `log-<etapa>.log` para consultar avisos e registros do Pandoc.
+
+Para a API completa de nós e metadados do Pandoc em Lua, consulte a [documentação oficial de filtros Lua do Pandoc](https://pandoc.org/lua-filters.html).

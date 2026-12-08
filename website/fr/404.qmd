@@ -1,0 +1,10 @@
+---
+title: "Page introuvable"
+---
+
+La page demandée n'existe pas ou a été déplacée. Vous pouvez utiliser la barre de recherche ou revenir à la page d'accueil dans votre langue :
+
+- [Español (inicio)](../index.html)
+- [English (home)](../en/index.html)
+- [Português (início)](../pt/index.html)
+- [Français (accueil)](index.qmd)

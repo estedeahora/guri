@@ -1,0 +1,195 @@
+---
+title: 'Preparação de arquivos'
+---
+
+# Introdução
+
+Este documento descreve as diretrizes de trabalho correspondentes à etapa de *revisão de texto* ou *revisão de provas* dentro do fluxo de produção editorial com `~!gurí_`.
+
+A partir do manuscrito aprovado após a revisão por pares (`.docx`), o *Revisor de provas* atua em coordenação com o *Coordenador de produção* para estruturar os conteúdos textuais, as referências e os materiais complementares de modo que possam ser convertidos automaticamente nas composições finais (ver o esquema geral em [Uso do gurí](editing.qmd#fig-esquema)).
+
+As tarefas específicas do *Revisor de provas* são:
+
+(a) Marcar e diferenciar os blocos de conteúdo utilizando o modelo padronizado (ver [Aplicação do modelo](#sec-plantillado)).
+(b) Realizar uma leitura geral do artigo, corrigindo problemas de redação, gramática e ortografia (ver [Revisão de conteúdo](#sec-content)).
+(c) Extrair e marcar os *elementos flutuantes* (tabelas e figuras) e suas referências cruzadas internas (ver [Elementos flutuantes](#sec-float)).
+(d) Identificar e vincular as referências bibliográficas mediante o Zotero (ver [Referências bibliográficas](#sec-references)).
+(e) Formatar no modelo, revisar ou preparar os anexos quando aplicável (ver [Tratamento de anexos](#sec-appendix)).
+
+::: callout-tip
+Embora, pela ordem do artigo, a seção de [Referências bibliográficas](#sec-references) apareça próximo ao final deste guia, na prática convém importar primeiro a lista bibliográfica no *Zotero* para inserir as citações durante a leitura e a aplicação do modelo no manuscrito.
+:::
+
+# Aplicação do modelo {#sec-plantillado}
+
+O *objetivo da aplicação do modelo* é normalizar, por meio de *estilos tipográficos*, as distintas tipologias textuais do manuscrito (título, subtítulos, corpo, citações longas, notas de rodapé etc.). Essa marcação define a hierarquia semântica do artigo e indica ao `~!gurí_` como apresentar cada trecho em PDF, HTML e XML-JATS.
+
+Para realizar esse processo, utilize como base o modelo `default.docx` (disponível em `_default-files/` dentro da pasta da revista). É fundamental trabalhar diretamente sobre esse arquivo, pois toda a conversão posterior depende dos estilos configurados nele.[^1]
+
+[^1]: Embora excepcionalmente possa surgir um tipo de bloco não contemplado, os estilos incluídos no modelo cobrem a grande maioria dos casos habituais de um artigo científico.
+
+A aplicação do modelo consiste em copiar o texto do manuscrito original para dentro de `default.docx` e atribuir a cada bloco o estilo de parágrafo correspondente. Devem ser aplicados apenas *estilos tipográficos de parágrafo*; as variações de caractere (como **negrito**, *itálico*, ***negrito itálico*** ou [versalete]{.smallcaps}) aplicam-se com os comandos habituais do Microsoft Word.[^2] Evite apagar a formatação de caractere ao atribuir um estilo de parágrafo (uma boa prática é posicionar o cursor dentro do parágrafo, sem selecioná-lo por completo, antes de aplicar o estilo).
+
+[^2]: Um *estilo tipográfico de parágrafo* classifica um bloco completo de texto (corpo, subtítulo, citação em bloco etc.). Os *estilos de caractere*, por sua vez, destacam trechos com valor semântico no interior de um parágrafo.
+
+Concluída a aplicação do modelo, salve o arquivo na pasta do artigo utilizando o identificador correspondente como nome (por exemplo, `art302.docx`). No caso de traduções de um artigo multilíngue, empregue o sufixo de idioma adequado (por exemplo, `art302_EN.docx`; ver [Artigos multilíngues](multilingual.qmd)).
+
+::: callout-note
+## Como aplicar os estilos tipográficos?
+
+No *Microsoft Word*, abra a galeria ou o painel de estilos na aba **Página Inicial** (ou **Base**), posicione o cursor no parágrafo (ou selecione vários parágrafos consecutivos do mesmo tipo) e clique sobre o estilo correspondente. Repita o procedimento até que nenhum trecho permaneça sem marcação.
+:::
+
+## Lista de estilos de parágrafo disponíveis
+
+Utilize exclusivamente os seguintes estilos do modelo (entre parênteses consta o nome na interface em inglês do Word):
+
+- `Título` (`Title`): título principal do artigo.
+- `Subtítulo` (`Subtitle`): subtítulo principal do artigo (quando aplicável).
+- `Título 1` (`Heading 1`): cabeçalhos de primeiro nível (sem numeração manual caso a revista numere automaticamente).
+- `Título 2` (`Heading 2`): cabeçalhos de segundo nível.
+- `Título 3` (`Heading 3`): cabeçalhos de terceiro nível.
+- `Corpo de texto` (`Body Text`): todos os parágrafos do corpo normal.
+- `Texto de bloco` (`Block Text`): citações textuais longas e excertos destacados de entrevistas.
+
+Para blocos ou trechos de código informático, utilize o estilo `SourceCode` (não utilize `Citação` nem `Blockquote`). Para fórmulas matemáticas, utilize o editor de equações nativo do *Microsoft Word* dentro de um parágrafo com estilo `Corpo de texto` (`Body Text`).
+
+::: callout-note
+Os dados de autoria, afiliações, resumos e palavras-chave **não** devem permanecer em `artXXX.docx`, pois são preenchidos no arquivo de metadados `artXXX.yaml`. Os *elementos flutuantes* (tabelas e figuras) são substituídos por marcadores específicos (ver [Elementos flutuantes](#sec-float)).
+:::
+
+## Instruções passo a passo
+
+*Passo I. Geração do arquivo*
+
+1. Faça uma cópia do modelo `default.docx` localizado em `_default-files/`.
+2. Abra-a no *Microsoft Word*.
+3. Salve-a dentro da pasta do artigo usando o respectivo identificador (por exemplo, `art301.docx`).
+
+*Passo II. Inserção do texto e atribuição de estilos*
+
+4. Copie e cole o corpo do manuscrito original no novo documento.
+5. Aplique os estilos tipográficos de parágrafo disponíveis no modelo a cada bloco de texto do artigo.
+
+# Revisão de conteúdo {#sec-content}
+
+Realize uma leitura integral do manuscrito para corrigir erros ortográficos, gramaticais e de estilo conforme as diretrizes editoriais da revista.
+
+# Elementos flutuantes {#sec-float}
+
+Após a revisão de texto, é necessário extrair e marcar os *elementos flutuantes* (tabelas e figuras) do manuscrito. O procedimento compreende três etapas: (a) salvar os arquivos na pasta `float/`; (b) inserir um marcador (*flag*) no texto; e (c) marcar as referências cruzadas internas.
+
+## Salvar arquivos externamente
+
+As tabelas e figuras ficam armazenadas em uma subpasta chamada exatamente `float` (em minúsculas e no singular) dentro do diretório do artigo.
+
+- **Figuras:** no *Microsoft Word*, clique com o botão direito sobre a imagem e selecione *Salvar como imagem* (ou *Guardar como imagem*) em formato `.png`, `.jpg` ou `.jpeg`.[^6]
+- **Tabelas:** durante a revisão de provas, pode-se copiar e colar cada tabela em um arquivo independente de planilha eletrônica / folha de cálculo (por exemplo, Excel) para entregá-la ao *Coordenador de produção*, que preparará as versões finais `TAB_XX.tex` e `TAB_XX.html` exigidas pelo `~!gurí_` (ver [Figuras e tabelas](floats.qmd)).
+
+[^6]: Utilize uma única extensão por etiqueta de figura dentro de `float/` (por exemplo, `FIG_01.png`).
+
+Os arquivos devem ser nomeados `FIG_XX` ou `TAB_XX`, em que `XX` é um número sequencial de dois dígitos (por exemplo, `FIG_01.png`, `TAB_02.html` e `TAB_02.tex`; ver [estrutura de pastas](editing.qmd#fig-folder)).
+
+## Marcação de elementos flutuantes
+
+No local do manuscrito onde cada figura ou tabela deve ser inserida, substitua-a por um marcador que inclua:
+
+- **Etiqueta** (`~!include=`): obrigatória. Deve coincidir exatamente com o nome do arquivo em `float/` sem a extensão (por exemplo, `FIG_01` ou `TAB_03`). Em artigos multilíngues utiliza-se a mesma etiqueta base em todos os idiomas (ver [Artigos multilíngues](multilingual.qmd)).
+- **Título** (`~!title=`): obrigatório. Inclua apenas o enunciado descritivo, sem escrever "Figura 1" nem "Tabela 2", pois esses rótulos são adicionados automaticamente na diagramação.
+- **Fonte** (`~!source=`): opcional. Indique somente a fonte (o prefixo "Fonte:" é gerado automaticamente).
+- **Nota** (`~!note=`): opcional. Utilize-a excepcionalmente para esclarecimentos breves (o prefixo "Nota:" é acrescentado automaticamente).
+
+Convém posicionar cada marcador imediatamente após a primeira menção ao elemento no texto. Tenha em conta que, na saída PDF, o LaTeX pode reposicionar o flutuante no local visual mais adequado próximo a esse ponto.
+
+O marcador deve ser escrito em um parágrafo próprio (estilo `Corpo de texto` / `Body Text`) usando pares `chave=valor`, em que cada chave inicia com til (`~`)[^7] e ponto de exclamação (`!`), seguindo a ordem `~!include=` -> `~!title=` -> `~!source=` -> `~!note=`. Não insira espaços antes do sinal `=` (recomenda-se tampouco deixar espaços após `=`, embora `~!gurí_` tolere espaços depois de `=` e remova espaços sobressalentes nas extremidades). Os campos opcionais (`~!source=` e `~!note=`) podem ficar vazios ou ser omitidos quando não se aplicarem.
+
+[^7]: Em teclados em português, o til (`~`) é obtido diretamente pela tecla `~` seguida de espaço, ou pelo código `Alt` + `126`.
+
+| Chave=Valor | Descrição de `valor` | Obrigatório | Exemplo |
+|-------------|----------------------|:-----------:|---------|
+| `~!include=valor` | Etiqueta e nome base do arquivo em `float/` (sem extensão). | x | `~!include=FIG_01` |
+| `~!title=valor` | Título da figura ou tabela (sem rótulo nem número). | x | `~!title=Distribuição de casos por ano.` |
+| `~!source=valor` | Fonte de elaboração da figura ou tabela. | | `~!source=Elaboração própria com base em dados censitários.` |
+| `~!note=valor` | Nota explicativa breve associada ao elemento. | | `~!note=Os valores correspondem ao primeiro semestre.` |
+
+: Resumo dos campos para marcação de elementos flutuantes {#tbl-keyvalue}
+
+Todos os campos do marcador devem pertencer ao mesmo parágrafo, podendo ser separados visualmente com quebras de linha suaves (`Shift` + `Enter`), conforme ilustrado para `FIG_01` na @fig-marking. Se desejar, destaque o parágrafo com cor de realce para localizá-lo rapidamente durante a revisão.
+
+![Exemplo de marcação de elementos flutuantes](../figures/float_elements.png){#fig-marking}
+
+::: callout-tip
+## Automatizar o bloco de marcação no *Microsoft Word*
+
+Para agilizar o trabalho, pode-se salvar no *Microsoft Word* um bloco reutilizável com a estrutura base (copiável sem formatação a partir do bloco de exemplo incluído no final de `default.docx`):
+
+``` text
+~!include= ~!title= ~!source= ~!note=
+```
+
+1. Selecione esse texto e acesse a aba **Inserir** -> **Partes Rápidas** (ou **Peças Rápidas**) -> **Salvar Seleção na Galeria de Partes Rápidas**.
+2. Atribua um nome reconhecível (por exemplo, *Marcação de elemento flutuante*) e, em **Opções**, escolha *Inserir conteúdo em seu próprio parágrafo*.
+3. A partir de então será possível inseri-lo por meio de **Inserir** -> **Partes Rápidas** (ver @fig-float-block) ou gerenciá-lo pelo *Organizador de Blocos de Construção*. Ao fechar o Word, salve as alterações no modelo caso o programa solicite.
+
+![Exemplo de inserção automática de bloco de marcação](../figures/float-block.png){#fig-float-block}
+
+Também é possível atribuir um atalho de teclado em **Arquivo** -> **Opções** -> **Personalizar Faixa de Opções** -> **Atalhos de teclado: Personalizar...**, escolhendo a categoria *Blocos de Construção* e o bloco salvo (por exemplo, `Ctrl` + `Alt` + `M`).
+:::
+
+## Referências cruzadas a elementos flutuantes
+
+Todas as menções a figuras ou tabelas no interior do texto devem ser marcadas com `<!FIG_XX>` ou `<!TAB_XX>`, usando dois dígitos para o número. Idealmente, cada elemento flutuante incluído no artigo deve possuir ao menos uma referência cruzada no corpo do texto.
+
+::: callout-note
+## Exemplo de referência cruzada a elementos flutuantes
+
+Se o texto original disser:
+
+> Conforme apresentado na Figura 1, tal fenômeno [...] Enquanto na Tabela 2 observa-se outro comportamento.
+
+Deve ser substituído por:
+
+> Conforme apresentado na `<!FIG_01>`, tal fenômeno [...] Enquanto na `<!TAB_02>` observa-se outro comportamento.
+:::
+
+# Referências bibliográficas {#sec-references}
+
+## Obter referências
+
+Copie a lista bibliográfica do final do manuscrito original e cole-a no [AnyStyle](https://anystyle.io/). Clique em *Parse references* e baixe o arquivo em formato **BibTeX** (`.bib`). Convém renomeá-lo com um identificador claro do artigo (por exemplo, `REVISTA_N25_304.bib`).
+
+## Corrigir referências
+
+Abra o *Zotero* e importe o arquivo `.bib` em `Arquivo -> Importar...` selecionando *Um arquivo (BibTeX, RIS, Zotero RDF, etc.)* e verificando se a opção *Colocar coleções e itens importados em uma nova coleção* está marcada. Revise cada registro da coleção para conferir autores, anos, títulos, volumes, páginas e DOI.
+
+::: callout-note
+Durante a conversão, `~!gurí_` valida e normaliza automaticamente os DOI presentes nas referências bibliográficas. Caso alguma referência contenha um DOI malformado, o processo é interrompido indicando o erro para que seja corrigido no Zotero antes da geração das saídas definitivas.
+:::
+
+## Identificar referências no manuscrito
+
+Com o *Zotero* aberto, insira as citações no *Microsoft Word* vinculando-as aos registros da coleção do artigo. Se detectar uma citação cuja referência falte na lista do autor, destaque-a com cor e consulte a equipe editorial para incorporá-la ou suprimi-la. As referências listadas ao final que não tiverem sido citadas no corpo do texto são descartadas automaticamente.
+
+Ao final do manuscrito, insira um cabeçalho de nível 1 (`Título 1` / `Heading 1`) com o título da seção bibliográfica (por exemplo, *Referências bibliográficas*) seguido da lista gerada pelo botão **Add/Edit Bibliography** do complemento do Zotero para o Word.
+
+::: callout-tip
+## Instalação do *Zotero* e configuração do ambiente de trabalho
+
+As referências devem ser gerenciadas exclusivamente com o [Zotero](https://www.zotero.org/) (não são aceitos *Mendeley* nem *EndNote*). Verifique se a aba **Zotero** aparece no *Microsoft Word*; caso contrário, instale o complemento nas preferências do Zotero.
+
+Além disso, recomenda-se instalar a extensão [Better BibTeX](https://retorque.re/zotero-better-bibtex/installation/) baixando o arquivo `.xpi` da versão mais recente (*latest release*) e instalando-o no Zotero por meio de `Ferramentas -> Complementos -> Instalar complemento de um arquivo...`. Após reiniciar o Zotero, em `Ferramentas -> Better BibTeX -> Preferências`:
+
+- Defina uma fórmula para a chave de citação (*Citation key formula*), por exemplo `auth.capitalize + year`.
+- Em *Keep keys unique*, selecione `across all libraries`.
+- Em *On conflict with a pinned key, non-pinned keys will be*, selecione `postfixed (causes key changes)`.
+
+Por fim, pode-se configurar um atalho rápido no *Microsoft Word* para inserir ou editar citações: acesse `Arquivo -> Opções -> Personalizar Faixa de Opções -> Atalhos de teclado: Personalizar...`, escolha a categoria **Macros**, selecione `ZoteroAddEditCitation` e atribua uma combinação conveniente (por exemplo, `Alt` + `Z`).
+:::
+
+# Tratamento de anexos {#sec-appendix}
+
+Os anexos reúnem materiais complementares com unidade própria: tabelas ou figuras adicionais, detalhes metodológicos, demonstrações matemáticas ou listas de fontes documentais que não integram a bibliografia acadêmica ordinária.
+
+Cada anexo deve ser salvo em um arquivo `.docx` independente dentro da pasta do artigo, nomeado com o identificador do artigo seguido de `_app` e um dígito sequencial: por exemplo, `art302_app1.docx` e `art302_app2.docx`.
+
+Os anexos são preparados sobre o mesmo modelo `default.docx` e seguindo as mesmas regras para estilos, elementos flutuantes e citações. Cada anexo deve iniciar com um cabeçalho de primeiro nível (`Título 1` / `Heading 1`) na forma `Anexo A. Título do anexo`, utilizando `Título 2` (`Heading 2`) para suas subseções internas.

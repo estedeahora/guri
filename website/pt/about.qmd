@@ -1,0 +1,27 @@
+---
+title: "Citação e autoria"
+---
+
+## Autor
+
+**Pablo Santiago [Serrati](https://pabloserrati.netlify.app/)**. Autor e mantenedor. [![ORCID](https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/ORCID_iD.svg/2048px-ORCID_iD.svg.png){width="15"}](https://orcid.org/0000-0001-5300-2243)
+
+- GitHub: [https://github.com/estedeahora/](https://github.com/estedeahora/)
+- Site: [https://pabloserrati.netlify.app/](https://pabloserrati.netlify.app/)
+
+## Como citar `{guri}`
+
+Serrati, P. (2026). *~!gurí_: Gestor Unificado de formatos para Revistas de Investigación* \[R package version 1.1.0\]. <https://github.com/estedeahora/guri>. <https://doi.org/10.5281/zenodo.11217931>
+
+``` bibtex
+@software{R-guri,
+  author = {Serrati, Pablo},
+  title  = {~!gurí_: Gestor Unificado de formatos para Revistas de Investigación},
+  note   = {R package version 1.1.0},
+  doi    = {10.5281/zenodo.11217931},
+  url    = {https://github.com/estedeahora/guri},
+  year   = {2026}
+}
+```
+
+Também é possível consultar a citação diretamente no R executando `citation("guri")`.

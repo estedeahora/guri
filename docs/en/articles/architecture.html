@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Architecture and built-in Lua filters – ~!gurí_</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../figures/guri_logo.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a0f9fd0d421825b736dc1bbcbcba2219.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">~!gurí_</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../articles/get_started.html"> 
+<span class="menu-text">Quick start</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-documentation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Documentation</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-documentation">    
+        <li>
+    <a class="dropdown-item" href="../articles/configuration.html">
+ <span class="dropdown-text">Configuration</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/editing.html">
+ <span class="dropdown-text">Using guri</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/proofreading.html">
+ <span class="dropdown-text">File preparation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/floats.html">
+ <span class="dropdown-text">Figures and tables</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/multilingual.html">
+ <span class="dropdown-text">Multilingual articles</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/doi_batch.html">
+ <span class="dropdown-text">Editorial batches (DOI, SciELO &amp; Redalyc)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/customization.html">
+ <span class="dropdown-text">Customization</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reference" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reference</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reference">    
+        <li>
+    <a class="dropdown-item" href="../articles/reference.html">
+ <span class="dropdown-text">Package functions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/architecture.html">
+ <span class="dropdown-text">Architecture &amp; Lua filters</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../articles/news.html">
+ <span class="dropdown-text">News / Changelog</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-en" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-globe" role="img">
+</i> 
+ <span class="menu-text">EN</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-en">    
+        <li>
+    <a class="dropdown-item" href="../#lang-es">
+ <span class="dropdown-text">Español</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../#lang-en">
+ <span class="dropdown-text">English</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../#lang-pt">
+ <span class="dropdown-text">Português</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../#lang-fr">
+ <span class="dropdown-text">Français</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/estedeahora/guri"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">Architecture and built-in Lua filters</li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../figures/guri_logo.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../figures/guri_logo.png" alt="" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-pipeline" id="toc-sec-pipeline" class="nav-link active" data-scroll-target="#sec-pipeline">Pipeline overview</a></li>
+  <li><a href="#sec-stages" id="toc-sec-stages" class="nav-link" data-scroll-target="#sec-stages">Conversion stages and execution order</a></li>
+  <li><a href="#sec-lua-filters" id="toc-sec-lua-filters" class="nav-link" data-scroll-target="#sec-lua-filters">Catalog of built-in Lua filters</a>
+  <ul class="collapse">
+  <li><a href="#phase-1-metadata-structure-and-normalization-md-and-md_lang" id="toc-phase-1-metadata-structure-and-normalization-md-and-md_lang" class="nav-link" data-scroll-target="#phase-1-metadata-structure-and-normalization-md-and-md_lang">Phase 1: Metadata, structure, and normalization (<code>md</code> and <code>md_lang</code>)</a></li>
+  <li><a href="#phase-2-galley-generation-html-tex-jats" id="toc-phase-2-galley-generation-html-tex-jats" class="nav-link" data-scroll-target="#phase-2-galley-generation-html-tex-jats">Phase 2: Galley generation (<code>html</code>, <code>tex</code>, <code>jats</code>)</a></li>
+  <li><a href="#phase-3-crossref-deposits-and-scielo-batches-crossref-scielo" id="toc-phase-3-crossref-deposits-and-scielo-batches-crossref-scielo" class="nav-link" data-scroll-target="#phase-3-crossref-deposits-and-scielo-batches-crossref-scielo">Phase 3: Crossref deposits and SciELO batches (<code>crossref</code>, <code>scielo</code>)</a></li>
+  </ul></li>
+  <li><a href="#sec-helpers" id="toc-sec-helpers" class="nav-link" data-scroll-target="#sec-helpers">Helper libraries and internal data</a></li>
+  <li><a href="#sec-postprocessing" id="toc-sec-postprocessing" class="nav-link" data-scroll-target="#sec-postprocessing">XML post-processing in R (SciELO and Redalyc)</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Architecture and built-in Lua filters</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This guide provides a technical overview of <code>{guri}</code>’s (<code>1.1.0</code>) internal pipeline: how conversions are orchestrated with Pandoc <code>3.5</code>, which stages support custom templates or filters, and what each of the package’s <strong>26 built-in Lua filters</strong> and <strong>2 helper libraries</strong> does.</p>
+<section id="sec-pipeline" class="level1">
+<h1>Pipeline overview</h1>
+<p>The <code>{guri}</code> engine follows a two-phase architecture coordinated by <code>guri_article()</code> and <code>guri_convert()</code>:</p>
+<ol type="1">
+<li><strong>Normalization into master Markdown (<code>docx</code> -&gt; <code>md</code>):</strong> converts the primary manuscript (<code>artXXX.docx</code>), appendices (<code>artXXX_appN.docx</code>), and translations (<code>artXXX_LL.docx</code>), merging them with <code>_journal.yaml</code>, <code>_issue.yaml</code>, <code>artXXX.yaml</code>, and <code>artXXX_credit.xlsx</code> into a single intermediate <code>artXXX.md</code> file with enriched metadata and normalized structure.</li>
+<li><strong>Projection to output formats (<code>md</code> -&gt; <code>jats</code> / <code>html</code> / <code>tex</code> / <code>crossref</code> / <code>AST</code> / <code>scielo</code>):</strong> uses <code>artXXX.md</code> as the single source of truth to render each final format consistently. The <code>html</code> and <code>tex</code> stages run once for the primary language and once for each translated language (passing <code>--metadata=render_lang:&lt;ll&gt;</code>), whereas <code>jats</code> and <code>scielo</code> integrate all language versions into a single XML document via <code>&lt;sub-article&gt;</code>.</li>
+</ol>
+<p>Per-stage settings (input/output extensions, <code>from</code>/<code>to</code> formats, Pandoc flags, Lua filter order, and customization eligibility) are stored in the internal <code>pandoc_options</code> object (compiled into <code>R/sysdata.rda</code> from <code>data-raw/pandoc_options.xlsx</code>). On each invocation, <code>guri_convert()</code> also injects <code>--metadata=config_path:&lt;inst/files-pkg/filters&gt;</code> and <code>--metadata=GURI_VERSION:&lt;version&gt;</code>, and appends after the built-in filters any custom filter found in <code>_config/</code> matching <code>&lt;stage&gt;_&lt;order&gt;_&lt;name&gt;.lua</code> (see <a href="../articles/customization.html#sec-custom-lua">Customization</a>).</p>
+</section>
+<section id="sec-stages" class="level1">
+<h1>Conversion stages and execution order</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 24%">
+<col style="width: 22%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Conversion (<code>from</code> → <code>to</code>)</th>
+<th>Customization in <code>_config/</code></th>
+<th>Built-in Lua filters (in order)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>md_lang</code></td>
+<td><code>artXXX_LL.docx</code> → <code>artXXX_LL.md</code><br><em>(<code>docx+citations</code> → <code>markdown</code>)</em></td>
+<td><code>md_lang_*</code> filters only</td>
+<td>1. <code>unhighlight</code>, 2. <code>zotero-translate</code>, 3. <code>cross-references</code>, 4. <code>include-float-marks</code></td>
+</tr>
+<tr class="even">
+<td><code>md</code></td>
+<td><code>artXXX.docx</code> → <code>artXXX.md</code><br><em>(<code>docx+citations</code> → <code>markdown</code>)</em></td>
+<td>Single <code>.csl</code> and <code>md_*</code> filters</td>
+<td>1. <code>article-metadata</code>, 2. <code>language-elements</code>, 3. <code>doi-builder</code>, 4. <code>continuous-publication</code>, 5. <code>add-credit</code>, 6. <code>author-to-canonical</code>, 7. <code>country-codes</code>, 8. <code>metadata-div-before-bib</code>, 9. <code>include-files</code>, 10. <code>unhighlight</code>, 11. <code>zotero-translate</code>, 12. <code>cross-references</code>, 13. <code>include-float-marks</code>, 14. <code>valid-doi</code>, 15. <code>embed-translations</code></td>
+</tr>
+<tr class="odd">
+<td><code>jats</code></td>
+<td><code>artXXX.md</code> → <code>artXXX.xml</code><br><em>(<code>markdown</code> → <code>jats_publishing+element_citations</code>)</em></td>
+<td>Internal template (<code>template.jats_publishing</code>); <code>jats_*</code> filters</td>
+<td>1. <code>include-float-in-format</code>, 2. <code>metadata-format-in-text</code>, 3. <code>book-info</code></td>
+</tr>
+<tr class="even">
+<td><code>html</code></td>
+<td><code>artXXX.md</code> → <code>artXXX[_LL].html</code><br><em>(<code>markdown</code> → <code>html</code>)</em></td>
+<td><strong>Yes</strong>: <code>template.html</code>, <code>styles.html</code>, <code>index_metadata.html</code>, <code>html_metadata.yaml</code>, and <code>html_*</code> filters</td>
+<td>1. <code>select-language</code>, 2. <code>include-float-in-format</code></td>
+</tr>
+<tr class="odd">
+<td><code>tex</code></td>
+<td><code>artXXX.md</code> → <code>artXXX[_LL].tex</code><br><em>(<code>markdown</code> → <code>latex</code> / <code>lualatex</code>)</em></td>
+<td><strong>Yes</strong>: <code>template.latex</code>, <code>custom_journal.sty</code>, <code>latex_metadata.yaml</code>, and <code>tex_*</code> filters</td>
+<td>1. <code>select-language</code>, 2. <code>include-float-in-format</code>, 3. <code>metadata-format-in-text</code>, 4. <code>babel-lang</code></td>
+</tr>
+<tr class="even">
+<td><code>AST</code></td>
+<td><code>artXXX.md</code> → <code>artXXX_AST.native</code><br><em>(<code>markdown</code> → <code>native</code>)</em></td>
+<td><code>AST_*</code> filters</td>
+<td><em>(none; diagnostic AST dump)</em></td>
+</tr>
+<tr class="odd">
+<td><code>crossref</code></td>
+<td><code>artXXX.md</code> → <code>artXXX_crossref.xml</code><br><em>(<code>markdown</code> → <code>jats_publishing</code>)</em></td>
+<td>Internal template (<code>template.crossref</code>); <code>crossref_*</code> filters</td>
+<td>1. <code>crossref-register-prepare</code>, 2. <code>crossref-autaff</code>, 3. <code>crossref-resource-builder</code>, 4. <code>crossref-citation</code></td>
+</tr>
+<tr class="even">
+<td><code>scielo</code></td>
+<td><code>_temp/artXXX.md</code> → <code>_temp/artXXX_scielo.xml</code><br><em>(<code>markdown</code> → <code>jats_publishing</code>)</em></td>
+<td>Internal template (<code>template.scielo</code>); <code>scielo_*</code> filters</td>
+<td>1. <code>include-float-in-format</code>, 2. <code>metadata-format-in-text</code>, 3. <code>book-info</code>, 4. <code>scielo_date</code>, 5. <code>scielo_lang</code></td>
+</tr>
+</tbody>
+</table>
+<p>In addition to these stages in <code>pandoc_options</code>, <code>guri_article()</code> runs:</p>
+<ul>
+<li><code>CREDIT_to_CSV()</code>: converts <code>artXXX_credit.xlsx</code> to <code>artXXX_credit.csv</code> before the <code>md</code> stage.</li>
+<li><code>guri_appendix()</code>: pre-converts each <code>artXXX_appN.docx</code> to <code>.md</code> so that <code>include-files.lua</code> can transclude them during <code>md</code>.</li>
+<li><code>guri_compile_pdf()</code>: compiles <code>artXXX.tex</code> and each <code>artXXX_LL.tex</code> via <code>tinytex::lualatex()</code> when <code>pdf = TRUE</code>.</li>
+<li><code>guri_biblio()</code>: extracts <code>artXXX_biblio.json</code> directly from the <code>.docx</code> (<code>docx+citations</code> -&gt; <code>csljson</code>).</li>
+</ul>
+</section>
+<section id="sec-lua-filters" class="level1">
+<h1>Catalog of built-in Lua filters</h1>
+<p>All filters reside in <code>inst/files-pkg/filters/</code> within the installed package. The exact behavior of each filter is detailed below, grouped by pipeline phase.</p>
+<section id="phase-1-metadata-structure-and-normalization-md-and-md_lang" class="level2">
+<h2 class="anchored" data-anchor-id="phase-1-metadata-structure-and-normalization-md-and-md_lang">Phase 1: Metadata, structure, and normalization (<code>md</code> and <code>md_lang</code>)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 36%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Filter</th>
+<th>Stages (order)</th>
+<th>Technical behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>article-metadata.lua</code></td>
+<td><code>md</code> (1)</td>
+<td>Promotes <code>metadata.{title, subtitle, abstract, keyword}</code> to the root of <code>meta</code> and removes <code>meta.metadata</code>. If the DOCX contained a title, preserves it in <code>title_word</code> and warns if it differs from <code>metadata.title</code>. Converts <code>abstract</code>, <code>metadata_lang[].abstract</code>, and <code>statements.ack</code> to paragraph blocks (<code>MetaBlocks</code>).</td>
+</tr>
+<tr class="even">
+<td><code>language-elements.lua</code></td>
+<td><code>md</code> (2)</td>
+<td>Loads <code>lang-dic.lua</code>. Records the global journal language in <code>journal.lang</code> and applies <code>customized.artic-lang</code> when the article differs from the journal (<code>lang_journal = true</code>). Populates localized body and float labels according to the article language (<code>abstract-title</code>, <code>keyword-title</code>, <code>references-title</code>, <code>floats.*</code>) and paratext/date labels (<code>credit-title</code>, <code>statements.*-title</code>, <code>history[].type-title</code>) according to the journal language, honoring overrides in <code>customized.*</code>. Fills in <code>abstract_title</code> and <code>keyword_title</code> for each <code>metadata_lang[]</code> entry.</td>
+</tr>
+<tr class="odd">
+<td><code>doi-builder.lua</code></td>
+<td><code>md</code> (3)</td>
+<td>Builds <code>article.doi</code> from <code>journal.doi_prefix</code>: skips if prefix is missing; clears the field if <code>article.doi == "none"</code>; prepends the prefix when a manual suffix is supplied; or expands <code>doi_register.doi_suffix_constructor</code> (<code>%v</code>, <code>%i</code>, <code>%Y</code>, <code>%a</code>, <code>%p</code>, <code>%e</code>, <code>%x</code>), aborting if a required metadata field is missing.</td>
+</tr>
+<tr class="even">
+<td><code>continuous-publication.lua</code></td>
+<td><code>md</code> (4)</td>
+<td>Verifies the presence of an issue publication <code>date</code> and supports deriving it from <code>history</code> (<code>type: epub</code>) in continuous-publication workflows.</td>
+</tr>
+<tr class="odd">
+<td><code>add-credit.lua</code></td>
+<td><code>md</code> (5)</td>
+<td>Detects <code>artXXX_credit.csv</code> (generated from the <code>.xlsx</code>), reads the matrix with <code>CSV.lua</code>, validates that the number of author columns matches <code>meta.author</code>, and maps the 14 standardized CRediT roles (English term + official <code>credit.niso.org</code> URI + localized label from the first column) into <code>author[i].credit</code>, setting <code>meta.credit = true</code>.</td>
+</tr>
+<tr class="even">
+<td><code>author-to-canonical.lua</code></td>
+<td><code>md</code> (6)</td>
+<td>Normalizes <code>author</code> and <code>affiliation</code> into the canonical schema compatible with <code>scholarly-metadata</code>: validates uniqueness of <code>affiliation[].id</code>, creates a numbered <code>meta.institute</code> list, builds <code>author[i].name</code> (<code>given-names</code> + <code>surname</code>), and resolves each <code>author[i].affiliation</code> reference to numeric indices in <code>author[i].institute</code> (warning if an ID is missing).</td>
+</tr>
+<tr class="odd">
+<td><code>country-codes.lua</code></td>
+<td><code>md</code> (7)</td>
+<td>Loads <code>paises.csv</code> via <code>CSV.lua</code>, chooses the country-name language based on <code>journal.lang</code> (<code>es</code>, <code>en</code>, <code>fr</code>, falling back to English), and translates each <code>affiliation[i].country-code</code> (ISO 3166-1 alpha-2) into <code>affiliation[i].country</code>, aborting if the code is unrecognized.</td>
+</tr>
+<tr class="even">
+<td><code>metadata-div-before-bib.lua</code></td>
+<td><code>md</code> (8)</td>
+<td>Builds <code>Div.Paratext</code> blocks for <code>#Credit</code>, <code>#Funding</code>, <code>#Data</code>, <code>#COI</code>, and <code>#Ack</code>, plus <code>#apps</code> containing <code>CodeBlock.include</code> blocks for appendices. Counts <code>meta.n_refs</code>. Detects whether the final DOCX block is the references heading (absorbing it as <code>references-title</code> if <code>n_refs &gt; 0</code>; aborting if <code>n_refs == 0</code>) and inserts in order: paratexts, references heading + <code>::: {#refs}</code>, and appendices.</td>
+</tr>
+<tr class="odd">
+<td><code>include-files.lua</code></td>
+<td><code>md</code> (9)</td>
+<td>Standard transclusion filter (<code>tarleb/lua-filters</code>, MIT license): inserts the content of appendix Markdown files referenced in <code>CodeBlock.include</code>, adjusting relative image paths.</td>
+</tr>
+<tr class="even">
+<td><code>unhighlight.lua</code></td>
+<td><code>md</code> (10), <code>md_lang</code> (1)</td>
+<td>Strips Word color highlighting by unwrapping every <code>Span</code> with class <code>mark</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>zotero-translate.lua</code></td>
+<td><code>md</code> (11), <code>md_lang</code> (2)</td>
+<td>Translates English locators inside Zotero <code>Cite</code> suffixes (<code>page</code>, <code>pages</code>, <code>chapter</code>, <code>paragraph</code>) into the document language (<code>es</code>, <code>pt</code>, <code>fr</code>, <code>it</code>, <code>de</code>, <code>zh</code>), skipping <code>en</code> and <code>la</code>.</td>
+</tr>
+<tr class="even">
+<td><code>cross-references.lua</code></td>
+<td><code>md</code> (12), <code>md_lang</code> (3)</td>
+<td>Replaces textual markers <code>&lt;!FIG_NN&gt;</code> and <code>&lt;!TAB_NN&gt;</code> with internal links (<code>pandoc.Link</code>) targeting <code>#FIG_NN</code> or <code>#TAB_NN</code>, using localized labels without leading zeros (for example, <em>Figure 1</em>, <em>Table 2</em>). In <code>md_lang</code>, reads <code>lang-dic.lua</code> directly.</td>
+</tr>
+<tr class="odd">
+<td><code>include-float-marks.lua</code></td>
+<td><code>md</code> (13), <code>md_lang</code> (4)</td>
+<td>Detects paragraphs beginning with <code>~!include=FIG_NN</code> or <code>~!include=TAB_NN</code> (tolerating spaces after <code>=</code> and trimming whitespace), serializes embedded citations into <code>meta.nocite</code>, and transforms each marker into a structured <code>CodeBlock</code> (<code>FIG</code> or <code>TAB</code>) with its metadata (<code>title</code>, <code>source</code>, <code>note</code>, numbering, and path). Validates that the base file exists in <code>float/</code> (<code>FIG_NN.&lt;ext&gt;</code> or <code>TAB_NN.tex</code> + <code>TAB_NN.html</code>); in <code>md_lang</code>, looks up <code>&lt;LABEL&gt;_&lt;LL&gt;</code> and falls back to the base file with a single consolidated warning if absent. Updates <code>n_figs</code> and <code>n_tabs</code>.</td>
+</tr>
+<tr class="even">
+<td><code>valid-doi.lua</code></td>
+<td><code>md</code> (14)</td>
+<td>Iterates over <code>meta.references</code>, strips URL prefixes (<code>https://doi.org/</code>, <code>http://www.doi.org/</code>, etc.) from <code>ref.DOI</code>, validates the pattern <code>^10.%d+/.+</code> (aborting on invalid DOIs), and emits a warning whenever a DOI is normalized.</td>
+</tr>
+<tr class="odd">
+<td><code>embed-translations.lua</code></td>
+<td><code>md</code> (15)</td>
+<td>Reads each translated Markdown file (<code>artXXX_LL.md</code>), requires a matching entry in <code>metadata_lang</code> (with <code>title</code>), and runs <code>check_citation_symmetry()</code> to enforce an identical set of cited IDs between the primary text and each translation (aborting with a detailed report on mismatch). Prefixes internal identifiers and links (<code>#...</code>) with <code>&lt;ll&gt;-</code>, tags each float <code>CodeBlock</code> with <code>lang</code> and <code>file</code>, stores the body in <code>metadata_lang[i].body</code>, and removes <code>meta.translations</code>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="phase-2-galley-generation-html-tex-jats" class="level2">
+<h2 class="anchored" data-anchor-id="phase-2-galley-generation-html-tex-jats">Phase 2: Galley generation (<code>html</code>, <code>tex</code>, <code>jats</code>)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 36%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Filter</th>
+<th>Stages (order)</th>
+<th>Technical behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>select-language.lua</code></td>
+<td><code>html</code> (1), <code>tex</code> (1)</td>
+<td>For per-language outputs: when invoked without <code>render_lang</code> (primary version), removes <code>metadata_lang[].body</code> so footnotes in translations do not affect primary footnote numbering. When <code>render_lang</code> is set, swaps primary and translated metadata, refreshes localized labels from <code>lang-dic.lua</code>, and rebuilds <code>doc.blocks</code> with the translated body followed by paratexts, references, and appendices.</td>
+</tr>
+<tr class="even">
+<td><code>include-float-in-format.lua</code></td>
+<td><code>jats</code> (1), <code>html</code> (2), <code>tex</code> (2), <code>scielo</code> (1)</td>
+<td>Converts each <code>FIG</code>/<code>TAB</code> <code>CodeBlock</code> into native target <code>RawBlock</code> nodes (<code>latex</code>, <code>html</code>, or <code>jats</code>), expanding serialized citations in titles/sources/notes and applying labels for the float’s language (<code>cb.attributes.lang</code>, essential for <code>&lt;sub-article&gt;</code>). For tables, reads <code>float/&lt;base&gt;[_&lt;LL&gt;].tex</code> or <code>.html</code> (falling back to the base file); in LaTeX, supports <code>table</code>, <code>longtable</code>, <code>longtblr</code>, and <code>landscape</code>, injecting required packages into <code>meta.to_header</code>; in JATS, normalizes HTML tags (<code>&lt;br&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&amp;nbsp;</code>) inside <code>&lt;table-wrap&gt;</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>metadata-format-in-text.lua</code></td>
+<td><code>jats</code> (2), <code>tex</code> (3), <code>scielo</code> (2)</td>
+<td>In LaTeX, wraps each <code>Div.Paratext</code> in <code>\begin{&lt;id&gt;}...\end{&lt;id&gt;}</code> and each <code>Div.app</code> in <code>\begin{app}...\end{app}</code>. In JATS and SciELO, removes <code>Div.Paratext</code> from the body (rendered in <code>&lt;back&gt;</code> by the template) and extracts appendices into <code>meta.app</code>.</td>
+</tr>
+<tr class="even">
+<td><code>book-info.lua</code></td>
+<td><code>jats</code> (3), <code>scielo</code> (3)</td>
+<td>Unwraps <code>meta.book_info.text</code> from <code>Blocks</code> to <code>Inlines</code> because the JATS <code>&lt;product&gt;</code> element does not permit nested <code>&lt;p&gt;</code> paragraphs.</td>
+</tr>
+<tr class="odd">
+<td><code>babel-lang.lua</code></td>
+<td><code>tex</code> (4)</td>
+<td>Maps ISO 639-1/639-2 language codes to LaTeX <code>babel</code> language names (83 languages) for <code>journal.lang-babel</code> and <code>metadata_lang[].lang-babel</code>, preventing duplicate languages from being loaded in <code>babel</code>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="phase-3-crossref-deposits-and-scielo-batches-crossref-scielo" class="level2">
+<h2 class="anchored" data-anchor-id="phase-3-crossref-deposits-and-scielo-batches-crossref-scielo">Phase 3: Crossref deposits and SciELO batches (<code>crossref</code>, <code>scielo</code>)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 36%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Filter</th>
+<th>Stages (order)</th>
+<th>Technical behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>crossref-register-prepare.lua</code></td>
+<td><code>crossref</code> (1)</td>
+<td>Requires <code>doi_register</code>, generates the UNIX timestamp (<code>unix_epoch</code>), normalizes <code>journal.abbrev-title-doibatch</code> (spaces -&gt; <code>_</code>), flattens abstracts to plain text without <code>&lt;p&gt;</code>, and strips regional subtags from <code>lang</code>.</td>
+</tr>
+<tr class="even">
+<td><code>crossref-autaff.lua</code></td>
+<td><code>crossref</code> (2)</td>
+<td>Marks the first author with <code>sequence = "first"</code> and subsequent authors with <code>"additional"</code>, and copies full records for each referenced affiliation into <code>author[i].institution</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>crossref-resource-builder.lua</code></td>
+<td><code>crossref</code> (3)</td>
+<td>Constructs <code>doi_register.resource_url</code>, galley URLs (<code>gallery_resources</code>) using <code>%v</code>, <code>%i</code>, <code>%Y</code>, <code>%a</code>, <code>%p</code>, <code>%e</code>, <code>%x</code>, <code>%D</code>, <code>%d</code>, <code>%R</code>, <code>%g</code>, <code>%t</code> patterns, and <code>text_mining</code> entries with MIME types (<code>application/pdf</code>, <code>text/html</code>, <code>application/xml</code>, <code>application/epub+zip</code>).</td>
+</tr>
+<tr class="even">
+<td><code>crossref-citation.lua</code></td>
+<td><code>crossref</code> (4)</td>
+<td>Invokes <code>pandoc.utils.citeproc()</code> internally to obtain formatted text for each reference and builds <code>meta.refs4crossref</code> combining structured fields (<code>&lt;journal_title&gt;</code>, <code>&lt;author&gt;</code>, <code>&lt;volume&gt;</code>, <code>&lt;issue&gt;</code>, <code>&lt;first_page&gt;</code>, <code>&lt;cYear&gt;</code>, <code>&lt;doi&gt;</code>, <code>&lt;article_title&gt;</code>/<code>&lt;volume_title&gt;</code>) with <code>&lt;unstructured_citation&gt;</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>scielo_date.lua</code></td>
+<td><code>scielo</code> (4)</td>
+<td>Extracts the <code>epub</code> date from <code>history</code> (or falls back to the issue <code>date</code>), requires complete day, month, and year, and exposes <code>scielo-publication-date</code> and <code>scielo-collection-date</code>.</td>
+</tr>
+<tr class="even">
+<td><code>scielo_lang.lua</code></td>
+<td><code>scielo</code> (5)</td>
+<td>Strips regional subtags (<code>-.*</code>) from <code>lang</code> and <code>journal.lang</code> to conform to strict ISO 639-1 codes in SciELO SPS 1.9.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="sec-helpers" class="level1">
+<h1>Helper libraries and internal data</h1>
+<p>Alongside the 26 executable filters, <code>inst/files-pkg/filters/</code> contains two Lua modules loaded dynamically via <code>dofile()</code> from <code>meta.config_path</code>, plus one lookup table:</p>
+<ul>
+<li><strong><code>CSV.lua</code>:</strong> CSV reader/writer used by <code>add-credit.lua</code> and <code>country-codes.lua</code>.</li>
+<li><strong><code>lang-dic.lua</code>:</strong> three-dimensional dictionary (<code>elements</code>, <code>paratext</code>, <code>date</code>) covering the 8 supported languages (<code>en</code>, <code>es</code>, <code>pt</code>, <code>fr</code>, <code>it</code>, <code>de</code>, <code>zh</code>, <code>la</code>), consumed by <code>language-elements.lua</code>, <code>cross-references.lua</code>, <code>select-language.lua</code>, and <code>include-float-in-format.lua</code>.</li>
+<li><strong><code>paises.csv</code>:</strong> table of ISO 3166-1 alpha-2 codes and country names in Spanish, English, and French consumed by <code>country-codes.lua</code>.</li>
+</ul>
+</section>
+<section id="sec-postprocessing" class="level1">
+<h1>XML post-processing in R (SciELO and Redalyc)</h1>
+<p>For regional indexing submissions, <code>{guri}</code> complements Pandoc output with R-level XML transformations (via <code>{xml2}</code>):</p>
+<ul>
+<li><strong>SciELO (<code>.guri_scielo_xml()</code>):</strong> adds <code>fn-type="other"</code> to footnotes, splits and renumbers <code>&lt;fn-group&gt;</code> blocks per <code>&lt;sub-article&gt;</code> (<code>.guri_scielo_split_footnotes()</code>), rewrites <code>elocation-id</code> (<code>artXXX</code> -&gt; <code>eXXX</code>), prefixes figure <code>xlink:href</code> attributes according to the batch convention, merges <code>&lt;element-citation&gt;</code> nodes from editorial JATS while mapping <code>@publication-type</code> to the SPS 1.9 vocabulary, adjusts <code>&lt;product product-type="thesis"&gt;</code> to <code>"other"</code>, and groups loose <code>&lt;tr&gt;</code> rows into <code>&lt;thead&gt;</code> and <code>&lt;tbody&gt;</code>. Then <code>guri_batch_scielo()</code> packages the XML, primary PDF, translated PDFs (<code>&lt;prefix&gt;-&lt;ll&gt;.pdf</code>), and figures into <code>scielo-batch/</code>.</li>
+<li><strong>Redalyc (<code>guri_redalyc()</code>):</strong> starts from the editorial JATS (<code>_output/artXXX.xml</code>), runs a Pandoc pass with <code>citeproc</code> to generate <code>&lt;mixed-citation&gt;</code> nodes, inserts them paired by <code>@id</code> alongside <code>&lt;element-citation&gt;</code>, updates figure <code>xlink:href</code> attributes with Redalyc’s numeric prefix, and packages each article’s PDF (<code>*_org.pdf</code>) and inner ZIP archive (XML + figures) into <code>redalyc-batch/</code>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var defaultLang = "es";
+  var supported = ["es", "en", "pt", "fr"];
+  var currentLang = (document.documentElement.lang || defaultLang).toLowerCase().split("-")[0];
+  if (supported.indexOf(currentLang) === -1) {
+    currentLang = defaultLang;
+  }
+
+  var offsetMeta = document.querySelector('meta[name="quarto:offset"]');
+  var offset = offsetMeta ? offsetMeta.getAttribute("content") || "./" : "./";
+  var depth = (offset.match(/\.\.\//g) || []).length;
+
+  var pathname = window.location.pathname || "/";
+  var endsWithSlash = pathname.endsWith("/");
+  var segments = pathname.split("/").filter(function (s) { return s.length > 0; });
+
+  var relPage;
+  if (endsWithSlash) {
+    var dirParts = depth > 0 ? segments.slice(-depth) : [];
+    relPage = (dirParts.length ? dirParts.join("/") + "/" : "") + "index.html";
+  } else {
+    var take = depth + 1;
+    relPage = segments.length >= take ? segments.slice(-take).join("/") : "index.html";
+  }
+
+  if (relPage === "404.html" || relPage === "404") {
+    relPage = "index.html";
+  }
+
+  var upLevels = depth + (currentLang === defaultLang ? 0 : 1);
+  var siteRoot = upLevels > 0 ? "../".repeat(upLevels) : "./";
+  var hash = window.location.hash || "";
+
+  supported.forEach(function (lang) {
+    var links = document.querySelectorAll('a[href$="#lang-' + lang + '"]');
+    links.forEach(function (link) {
+      var prefix = lang === defaultLang ? "" : lang + "/";
+      link.setAttribute("href", siteRoot + prefix + relPage + hash);
+      if (lang === currentLang) {
+        link.classList.add("active");
+        link.setAttribute("aria-current", "page");
+      }
+    });
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/estedeahora\.github\.io\/guri\/en\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

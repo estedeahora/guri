@@ -1,0 +1,117 @@
+---
+title: 'Lots éditoriaux : Crossref (DOI), SciELO et Redalyc'
+---
+
+Une fois les documents finaux des articles générés et vérifiés à l'aide de `guri_outputs()` (avec `clean_files = TRUE`), vous pouvez assembler les lots pour le dépôt de DOI auprès de **Crossref** et pour l'envoi vers **SciELO** et **Redalyc** grâce à la fonction `guri_batch()`.
+
+``` r
+guri_batch(
+  art_id = "all",
+  issue = "vol10num1",
+  journal = "example",
+  batch = c("doi", "redalyc", "scielo")
+)
+```
+
+Le paramètre `batch` accepte une ou plusieurs destinations (`"doi"`, `"scielo"`, `"redalyc"`). S'il est omis, `guri_batch()` tente de générer les trois lots. Les fichiers sont écrits localement dans le dossier du numéro afin que vous puissiez les valider avant tout envoi. Les lots **SciELO** et **Redalyc** exigent que les fichiers PDF des articles aient été préalablement compilés (`pdf = TRUE`).
+
+# Dépôt de DOI auprès de Crossref (`batch = "doi"`)
+
+Lorsque vous exécutez `guri_batch(..., batch = "doi")`, `{guri}` rassemble les fichiers XML individuels générés dans `_temp/<id>_crossref.xml` (schéma Crossref `5.3.0`, avec prise en charge de plusieurs affiliations par auteur) en un unique fichier de dépôt accompagné d'un récapitulatif en texte brut dans le dossier `doi_register/` du numéro.
+
+``` r
+guri_batch(
+  art_id = "all",
+  issue = "vol10num1",
+  journal = "example",
+  batch = "doi"
+)
+```
+
+- Si un article ne dispose pas de fichier XML Crossref (par exemple parce qu'il comporte `article.doi: none`), un message le signale et l'article est omis du lot.
+- Si aucun article ne dispose de XML Crossref, aucun lot n'est généré.
+- Si des DOI en double sont détectés au sein du lot, le traitement s'interrompt avec une erreur afin d'éviter tout dépôt incohérent.
+- Pour les articles multilingues, un unique enregistrement et un unique DOI sont conservés par article.
+
+## Configuration des DOI et des URL dans `_journal.yaml`
+
+Pour activer le dépôt auprès de Crossref, renseignez `journal.doi_prefix` ainsi que le bloc `doi_register` dans `_journal.yaml` :
+
+``` yaml
+journal:
+  doi_prefix: "10.1234"
+doi_register:
+  doi_suffix_constructor: "revue.i%i_%e"
+  doi_depositor:
+    name: Équipe éditoriale de la revue
+    mail: edition@example.org
+  registrant: Université d'exemple
+  resource_url_constructor: "https://revue.example.org/article/view/%a"
+  gallery_url_constructor: "https://revue.example.org/article/download/%a/%g"
+  gallery_resources:
+    - type: pdf
+      text_mining: true
+```
+
+Les constructeurs (`doi_suffix_constructor`, `resource_url_constructor` et `gallery_url_constructor`) prennent en charge les marqueurs de substitution suivants :
+
+| Marqueur | Valeur substituée |
+|----------|------------------|
+| `%v` | Volume (`volume` dans `_issue.yaml`) |
+| `%i` | Numéro (`issue` dans `_issue.yaml`) |
+| `%Y` | Année de publication (`date.year`) |
+| `%a` | Identifiant dans OJS (`article.ojs_id`) |
+| `%g` | Identifiant d'épreuve OJS (`article.resources.<type>.gallery-id`) |
+| `%p` | Plage de pages (`article.fpage`-`article.lpage`) |
+| `%e` | Identifiant électronique (`article.elocation-id`) |
+| `%x` | Identifiant de l'éditeur (`article.publisher-id`) |
+| `%D` | Préfixe DOI (`journal.doi_prefix`) |
+| `%d` | Suffixe DOI de l'article |
+| `%t` | Type de ressource dans `gallery_resources` (`pdf`, `html`, `xml`, `epub`) |
+| `%R` | URL principale de la ressource |
+
+Si vous devez attribuer manuellement un suffixe pour un article donné, indiquez-le dans `article.doi` (uniquement le suffixe, sans le préfixe). Pour exclure un article précis du dépôt DOI, utilisez `article.doi: none`. Si la revue n'attribue pas de DOI du tout, commentez `journal.doi_prefix` dans `_journal.yaml`.
+
+# Envoi vers SciELO (`batch = "scielo"`)
+
+Pour générer des paquets conformes au **SciELO Publishing Schema (SPS 1.9)** :
+
+1. Renseignez `journal.scielo` et l'ISSN électronique `journal.eissn` dans `_journal.yaml`.
+2. Vérifiez que le volume ou le numéro est défini dans `_issue.yaml` et qu'une date complète de publication existe (jour, mois et année, soit dans `history` avec `type: epub` pour chaque article, soit dans `date` au sein de `_issue.yaml`).
+3. Générez les articles avec `pdf = TRUE` au moyen de `guri_outputs()`.
+
+``` r
+guri_batch(
+  art_id = "all",
+  issue = "vol10num1",
+  journal = "example",
+  batch = "scielo"
+)
+```
+
+L'archive compressée numérotée (`*_lote1.zip`, `*_lote2.zip`, etc.) est enregistrée dans le dossier `scielo-batch/` du numéro et contient :
+
+- Le fichier XML adapté à SPS 1.9 pour chaque article (avec `<sub-article>`, `<fn-group>` séparé par langue et attribut `xml:lang` sur `<kwd-group>` dans le cas d'un article multilingue). Si vous avez défini `metadata_lang[].heading`, cette valeur est reprise comme rubrique traduite dans `<sub-article>`.
+- Le PDF principal et, pour les articles multilingues, les PDF traduits nommés `<prefixe>-<ll>.pdf`.
+- Les figures liées à l'article (versions de base et versions traduites selon le cas).
+
+Validez systématiquement le paquet à l'aide du validateur officiel de SciELO (StyleChecker / PackTools) avant transmission.
+
+# Envoi vers Redalyc (`batch = "redalyc"`)
+
+Pour assembler des paquets destinés à **Redalyc** :
+
+1. Renseignez `journal.redalyc` avec le code attribué par Redalyc dans `_journal.yaml`.
+2. Vérifiez que les valeurs de `volume` et/ou `issue` présentes dans `_issue.yaml` sont comprises entre `1` et `999`.
+3. Générez les articles avec `pdf = TRUE` au moyen de `guri_outputs()`.
+
+``` r
+guri_batch(
+  art_id = "all",
+  issue = "num26",
+  journal = "ma_revue",
+  batch = "redalyc"
+)
+```
+
+Le paquet numéroté est enregistré dans `redalyc-batch/` au sein du dossier du numéro. Il contient un sous-dossier par article comprenant le PDF principal (`*_org.pdf`) et une archive ZIP interne regroupant le XML JATS adapté (conservant `<element-citation>` et ajoutant `<mixed-citation>`) ainsi que les figures locales associées. Vérifiez les références aux figures et confirmez la convention de nommage avec l'équipe de Redalyc lors du premier envoi de la revue.

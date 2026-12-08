@@ -1,0 +1,73 @@
+---
+title: 'Início rápido'
+---
+
+Para realizar um teste rápido do `~!gurí_`, é possível utilizar a revista de exemplo que acompanha o pacote, contendo os arquivos necessários para construir o "Volume 10 - Número 1" de uma revista fictícia, incluindo um artigo bilíngue (`art301_free-kick`).
+
+Como `~!gurí_` é, além de um pacote R, um fluxo de trabalho que interage com a estrutura de diretórios, recomenda-se fortemente executar este teste a partir de um novo projeto R (é possível consultar mais informações sobre [Projetos em R](https://r4ds.had.co.nz/workflow-projects.html)). A pasta escolhida para o projeto abrigará as revistas gerenciadas.
+
+O pacote `{guri}` ainda não está disponível no *CRAN*, devendo ser instalado diretamente do *GitHub*. Para isso, pode-se utilizar `{pak}` (ou, alternativamente, `{remotes}`):
+
+``` r
+if (!require("pak")) install.packages("pak")
+
+pak::pkg_install("estedeahora/guri")
+```
+
+Se esta for a primeira vez que utiliza `~!gurí_`, após instalar e carregar o pacote será necessário instalar as dependências externas: *Pandoc* (versão `3.5`), a distribuição *TinyTeX* de LaTeX e os pacotes LaTeX requeridos. Esse processo pode levar vários minutos, dependendo dos programas já instalados, sendo conveniente contar com uma conexão estável à internet:
+
+``` r
+library(guri)
+
+guri_install(pandoc = TRUE, tinytex = TRUE)
+```
+
+Com o ambiente configurado, já é possível criar a revista de exemplo executando:
+
+``` r
+guri_make_journal(example = TRUE, repository = TRUE)
+```
+
+O console exibirá o progresso da criação dos arquivos. Como resultado, surgirá uma pasta chamada `example` no diretório de trabalho contendo:
+
+- `_config/`: arquivos de configuração e modelos personalizados.
+- `_default-files/`: arquivos-modelo para o fluxo de trabalho editorial.
+- `_journal.yaml`: metadados globais da revista.
+- `vol10num1/`: um número fictício com subpastas por artigo (cada uma começa com `art` seguido de três dígitos e um nome de referência, como `art101_lorem-ipsum`, `art201_ref-doc-es` e `art301_free-kick`).
+
+Recomenda-se explorar esses arquivos sem modificá-los para familiarizar-se com a estrutura esperada pelo `~!gurí_`.
+
+Por fim, para gerar os documentos finais (composições finais / galeradas) de todo o número de exemplo, execute:
+
+``` r
+guri_outputs(
+  art_id = "all",
+  issue = "vol10num1",
+  journal = "example"
+)
+```
+
+::: callout-tip
+Para realizar um primeiro teste rápido sem compilar PDF (por exemplo, antes de instalar o TinyTeX), passe `pdf = FALSE` para `guri_outputs()`. As saídas HTML e XML-JATS serão geradas normalmente.
+:::
+
+Dentro de cada pasta de artigo (`example/vol10num1/art*_nome/`) encontrará:
+
+- `_output/`: os arquivos finais (`artXXX.html`, `artXXX.pdf` se `pdf = TRUE`, e `artXXX.xml`). No artigo bilíngue `art301_free-kick` são geradas também as versões traduzidas (`art301_EN.html` e `art301_EN.pdf`) e um único `art301.xml` com o corpo traduzido em `<sub-article>`.
+- `_temp/`: arquivos intermediários e auxiliares utilizados durante a conversão (entre eles `artXXX.md`, `artXXX.tex` e `artXXX_crossref.xml`).
+- `_log/`: registros detalhados do processo de conversão (quando `verbose = TRUE`).
+
+Se todos os artigos forem processados corretamente, é possível montar os lotes editoriais mediante `guri_batch()`. Por exemplo, para gerar o lote de depósito de DOI na Crossref:
+
+``` r
+guri_batch(
+  art_id = "all",
+  issue = "vol10num1",
+  journal = "example",
+  batch = "doi"
+)
+```
+
+Os arquivos do lote são salvos na pasta `doi_register/` dentro do número (de modo análogo, `batch = "scielo"` salva em `scielo-batch/` e `batch = "redalyc"` em `redalyc-batch/`).
+
+Para aprofundar cada etapa, consulte as seções de [Configuração](configuration.qmd), [Uso do `~!gurí_`](editing.qmd), [Artigos multilíngues](multilingual.qmd) e [Lotes editoriais](doi_batch.qmd).

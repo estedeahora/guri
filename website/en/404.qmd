@@ -1,0 +1,10 @@
+---
+title: "Page not found"
+---
+
+The requested page does not exist or has been moved. You can use the search bar or return to the home page in your language:
+
+- [Español (inicio)](../index.html)
+- [English (home)](index.qmd)
+- [Português (início)](../pt/index.html)
+- [Français (accueil)](../fr/index.html)

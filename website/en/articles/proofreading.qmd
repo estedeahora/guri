@@ -1,0 +1,195 @@
+---
+title: 'File preparation'
+---
+
+# Introduction
+
+This document outlines the guidelines for the *copyediting* and *proofreading* stage within the `~!gurí_` editorial production workflow.
+
+Starting from the peer-reviewed accepted manuscript (`.docx`), the *Proofreader* works in coordination with the *Production Coordinator* to structure textual content, references, and supplementary materials so that they can be automatically transformed into final galleys (see the general diagram in [Using guri](editing.qmd#fig-esquema)).
+
+The *Proofreader*'s specific tasks are:
+
+(a) Mark and differentiate content blocks using the standardized template (see [Templating process](#sec-plantillado)).
+(b) Perform a comprehensive reading of the article, correcting writing, grammar, and spelling issues (see [Content proofreading](#sec-content)).
+(c) Extract and mark *floating elements* (tables and figures) and their internal cross-references (see [Floating elements](#sec-float)).
+(d) Identify and link bibliographic references using Zotero (see [Bibliographic references](#sec-references)).
+(e) Template, proofread, or prepare appendices when applicable (see [Handling appendices](#sec-appendix)).
+
+::: callout-tip
+Although [Bibliographic references](#sec-references) appears near the end of this guide to follow the structure of an article, in practice it is best to import the reference list into *Zotero* first so you can insert citations as you read and template the manuscript.
+:::
+
+# Templating process {#sec-plantillado}
+
+The *goal of templating* is to normalize the manuscript's different text components (title, headings, body text, block quotations, footnotes, etc.) using *typographic styles*. This markup defines the semantic hierarchy of the article and tells `~!gurí_` how to render each block in PDF, HTML, and XML-JATS.
+
+Always use the `default.docx` template as your starting point (located in `_default-files/` inside the journal folder). Working directly on a copy of this file is essential, as all downstream conversion depends on the styles configured in it.[^1]
+
+[^1]: Although an exceptional block type may occasionally arise, the styles included in the template cover the vast majority of elements found in scholarly articles.
+
+Templating consists of copying the text of the original manuscript into `default.docx` and applying the appropriate paragraph style to each block. Apply only *paragraph styles*; character-level formatting (such as **bold**, *italic*, ***bold italic***, or [small caps]{.smallcaps}) is applied with the standard Microsoft Word formatting commands.[^2] Take care not to overwrite character formatting when assigning a paragraph style (a good practice is to place the cursor inside the paragraph without selecting the entire text before applying the style).
+
+[^2]: A *paragraph style* classifies an entire block of text (body paragraph, heading, block quotation, etc.). *Character styles*, by contrast, highlight spans with specific semantic roles within a paragraph.
+
+Once templating is complete, save the file inside the article folder using its article identifier as the filename (for example, `art302.docx`). For translations of a multilingual article, append the corresponding language suffix (for example, `art302_EN.docx`; see [Multilingual articles](multilingual.qmd)).
+
+::: callout-note
+## How to apply styles in Word
+
+In *Microsoft Word*, open the **Styles** gallery or pane from the **Home** tab, place the cursor inside the paragraph (or select multiple consecutive paragraphs of the same type), and click the appropriate style. Repeat until no unstyled text blocks remain.
+:::
+
+## Available paragraph styles
+
+Use only the following template styles:
+
+- `Title`: main title of the article.
+- `Subtitle`: main subtitle of the article (if applicable).
+- `Heading 1`: first-level headings (omit manual numbering if the journal numbers sections automatically).
+- `Heading 2`: second-level headings.
+- `Heading 3`: third-level headings.
+- `Body Text`: all regular body paragraphs.
+- `Block Text`: extended block quotations and highlighted interview excerpts.
+
+For computer code blocks or snippets, use the `SourceCode` style (do not use `Quote` or `Blockquote`). For mathematical formulas, use *Microsoft Word*'s built-in equation editor inside a `Body Text` paragraph.
+
+::: callout-note
+Author information, affiliations, abstracts, and keywords must **not** remain in `artXXX.docx`, since they are stored in the `artXXX.yaml` metadata file. *Floating elements* (tables and figures) are replaced by dedicated markers (see [Floating elements](#sec-float)).
+:::
+
+## Step-by-step templating instructions
+
+*Step I. Creating the file*
+
+1. Copy the `default.docx` template from `_default-files/`.
+2. Open it in *Microsoft Word*.
+3. Save it inside the article folder using the article identifier (for example, `art301.docx`).
+
+*Step II. Inserting text and assigning styles*
+
+4. Copy and paste the body of the original manuscript into the new document.
+5. Apply the template's paragraph styles to every text block in the article.
+
+# Content proofreading {#sec-content}
+
+Read through the entire manuscript carefully to correct spelling, grammatical, and stylistic issues in accordance with your journal's editorial guidelines.
+
+# Floating elements {#sec-float}
+
+After copyediting, *floating elements* (tables and figures) must be extracted from the manuscript and marked. This procedure involves three steps: (a) saving the files in the `float/` folder; (b) inserting an inclusion marker (*flag*) in the text; and (c) marking internal cross-references.
+
+## Saving files externally
+
+Tables and figures are stored in a subfolder named exactly `float` (lowercase and singular) inside the article directory.
+
+- **Figures:** in *Microsoft Word*, right-click the image and select *Save as Picture...* in `.png`, `.jpg`, or `.jpeg` format.[^6]
+- **Tables:** during proofreading, you can copy and paste each table into a separate spreadsheet file (for example, Excel) to hand off to the *Production Coordinator*, who will prepare the final `TAB_XX.tex` and `TAB_XX.html` versions required by `~!gurí_` (see [Figures and tables](floats.qmd)).
+
+[^6]: Keep only one file extension per figure label inside `float/` (for example, `FIG_01.png`).
+
+Files must be named `FIG_XX` or `TAB_XX`, where `XX` is a two-digit sequential number (for example, `FIG_01.png`, `TAB_02.html`, and `TAB_02.tex`; see [folder structure](editing.qmd#fig-folder)).
+
+## Marking floating elements
+
+At the point in the manuscript where each figure or table belongs, replace it with a marker containing:
+
+- **Label** (`~!include=`): required. Must match the exact base filename in `float/` without the extension (for example, `FIG_01` or `TAB_03`). In multilingual articles, the same base label is used across all languages (see [Multilingual articles](multilingual.qmd)).
+- **Title** (`~!title=`): required. Provide only the descriptive caption without writing "Figure 1" or "Table 2", as those labels are added automatically during typesetting.
+- **Source** (`~!source=`): optional. Provide only the source text (the "Source:" prefix is generated automatically).
+- **Note** (`~!note=`): optional. Use sparingly for brief clarifications (the "Note:" prefix is added automatically).
+
+It is best to place each marker immediately after the first mention of the element in the text. Keep in mind that in PDF output, LaTeX may float the element to the most suitable visual position near that point.
+
+Write the marker in its own paragraph (with the `Body Text` style) using `key=value` pairs, where each key begins with a tilde (`~`)[^7] and an exclamation mark (`!`), in the order `~!include=` -> `~!title=` -> `~!source=` -> `~!note=`. Do not put spaces before `=` (omitting spaces after `=` is also recommended, although `~!gurí_` tolerates spaces after `=` and trims leading/trailing whitespace). Optional fields (`~!source=` and `~!note=`) may be left empty or omitted when they do not apply.
+
+[^7]: On standard English keyboards, `~` is typed with `Shift` + `` ` `` (or `Alt` + `126` on the Windows numeric keypad).
+
+| Key=Value | Description of `value` | Required | Example |
+|-----------|------------------------|:--------:|---------|
+| `~!include=value` | Label and base filename in `float/` (without extension). | x | `~!include=FIG_01` |
+| `~!title=value` | Figure or table title (without label or number). | x | `~!title=Distribution of cases by year.` |
+| `~!source=value` | Source of the figure or table. | | `~!source=Authors' elaboration based on census data.` |
+| `~!note=value` | Brief explanatory note associated with the element. | | `~!note=Values correspond to the first semester.` |
+
+: Summary of fields for marking floating elements {#tbl-keyvalue}
+
+All fields in a marker must belong to the same paragraph, though you can visually separate them with soft line breaks (`Shift` + `Enter`), as illustrated for `FIG_01` in @fig-marking. You may highlight the paragraph in color to locate it easily during review.
+
+![Example of floating element markup](../figures/float_elements.png){#fig-marking}
+
+::: callout-tip
+## Automating the markup block in *Microsoft Word*
+
+To speed up your workflow, you can save the base marker template in *Microsoft Word* as a reusable building block (you can copy it as plain text from the sample block at the end of `default.docx`):
+
+``` text
+~!include= ~!title= ~!source= ~!note=
+```
+
+1. Select this text, then go to the **Insert** tab -> **Quick Parts** -> **Save Selection to Quick Part Gallery...**.
+2. Assign a recognizable name (for example, *Floating element marker*) and, under **Options**, choose *Insert content in its own paragraph*.
+3. From then on, you can insert it from **Insert** -> **Quick Parts** (see @fig-float-block) or manage it in the *Building Blocks Organizer*. When closing Word, save changes to the template if prompted.
+
+![Example of automatic insertion of the markup block](../figures/float-block.png){#fig-float-block}
+
+You can also assign a keyboard shortcut via **File** -> **Options** -> **Customize Ribbon** -> **Keyboard shortcuts: Customize...**, selecting the *Building Blocks* category and your saved block (for example, `Ctrl` + `Alt` + `M`).
+:::
+
+## Cross-references to floating elements
+
+Every mention of a figure or table in the body text must be marked as `<!FIG_XX>` or `<!TAB_XX>`, using two digits for the number. Ideally, every floating element included in the article should have at least one cross-reference in the main text.
+
+::: callout-note
+## Example of cross-referencing floating elements
+
+If the original text reads:
+
+> As shown in Figure 1, this phenomenon [...] Meanwhile, Table 2 reveals a different pattern.
+
+Replace it with:
+
+> As shown in `<!FIG_01>`, this phenomenon [...] Meanwhile, `<!TAB_02>` reveals a different pattern.
+:::
+
+# Bibliographic references {#sec-references}
+
+## Extracting references
+
+Copy the reference list from the end of the original manuscript and paste it into [AnyStyle](https://anystyle.io/). Click *Parse references* and download the file in **BibTeX** (`.bib`) format. Rename it with a clear article identifier (for example, `JOURNAL_N25_304.bib`).
+
+## Reviewing references
+
+Open *Zotero* and import the `.bib` file via `File -> Import...`, selecting *A file (BibTeX, RIS, Zotero RDF, etc.)* and ensuring that *Place imported collections and items into new collection* is checked. Review every entry in the collection to verify authors, years, titles, volumes, page numbers, and DOIs.
+
+::: callout-note
+During conversion, `~!gurí_` automatically validates and normalizes DOIs in the bibliographic references. If a reference contains a malformed DOI, processing stops and reports the error so you can fix it in Zotero before producing the final outputs.
+:::
+
+## Linking citations in the manuscript
+
+With *Zotero* running, insert citations in *Microsoft Word* linked to the entries in the article's collection. If you encounter an in-text citation missing from the author's reference list, highlight it in color and check with the editorial team to add or remove it. References listed at the end that are never cited in the body are automatically excluded.
+
+At the end of the manuscript, add a level-1 heading (`Heading 1`) with the reference section title (for example, *References*), followed by the bibliography inserted with the **Add/Edit Bibliography** button in the Zotero Word add-in.
+
+::: callout-tip
+## Installing *Zotero* and configuring the workspace
+
+References must be managed exclusively with [Zotero](https://www.zotero.org/) (*Mendeley* and *EndNote* are not supported). Make sure the **Zotero** tab appears in *Microsoft Word*; if not, install the Word plugin from Zotero's settings.
+
+We also recommend installing the [Better BibTeX](https://retorque.re/zotero-better-bibtex/installation/) extension by downloading the `.xpi` file from the *latest release* and installing it in Zotero via `Tools -> Plugins -> Install Plugin From File...` (or `Tools -> Add-ons`). After restarting Zotero, go to `Tools -> Better BibTeX -> Preferences`:
+
+- Set a *Citation key formula*, for example `auth.capitalize + year`.
+- Under *Keep keys unique*, select `across all libraries`.
+- Under *On conflict with a pinned key, non-pinned keys will be*, select `postfixed (causes key changes)`.
+
+Finally, you can configure a keyboard shortcut in *Microsoft Word* to insert or edit citations: go to `File -> Options -> Customize Ribbon -> Keyboard shortcuts: Customize...`, choose the **Macros** category, select `ZoteroAddEditCitation`, and assign a convenient key combination (for example, `Alt` + `Z`).
+:::
+
+# Handling appendices {#sec-appendix}
+
+Appendices gather standalone supplementary material: additional tables or figures, methodological details, mathematical proofs, or lists of documentary sources that are not part of the standard academic bibliography.
+
+Save each appendix as a separate `.docx` file inside the article folder, named with the article identifier followed by `_app` and a sequential digit: for example, `art302_app1.docx` and `art302_app2.docx`.
+
+Prepare appendices using the same `default.docx` template and following the same rules for styles, floating elements, and citations. Each appendix must begin with a level-1 heading (`Heading 1`) formatted as `Appendix A. Appendix title`, using `Heading 2` for internal subsections.

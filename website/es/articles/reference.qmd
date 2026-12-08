@@ -1,0 +1,167 @@
+---
+title: 'Referencia de funciones del paquete'
+---
+
+Esta página documenta las funciones exportadas por el paquete `{guri}` (`1.1.0`). También puede consultar su ayuda directamente desde la consola de R con `?guri_outputs` o `help(package = "guri")`.
+
+| Función | Propósito principal |
+|---------|---------------------|
+| [`guri_install()`](#fn-guri-install) | Instala o actualiza Pandoc `3.5`, TinyTeX y los paquetes LaTeX requeridos. |
+| [`guri_list_articles()`](#fn-guri-list-articles) | Lista y filtra las carpetas de artículos válidas dentro de un número. |
+| [`guri_make_journal()`](#fn-guri-make-journal) | Crea la estructura de carpetas para una nueva revista, un repositorio o la revista de ejemplo. |
+| [`guri_config_journal()`](#fn-guri-config-journal) | Copia en `_config/` las plantillas y archivos de metadatos editables para personalizar una revista. |
+| [`guri_outputs()`](#fn-guri-outputs) | Genera las salidas finales (HTML, PDF y XML-JATS) y archivos auxiliares de uno o más artículos. |
+| [`guri_batch()`](#fn-guri-batch) | Ensambla lotes de envío para Crossref (`"doi"`), SciELO (`"scielo"`) y Redalyc (`"redalyc"`). |
+| [`guri_batch_doi()`](#fn-guri-batch-doi) | Ensambla el lote XML de depósito DOI para Crossref a partir de una lista de artículos. |
+
+---
+
+# `guri_install()` {#fn-guri-install}
+
+Instala o actualiza las dependencias externas necesarias para ejecutar `~!gurí_`: Pandoc (versión exacta `3.5`) y la distribución TinyTeX de LaTeX junto con sus paquetes requeridos.
+
+``` r
+guri_install(pandoc = TRUE, tinytex = TRUE, force = FALSE)
+```
+
+| Parámetro | Valor por defecto | Descripción |
+|-----------|-------------------|-------------|
+| `pandoc` | `TRUE` | Lógico. Si es `TRUE`, instala y activa Pandoc `3.5` mediante `{pandoc}`. |
+| `tinytex` | `TRUE` | Lógico. Si es `TRUE`, instala o actualiza TinyTeX y verifica/instala los 39 paquetes LaTeX necesarios para las plantillas. |
+| `force` | `FALSE` | Lógico. Si es `TRUE`, fuerza la reinstalación de Pandoc y TinyTeX aunque ya estén presentes. |
+
+**Valor de retorno:** lista devuelta de forma invisible con un vector lógico de disponibilidad (`tinytex`, `pandoc`) y las versiones instaladas (`tinytex_version`, `pandoc_version`).
+
+---
+
+# `guri_list_articles()` {#fn-guri-list-articles}
+
+Lista las carpetas de artículos (`artXXX...`) presentes en el directorio de un número y filtra opcionalmente por uno o más identificadores.
+
+``` r
+guri_list_articles(path_issue, art_id = "all")
+```
+
+| Parámetro | Valor por defecto | Descripción |
+|-----------|-------------------|-------------|
+| `path_issue` | *(obligatorio)* | Ruta al directorio del número. |
+| `art_id` | `"all"` | Vector de identificadores `artXXX`, o `"all"` para seleccionar todos los artículos del número. |
+
+**Valor de retorno:** un `tibble` con las columnas `path` (ruta absoluta), `dir` (nombre de carpeta) e `id` (`artXXX`). Aborta si el directorio no existe o la selección queda vacía.
+
+---
+
+# `guri_make_journal()` {#fn-guri-make-journal}
+
+Crea la estructura inicial de carpetas y archivos para una revista única, una nueva revista dentro de un repositorio multi-revista o la revista de ejemplo del paquete.
+
+``` r
+guri_make_journal(
+  journal = NULL,
+  repository = FALSE,
+  config_options = FALSE,
+  example = FALSE,
+  force = FALSE
+)
+```
+
+| Parámetro | Valor por defecto | Descripción |
+|-----------|-------------------|-------------|
+| `journal` | `NULL` | Cadena de texto con el nombre corto de la revista (`^[a-zA-Z][a-zA-Z0-9_]*$`; `"example"` está reservado). Obligatorio cuando `repository = TRUE` y `example = FALSE`; se ignora si `repository = FALSE`. |
+| `repository` | `FALSE` | Lógico. `FALSE` aloja la revista directamente en el directorio de trabajo; `TRUE` crea una subcarpeta por revista y permite gestionar varias revistas en un mismo proyecto. |
+| `config_options` | `FALSE` | Controla la población de `_config/`. Con `FALSE` se crea vacía; con `TRUE` o `"default"` llama a `guri_config_journal()`; también admite una lista nombrada con argumentos para `guri_config_journal()`. |
+| `example` | `FALSE` | Lógico. Si es `TRUE`, instala la revista de ejemplo (`example/` con `vol10num1/`, incluidos `art101`, `art201` y el artículo bilingüe `art301`). |
+| `force` | `FALSE` | Lógico. Si es `TRUE`, permite regenerar la estructura aunque ya exista una revista o archivo `.guri` (solicita confirmación interactiva). |
+
+**Efectos y valor de retorno:** crea o actualiza `.guri`, copia `_default-files/` y `_journal.yaml` (abriéndolo para edición en sesiones interactivas cuando `example = FALSE`) y devuelve de forma invisible la ruta absoluta de la carpeta de la revista.
+
+---
+
+# `guri_config_journal()` {#fn-guri-config-journal}
+
+Copia en la carpeta `_config/` de una revista los siete archivos editables de personalización: cinco archivos de plantilla (`template.latex`, `custom_journal.sty`, `template.html`, `styles.html`, `index_metadata.html`) y dos de metadatos de formato (`latex_metadata.yaml`, `html_metadata.yaml`).
+
+``` r
+guri_config_journal(
+  journal_folder = NULL,
+  csl_name = NULL,
+  force = FALSE
+)
+```
+
+| Parámetro | Valor por defecto | Descripción |
+|-----------|-------------------|-------------|
+| `journal_folder` | `NULL` | Ruta a la carpeta de la revista. Si es `NULL`, utiliza el directorio de trabajo actual (modelo de revista única). En un repositorio de revistas debe especificarse. |
+| `csl_name` | `NULL` | Reservado para la descarga futura de un estilo CSL por nombre. Actualmente, para usar un estilo bibliográfico personalizado, descargue el archivo `.csl` manualmente y colóquelo en `_config/`. |
+| `force` | `FALSE` | Reservado para controlar la sobrescritura de archivos existentes en `_config/` (actualmente `file.copy()` no sobrescribe archivos existentes). |
+
+**Valor de retorno:** `TRUE` de forma invisible. Consulte [Personalización](customization.qmd) para el detalle de cada archivo copiado.
+
+---
+
+# `guri_outputs()` {#fn-guri-outputs}
+
+Ejecuta el pipeline completo de producción editorial para uno, varios o todos los artículos de un número, generando salidas HTML, PDF (opcional) y XML-JATS 1.3 (incluyendo versiones traducidas y `<sub-article>` en artículos multilingües), además de los insumos auxiliares para Crossref y diagnóstico.
+
+``` r
+guri_outputs(
+  art_id,
+  issue,
+  journal = NULL,
+  verbose = TRUE,
+  clean_files = TRUE,
+  pdf = TRUE
+)
+```
+
+| Parámetro | Valor por defecto | Descripción |
+|-----------|-------------------|-------------|
+| `art_id` | *(obligatorio)* | Vector de caracteres con identificadores `artXXX` (por ejemplo, `c("art101", "art301")`), o `"all"` para procesar todos los artículos válidos del número. |
+| `issue` | *(obligatorio)* | Cadena de texto con el nombre o ruta relativa de la carpeta del número (debe contener `_issue.yaml`). |
+| `journal` | `NULL` | Nombre de la carpeta de la revista. Obligatorio si el proyecto usa el modelo de repositorio (`repository = TRUE`); `NULL` en revista única. |
+| `verbose` | `TRUE` | Lógico. Muestra mensajes de avance en consola y escribe archivos `log-<etapa>.log` de Pandoc. |
+| `clean_files` | `TRUE` | Lógico. Reorganiza los resultados en `_output/`, `_temp/` y `_log/`. Establezca `FALSE` para inspeccionar todos los archivos en la raíz del artículo durante una depuración. |
+| `pdf` | `TRUE` | Lógico. Compila los archivos `.tex` a `.pdf` con LuaLaTeX (verifica TinyTeX al inicio). Con `pdf = FALSE` genera igualmente HTML y XML-JATS sin requerir LaTeX. |
+
+**Valor de retorno:** vector lógico nombrado (devuelto de forma invisible) indicando si cada artículo se procesó correctamente (`TRUE`) o registró un error (`FALSE`).
+
+---
+
+# `guri_batch()` {#fn-guri-batch}
+
+Ensambla paquetes listos para entrega a partir de los archivos previamente generados por `guri_outputs()`.
+
+``` r
+guri_batch(
+  art_id,
+  issue,
+  journal = NULL,
+  batch = c("doi", "redalyc", "scielo")
+)
+```
+
+| Parámetro | Valor por defecto | Descripción |
+|-----------|-------------------|-------------|
+| `art_id` | *(obligatorio)* | Vector de caracteres con identificadores `artXXX`, o `"all"`. |
+| `issue` | *(obligatorio)* | Carpeta del número. |
+| `journal` | `NULL` | Carpeta de la revista (obligatorio en modo repositorio). |
+| `batch` | `c("doi", "redalyc", "scielo")` | Vector con uno o varios destinos de lote: `"doi"` (Crossref en `doi_register/`), `"scielo"` (SciELO SPS 1.9 en `scielo-batch/`) y/o `"redalyc"` (Redalyc en `redalyc-batch/`). |
+
+**Valor de retorno:** `TRUE` de forma invisible si todos los lotes solicitados concluyen sin errores. Consulte [Lotes editoriales](doi_batch.qmd) para los requisitos de metadatos de cada destino.
+
+---
+
+# `guri_batch_doi()` {#fn-guri-batch-doi}
+
+Función de bajo nivel invocada por `guri_batch(..., batch = "doi")` que reúne los archivos `_temp/<art_id>_crossref.xml` en un único XML de depósito Crossref (`doi_batch_<timestamp>.xml`) y un resumen en texto plano dentro de `<issue>/doi_register/`.
+
+``` r
+guri_batch_doi(list_art, path_issue)
+```
+
+| Parámetro | Descripción |
+|-----------|-------------|
+| `list_art` | Tabla (`data.frame`/`tibble`) con las columnas `id` y `path` de los artículos a incluir. |
+| `path_issue` | Ruta a la carpeta del número. |
+
+**Valor de retorno:** ruta al archivo `doi_batch_*.xml` generado, o `NULL` si ningún artículo tiene XML de Crossref. Si detecta DOI duplicados en el lote, detiene la ejecución con un error.

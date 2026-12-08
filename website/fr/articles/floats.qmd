@@ -1,0 +1,38 @@
+---
+title: 'Figures et tableaux'
+---
+
+Les éléments flottants (figures et tableaux) sont stockés dans le sous-dossier `float/` à l'intérieur du dossier de chaque article. Utilisez une numérotation séquentielle à deux chiffres et conservez exactement la même étiquette de base dans le manuscrit `.docx` et dans les noms de fichiers.
+
+| Élément | Fichier dans `float/` | Utilisation dans les sorties |
+|----------|---------------------|--------------------|
+| Figure | `FIG_01.png`, `FIG_01.jpg` ou `FIG_01.jpeg` | La même image est réutilisée en PDF, HTML et XML-JATS (ainsi que dans les lots SciELO et Redalyc). Conservez une seule extension par étiquette. |
+| Tableau pour PDF | `TAB_01.tex` | Code LaTeX inséré lors de la compilation du PDF. |
+| Tableau pour HTML et XML | `TAB_01.html` | Code HTML utilisé dans l'épreuve HTML et converti automatiquement en tableau JATS dans les fichiers XML. |
+
+# Préparation des tableaux
+
+Bien que les tableaux soient généralement transmis dans des feuilles de calcul (par exemple Excel) durant la correction d'épreuves, la génération des documents finaux avec `~!gurí_` requiert de fournir les deux représentations dans `float/` :
+
+- **Version LaTeX (`TAB_XX.tex`) :** elle peut être générée à l'aide d'outils externes puis ajustée manuellement. Les environnements standard `tabular`, `table`, `longtable` et `longtblr` (du package `tabularray`) sont pris en charge, ainsi que l'orientation paysage (`landscape`) lorsqu'un tableau exige une plus grande largeur. Pour les tableaux s'étendant sur plusieurs pages, utilisez `longtable` ou `longtblr`.[^1]
+- **Version HTML (`TAB_XX.html`) :** utilisez une structure HTML standard avec `<table>`, des lignes (`<tr>`) et des cellules d'en-tête et de données (`<th>`, `<td>`). Ce tableau est intégré directement dans le fichier HTML et sert également de source pour produire le tableau structuré en XML-JATS, SciELO et Redalyc.
+
+Vérifiez que les deux versions (`TAB_XX.tex` et `TAB_XX.html`) comportent exactement les mêmes données et les mêmes notes internes.
+
+[^1]: Si vous utilisez l'environnement `longtblr`, vérifiez que le package `tabularray` est installé dans TinyTeX (vous pouvez l'installer en exécutant `tinytex::tlmgr_install("tabularray")`).
+
+# Balisage et renvois dans le manuscrit
+
+Dans le manuscrit `.docx`, insérez le marqueur d'inclusion dans un paragraphe distinct (sans répéter les libellés « Figure 1 » ni « Tableau 1 » dans le titre) :
+
+``` text
+~!include=TAB_01 ~!title=Répartition par année. ~!source=Élaboration propre. ~!note=
+```
+
+Dans le corps du texte, faites référence aux éléments au moyen de `<!TAB_01>` et `<!FIG_01>`. Consultez la section [Éléments flottants](proofreading.qmd#sec-float) pour les règles détaillées et les conseils d'automatisation dans Word.
+
+# Figures et tableaux dans les articles multilingues
+
+Lorsqu'un article dispose de traductions (`artXXX_LL.docx`), les étiquettes dans tous les manuscrits conservent le nom de base (`FIG_01`, `TAB_01`), tandis que les variantes traduites sont enregistrées dans `float/` avec un suffixe de langue (`FIG_01_EN.png`, `TAB_01_EN.tex`, `TAB_01_EN.html`). Si une variante traduite fait défaut, `~!gurí_` réutilise le fichier de base et émet un avertissement consolidé. Consultez tous les détails dans [Articles multilingues](multilingual.qmd#sec-multilingual-floats).
+
+Pour observer un exemple fonctionnel complet de figures et de tableaux en PDF, HTML et JATS, générez l'article `art101` de la revue d'exemple (voir [Démarrage rapide](get_started.qmd)).

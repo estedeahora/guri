@@ -1,0 +1,71 @@
+name: Publish Documentation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "website/**"
+      - ".github/workflows/publish-docs.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: "1.9.37"
+
+      - name: Render multilingual documentation
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT_DIR="$PWD/_site"
+          rm -rf "$OUT_DIR"
+          mkdir -p "$OUT_DIR"
+
+          for lang in es en pt fr; do
+            mkdir -p "website/${lang}/figures"
+            cp -a website/figures/. "website/${lang}/figures/"
+            cp website/styles.css "website/${lang}/styles.css"
+          done
+
+          quarto render website/es --output-dir "$OUT_DIR"
+          for lang in en pt fr; do
+            quarto render "website/${lang}" --output-dir "$OUT_DIR/${lang}"
+          done
+
+          touch "$OUT_DIR/.nojekyll"
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

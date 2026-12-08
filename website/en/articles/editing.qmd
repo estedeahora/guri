@@ -1,0 +1,156 @@
+---
+title: 'Creating final documents with ~!gurí_'
+---
+
+# Final document creation and the role of the Production Coordinator in `~!gurí_`
+
+`~!gurí_` enables editorial teams of diamond open access scholarly journals to automate and streamline the production stage, generating multiple publication formats from a `.docx` manuscript. This automation relies on a workflow based on the semantic separation of the three core components of a scholarly article (following the XML-JATS standard): **metadata** (*front*), **main body** (*body*, including floating elements), and **back matter** (*back*, bibliographic references and appendices).
+
+![Overview of the editorial production stage with `~!gurí_`](../figures/scheme.png){#fig-esquema fig-align="center"}
+
+Schematically, the workflow distinguishes two roles—the *Production Coordinator* (or *Production Editor*) and the *Proofreader*—which do not necessarily have to be performed by different people. This section describes the responsibilities of the *Production Coordinator* (see [File preparation](proofreading.qmd) for the *Proofreader*'s tasks):
+
+(a) Coordinate the overall proofreading process and ensure the proper organization of folders and files (see [Working folder organization](#sec-folders)).
+(b) Enter metadata for the volume/issue, article, authors, and—when applicable—the CRediT taxonomy (see [Metadata](#sec-metadata)).
+(c) Centralize proofread manuscripts and typeset tables (see [File preparation](proofreading.qmd) and [Figures and tables](floats.qmd)).
+(d) Generate the final documents with `{guri}` and, once validated, assemble batches for Crossref, SciELO, or Redalyc (see [Editorial batches](doi_batch.qmd)).
+
+| Production Coordinator | Proofreader |
+|--------------------------------------|---------------------------------|
+| Coordinate the overall proofreading process and ensure proper file organization | Mark and differentiate content blocks (headings, paragraphs, block quotes, etc.) using the template |
+| Enter author, article, and volume/issue metadata | Perform a full reading of the article, correcting style, grammar, and spelling |
+| Centralize revisions and prepare final tables for output formats | Verify and identify figures, tables, and cross-references |
+| Generate final documents and editorial batches with `{guri}` | Identify and link bibliographic references with Zotero |
+| | Template, proofread, or prepare appendices when applicable |
+
+: Specific tasks of the *Production Coordinator* and the *Proofreader* in the `~!gurí_` production workflow. {#tbl-roles tbl-colwidths="[50,50]"}
+
+# Working folder organization {#sec-folders}
+
+Before starting production of an issue, `{guri}` and its dependencies must be installed and the journal must already be initialized (see [Configuration](configuration.qmd)).
+
+Inside the journal folder, create one subfolder per issue directly at the top level of the journal directory (without nested subfolders). Use a naming convention that sorts issues naturally, such as `vol02num03` or `issue14`.
+
+Inside each issue folder, place:
+
+- An `_issue.yaml` file containing the issue metadata (copy the model from `_default-files/`).
+- A separate subfolder for each article. Each article folder name must begin with the prefix `art` followed by three digits identifying the article (you may optionally append an underscore and a short reference slug, such as `art302_my-article`). A common convention is to use the first digit for the journal section and the last two digits for sequential ordering within that section; if the journal has no sections, simple three-digit sequential numbering is sufficient.
+
+::: callout-note
+## Example of article folder naming
+
+Suppose your journal has the following sections:
+
+1. Editorial
+2. Dossier articles
+3. Open-section articles
+
+For the second article (`02`) in the open section (`3`), the folder would begin with `art302` (for example, `art302` or `art302_short-topic`).
+:::
+
+Inside each article folder, the following files are **required**:
+
+- `artXXX.yaml` (example: `art302.yaml`): article metadata (identifiers, title, abstract, authors, affiliations, editorial history, etc.).
+- `artXXX.docx` (example: `art302.docx`): proofread and templated primary manuscript, with citations managed in Zotero (if any).
+
+In addition, one or more of the following **optional** items may be included:
+
+- `artXXX_LL.docx` (example: `art302_EN.docx`): translated manuscript versions for [multilingual articles](multilingual.qmd).
+- `artXXX_credit.xlsx` (example: `art302_credit.xlsx`): authorship contribution table following the CRediT taxonomy.
+- `artXXX_appN.docx` (example: `art302_app1.docx`, `art302_app2.docx`): article appendices (one per file).
+- `artXXX_notes.md` (example: `art302_notes.md`): plain-text [Markdown](https://en.wikipedia.org/wiki/Markdown) file for recording internal notes during proofreading.
+- `float/` folder: figures and tables associated with the article (see [Figures and tables](floats.qmd) and [Floating elements](proofreading.qmd#sec-float)).
+
+To illustrate this layout, @fig-folder shows the expected structure for article `art302` within a journal issue.
+
+![Folder and file structure.](../figures/tree.png){#fig-folder}
+
+# Metadata {#sec-metadata}
+
+To fill in issue and article metadata, copy the `_issue.yaml` and `article.yaml` templates from your journal's `_default-files/` folder. Leave any optional field that does not apply to your publication commented out with `#`.
+
+## Volume/issue information: `_issue.yaml`
+
+The `_issue.yaml` file holds metadata shared by all articles in the issue:
+
+``` yaml
+volume: 10
+issue: 1
+# issue-title: Title of the dossier or special issue
+date:
+  type: pub
+  # day: 15       # Required for SciELO export if no per-article epub date is set
+  month: 6
+  # season:       # Do not combine season with month/day
+  year: 2026
+```
+
+- `volume` and `issue`: volume and issue numbers (comment out whichever field does not apply). For Redalyc batches, any value provided must be between `1` and `999`.
+- `issue-title`: title of the issue or special dossier (optional).
+- `date`: publication date of the issue (`year`, and optionally `month` and `day`, or `season` without `month`/`day`). If your journal publishes continuously without a fixed issue closing date, provide each article's electronic publication date in the `history` block (`type: epub`) of `artXXX.yaml`.
+
+## Article information: `artXXX.yaml`
+
+The `artXXX.yaml` file (copied from `_default-files/article.yaml`) stores metadata for an individual article. Its main blocks are:
+
+- `article`: identifiers and article classification (`heading` for the section name, `type` using JATS types such as `research-article`, `editorial`, or `book-review`, `elocation-id` or `fpage`/`lpage`, `ojs_id`, `publisher-id`, and—only when overriding global patterns—`doi`, `resource_url`, or `resources`).
+- `metadata`: `title`, `subtitle` (optional), `abstract`, and `keyword` in the primary language of the article.
+- `metadata_lang`: optional list of translated metadata entries (`lang`, `title`, `subtitle`, `abstract`, `keyword`, plus `abstract_title`/`keyword_title` when the language is not `es`, `en`, or `pt`, and an optional `heading` for SciELO). Required for every language that has a translated `artXXX_LL.docx` manuscript (see [Multilingual articles](multilingual.qmd)).
+- `author`: list of authors with `given-names`, `surname`, `email`, `orcid`, `cor-id: yes` (for the corresponding author), and the `affiliation` list referencing the IDs defined in the next block (`aff1`, `aff2`, etc.).
+- `affiliation`: list of institutions (`id`, `organization`, `ror`, ISO-3166-1 `country-code`, and optionally `department`, `group`, `city`).
+- `history`: editorial dates (`received`, `accepted`, and optionally `epub`, with `day`, `month`, and `year`).
+- `statements` (optional): declarations for acknowledgments (`ack`), funding (`funding.text`), data availability (`data.text`, `url`, `doi`), and conflict of interest (`coi`).
+- `book_info` (optional): bibliographic details of the reviewed work for book reviews (`text` and `type`).
+- `customized` (optional): lets you set `artic-lang` when an article's primary language differs from the journal's global language in `_journal.yaml`, as well as customize section labels (`abstract_title`, `keyword_title`, `table_title`, `figure_title`, `reference_title`, `ack_title`, `credit_title`, `funding_title`, `data_title`, `coi_title`).
+
+## CRediT taxonomy
+
+If your journal uses the [CRediT taxonomy](https://credit.niso.org/) to report author contributions, place an `artXXX_credit.xlsx` file inside the article folder (using the template in `_default-files/`). The first column (`CREDIT`) must contain the fourteen roles in the standardized order,[^1] followed by one column per author. Mark an author's participation in a role with a lowercase `x` in the corresponding cell. Delete any extra template columns that do not correspond to an actual author.
+
+[^1]: Preserve the following row order for CRediT roles:
+
+    > (1) Conceptualization; (2) Data curation; (3) Formal Analysis; (4) Funding acquisition; (5) Investigation; (6) Methodology; (7) Project administration; (8) Resources; (9) Software; (10) Supervision; (11) Validation; (12) Visualization; (13) Writing -- original draft; (14) Writing -- review & editing.
+
+    You may translate the visible labels in the `CREDIT` column into your journal's language; those labels will appear in the output documents.
+
+# Generating final documents
+
+Once folders are organized, metadata is entered, and manuscripts are proofread (see [File preparation](proofreading.qmd)), generate the final outputs from R using `guri_outputs()`. Its arguments are:
+
+- `art_id`: character vector of article identifiers (for example, `c("art101", "art201")`) or `"all"` to process all articles in the issue.
+- `issue`: name of the issue folder (character string).
+- `journal`: name of the journal folder (required under the repository model; `NULL` under the single-journal model).
+- `verbose`: logical (default `TRUE`). Prints progress messages in the console and saves log files to `_log/`.
+- `clean_files`: logical (default `TRUE`). Organizes generated files into `_output/`, `_temp/`, and `_log/`. Disabling it is useful when debugging conversion issues.
+- `pdf`: logical (default `TRUE`). Controls whether the `.tex` file is compiled to PDF. With `pdf = FALSE`, HTML and XML-JATS outputs are still generated without requiring TinyTeX.
+
+The function invisibly returns a named logical vector indicating which articles were processed successfully.
+
+For example, to generate all articles in issue `issue14` for journal `NEW_JOURNAL` (repository model):
+
+``` r
+library(guri)
+guri_outputs(
+  art_id = "all",
+  issue = "issue14",
+  journal = "NEW_JOURNAL"
+)
+```
+
+To process only selected articles:
+
+``` r
+guri_outputs(
+  art_id = c("art101", "art201", "art302"),
+  issue = "issue14",
+  journal = "NEW_JOURNAL"
+)
+```
+
+When processing finishes (with `clean_files = TRUE`), each article folder contains:
+
+- `_output/`: final files `artXXX.pdf` (if `pdf = TRUE`), `artXXX.html`, and `artXXX.xml` (JATS 1.3). For multilingual articles, `artXXX_LL.html` and `artXXX_LL.pdf` are also generated for each translated language.
+- `_temp/`: intermediate and auxiliary files (`artXXX.md`, `artXXX.tex`, `artXXX_crossref.xml`, `artXXX_biblio.json`, `artXXX_AST.native`).
+- `_log/`: conversion logs (when `verbose = TRUE`).
+
+After reviewing and approving the article outputs, assemble submission batches for Crossref, SciELO, or Redalyc with `guri_batch()` (see [Editorial batches](doi_batch.qmd)).

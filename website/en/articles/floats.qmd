@@ -1,0 +1,38 @@
+---
+title: 'Figures and tables'
+---
+
+Floating elements (figures and tables) are stored in the `float/` subfolder inside each article's directory. Use two-digit sequential numbering and keep the exact same base label in both the `.docx` manuscript and the filenames.
+
+| Element | File in `float/` | Use in outputs |
+|---------|------------------|----------------|
+| Figure | `FIG_01.png`, `FIG_01.jpg`, or `FIG_01.jpeg` | The same image is reused in PDF, HTML, and XML-JATS (as well as SciELO and Redalyc batches). Keep only one file extension per label. |
+| Table for PDF | `TAB_01.tex` | LaTeX source code inserted during PDF compilation. |
+| Table for HTML and XML | `TAB_01.html` | HTML source used in the HTML galley and automatically converted into a JATS table in XML files. |
+
+# Preparing tables
+
+Although tables are commonly handed off in spreadsheets (such as Excel) during proofreading, generating final outputs with `~!gurí_` requires both representations inside `float/`:
+
+- **LaTeX version (`TAB_XX.tex`):** can be generated with external tools and refined manually. The standard `tabular`, `table`, `longtable`, and `longtblr` (from the `tabularray` package) environments are supported, as well as `landscape` orientation for wide tables. For multi-page tables, use `longtable` or `longtblr`.[^1]
+- **HTML version (`TAB_XX.html`):** use standard HTML markup with `<table>`, rows (`<tr>`), and header/data cells (`<th>`, `<td>`). This table is embedded directly in the HTML galley and also serves as the source for generating structured tables in XML-JATS, SciELO, and Redalyc outputs.
+
+Make sure both versions (`TAB_XX.tex` and `TAB_XX.html`) contain the exact same data and table notes.
+
+[^1]: If you use the `longtblr` environment, make sure the `tabularray` package is installed in TinyTeX (you can install it by running `tinytex::tlmgr_install("tabularray")`).
+
+# Markup and cross-references in the manuscript
+
+In the `.docx` manuscript, insert the inclusion marker in its own paragraph (without repeating labels like "Figure 1" or "Table 1" inside the title):
+
+``` text
+~!include=TAB_01 ~!title=Distribution by year. ~!source=Authors' elaboration. ~!note=
+```
+
+Within the body text, reference floating elements using `<!TAB_01>` and `<!FIG_01>`. See [Floating elements](proofreading.qmd#sec-float) for detailed rules and Microsoft Word automation tips.
+
+# Figures and tables in multilingual articles
+
+When an article includes translations (`artXXX_LL.docx`), the labels in all manuscripts keep the base name (`FIG_01`, `TAB_01`), while translated variants are stored in `float/` with an uppercase language suffix (`FIG_01_EN.png`, `TAB_01_EN.tex`, `TAB_01_EN.html`). If a translated variant is missing, `~!gurí_` falls back to the base file and issues a consolidated warning. See [Multilingual articles](multilingual.qmd#sec-multilingual-floats) for full details.
+
+To inspect a complete working example of figures and tables in PDF, HTML, and JATS, build article `art101` from the example journal (see [Quick start](get_started.qmd)).

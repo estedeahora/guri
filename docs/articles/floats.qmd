@@ -1,7 +1,0 @@
----
-title: 'Preparación de tablas'
----
-
-La preparación de tablas para incorporar en su documento finales requiere la intervención manual para garantizar que las mismas sean bien incorporadas dentro de los documentos de trabajos generadas con `~!gurí`. En este sentido, es necesario que coloque el código de las tablas en dos formatos: latex (dentro del archivo `FIG_XX.tex`) y en formato html (`FIG_XX.html`). 
-
-Para la generación de las tablas en formato latex puede utilizar recursos externos. Tenga en cuenta que se permite el uso de tablas para los paquetes `tabular`, `longtable` y `tabularx`. Sin embargo las tablas que requieren más de una página sólo son permitidas con el paquete `longtable`.

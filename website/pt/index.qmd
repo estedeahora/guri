@@ -1,0 +1,72 @@
+---
+title: '\~!gurí\_: Gestor Unificado de formatos para Revistas de Investigação'
+---
+
+[![](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg){fig-alt="CC BY-NC-SA 4.0"}](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+# Descrição da proposta
+
+`~!gurí_` é uma proposta que facilita a etapa de produção editorial de periódicos científicos por meio da geração de documentos finais a partir de manuscritos obtidos após a etapa de revisão por pares em formato `docx`. Para isso, apoia-se no pacote R `{guri}`, encarregado de coordenar a geração consistente dos documentos finais em múltiplos formatos.
+
+Esta iniciativa busca resolver as dificuldades enfrentadas por muitas revistas acadêmicas de acesso aberto diamante para produzir composições finais (galeradas) em diferentes formatos sem duplicar tarefas nem aumentar os custos editoriais, considerando também que grande parte dos periódicos científicos trabalha habitualmente com documentos `docx`.
+
+A proposta esquematiza e separa os principais elementos que compõem um artigo científico. Para cada artigo são necessários um arquivo `docx` principal (preparado sobre um modelo predefinido e com as citações gerenciadas no Zotero) e um arquivo `yaml` com os metadados. De maneira opcional, podem ser incorporadas versões traduzidas do manuscrito (`artXXX_LL.docx`), um arquivo com a [taxonomia CRediT](https://credit.niso.org/), elementos flutuantes (figuras e tabelas) e anexos. A partir desses insumos gera-se um arquivo intermediário `markdown`, do qual se constroem as saídas finais nos formatos `pdf`, `html` e `xml` (JATS). Além disso, o pacote permite montar lotes para depósito de DOI na Crossref e envios para SciELO e Redalyc. Por seu desenho modular, `~!gurí_` oferece amplas possibilidades de personalização para adaptar-se à estética e aos requisitos de cada revista.
+
+![Esquema geral](figures/scheme_gral.png)
+
+De forma resumida, `~!gurí_` combina duas dimensões coordenadas: um fluxo de trabalho e um conjunto de ferramentas de programação. Por um lado, exige adotar um *fluxo de trabalho* com uma organização específica de pastas e arquivos, bem como a marcação dos manuscritos em modelo segundo regras predefinidas. Por outro lado, apoia-se em *ferramentas de programação* encarregadas da conversão para os diferentes formatos: [Pandoc](https://pandoc.org/) realiza a transformação entre formatos de marcação mediante filtros *Lua* e *modelos* concebidos para a edição acadêmica, [*LaTeX*](https://www.latex-project.org/) compila os arquivos `pdf`, e a linguagem *R* coordena e encapsula todo o processo por meio do pacote `{guri}`.
+
+## Dependências de software
+
+Para utilizar esta ferramenta é necessário ter previamente instalado o [R](https://cran.r-project.org/) (versão 4.1.0 ou superior; recomenda-se 4.3 ou superior). Também é aconselhável contar com o [RStudio](https://posit.co/products/open-source/rstudio/) ou outro ambiente de desenvolvimento que facilite o trabalho com R. O restante das dependências externas é instalado a partir do próprio pacote mediante `guri_install()`: [Pandoc](https://pandoc.org/) (versão exata `3.5`) e a distribuição *LaTeX* [TinyTeX](https://yihui.org/tinytex/), juntamente com os pacotes LaTeX necessários para compilar os PDF.[^1]
+
+[^1]: Por padrão, `guri_install()` verifica e instala no TinyTeX os seguintes pacotes `LaTeX`: [`amsmath`](https://ctan.org/pkg/amsmath), [`amsfonts`](https://ctan.org/pkg/amsfonts), [`lm`](https://ctan.org/pkg/lm), [`unicode-math`](https://ctan.org/pkg/unicode-math), [`iftex`](https://ctan.org/pkg/iftex), [`fancyvrb`](https://ctan.org/pkg/fancyvrb), [`booktabs`](https://ctan.org/pkg/booktabs), [`hyperref`](https://ctan.org/pkg/hyperref), [`xcolor`](https://ctan.org/pkg/xcolor), [`geometry`](https://ctan.org/pkg/geometry), [`babel`](https://ctan.org/pkg/babel), [`fontspec`](https://ctan.org/pkg/fontspec), [`selnolig`](https://ctan.org/pkg/selnolig), [`etoolbox`](https://ctan.org/pkg/etoolbox), [`bibtex`](https://ctan.org/pkg/bibtex), [`natbib`](https://ctan.org/pkg/natbib), [`bookmark`](https://ctan.org/pkg/bookmark), [`upquote`](https://ctan.org/pkg/upquote), [`microtype`](https://ctan.org/pkg/microtype), [`csquotes`](https://ctan.org/pkg/csquotes), [`xurl`](https://ctan.org/pkg/xurl), [`parskip`](https://ctan.org/pkg/parskip), [`luacolor`](https://ctan.org/pkg/luacolor), [`lua-ul`](https://ctan.org/pkg/lua-ul), [`svg`](https://ctan.org/pkg/svg), [`multirow`](https://ctan.org/pkg/multirow), [`adjustbox`](https://ctan.org/pkg/adjustbox), [`caption`](https://ctan.org/pkg/caption), [`fontawesome5`](https://ctan.org/pkg/fontawesome5), [`ccicons`](https://ctan.org/pkg/ccicons), [`rorlink`](https://ctan.org/pkg/rorlink), [`koma-script`](https://ctan.org/pkg/koma-script), [`truncate`](https://ctan.org/pkg/truncate), [`lastpage`](https://ctan.org/pkg/lastpage), [`relsize`](https://ctan.org/pkg/relsize), [`listings`](https://ctan.org/pkg/listings), [`soul`](https://ctan.org/pkg/soul), [`setspace`](https://ctan.org/pkg/setspace), [`mathspec`](https://ctan.org/pkg/mathspec) e [`biblatex`](https://ctan.org/pkg/biblatex).
+
+## Instalação
+
+Você pode instalar `{guri}` a partir do GitHub utilizando `{pak}` ou `{remotes}`, conforme sua preferência:
+
+``` r
+# install.packages("pak")
+pak::pkg_install("estedeahora/guri")
+
+# install.packages("remotes")
+remotes::install_github("estedeahora/guri")
+```
+
+Depois de instalado o `{guri}`, carregue o pacote e instale as dependências externas (Pandoc `3.5` e TinyTeX). Esse processo pode demorar alguns minutos e requer uma conexão estável à internet:
+
+``` r
+library(guri)
+guri_install()
+```
+
+## Documentação
+
+Se deseja uma primeira aproximação rápida gerando um número completo de uma revista de exemplo, visite a seção [Início rápido](articles/get_started.qmd). Encontrará os detalhes de instalação e criação de revistas em [Configuração](articles/configuration.qmd), a organização de pastas, metadados e geração de arquivos em [Uso do gurí](articles/editing.qmd), e as diretrizes de revisão de manuscritos em [Preparação de arquivos](articles/proofreading.qmd). Também é possível consultar os guias específicos sobre [Figuras e tabelas](articles/floats.qmd), [Artigos multilíngues](articles/multilingual.qmd), [Lotes para Crossref, SciELO e Redalyc](articles/doi_batch.qmd) e [Personalização](articles/customization.qmd).
+
+Na seção **Referência**, encontrará a documentação das [funções exportadas do pacote](articles/reference.qmd), a descrição técnica da [arquitetura e filtros Lua nativos](articles/architecture.qmd) e o registro de [novidades por versão (NEWS)](articles/news.qmd).
+
+## Licença
+
+*`~!gurí_`* pode ser utilizado como parte do processo de produção de [*revistas de acesso aberto diamante*](https://en.wikipedia.org/wiki/Diamond_open_access) (revistas sem taxas de processamento de artigos nem barreiras de pagamento). Além dessa condição, não há outra restrição além da atribuição de autoria. Solicita-se que, caso a revista empregue esta ferramenta em seu fluxo editorial, inclua o seguinte texto em seu site (habitualmente na seção de *Política editorial*) nos idiomas em que publica:
+
+> *Español:*\
+> Los documentos finales de esta revista fueron generados utilizando [\~!gurí\_](https://github.com/estedeahora/guri).
+>
+> *English:*\
+> The final documents of this journal were generated using [\~!gurí\_](https://github.com/estedeahora/guri).
+>
+> *Português:*\
+> Os documentos finais desta revista foram gerados usando [\~!gurí\_](https://github.com/estedeahora/guri).
+>
+> *Français:*\
+> Les documents finaux de cette revue ont été générés à l'aide de [\~!gurí\_](https://github.com/estedeahora/guri).
+
+Esta ferramenta é distribuída sob a licença [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/) e é fornecida sem garantia de qualquer tipo.
+
+[![](https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png){fig-alt="CC BY-NC-SA 4.0"}](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+## Contribuir
+
+São bem-vindas solicitações de integração (*pull requests*), relatos de erros e propostas de melhoria. Utilize a seção de [issues](https://github.com/estedeahora/guri/issues) para relatar erros ou solicitar novas funcionalidades, e a seção de [discussions](https://github.com/estedeahora/guri/discussions) para apresentar dúvidas ou trocar ideias sobre o projeto.

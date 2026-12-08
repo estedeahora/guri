@@ -1,0 +1,96 @@
+---
+title: 'Architecture et filtres Lua natifs'
+---
+
+Ce guide présente une description technique du pipeline interne de `{guri}` (`1.1.0`) : la manière dont les conversions sont orchestrées avec Pandoc `3.5`, les étapes qui prennent en charge des gabarits ou des filtres personnalisés, ainsi que le rôle précis de chacun des **26 filtres Lua natifs** et des **2 bibliothèques auxiliaires** du paquet.
+
+# Vue d'ensemble du pipeline {#sec-pipeline}
+
+Le moteur de `{guri}` repose sur une architecture en deux phases coordonnée par `guri_article()` et `guri_convert()` :
+
+1. **Normalisation vers un Markdown maître (`docx` -> `md`) :** convertit le manuscrit principal (`artXXX.docx`), ses annexes (`artXXX_appN.docx`) et ses traductions (`artXXX_LL.docx`), en les fusionnant avec `_journal.yaml`, `_issue.yaml`, `artXXX.yaml` et `artXXX_credit.xlsx` dans un unique fichier intermédiaire `artXXX.md` doté de métadonnées enrichies et d'une structure normalisée.
+2. **Projection vers les formats de sortie (`md` -> `jats` / `html` / `tex` / `crossref` / `AST` / `scielo`) :** utilise `artXXX.md` comme source unique de vérité afin de générer chaque format final de manière cohérente. Les formats `html` et `tex` sont exécutés une fois pour la langue principale et une fois pour chaque langue traduite (en passant `--metadata=render_lang:<ll>`), tandis que `jats` et `scielo` réunissent toutes les versions dans un même fichier XML à l'aide de `<sub-article>`.
+
+Les options de chaque étape (extensions d'entrée/sortie, `from`/`to`, options Pandoc, ordre des filtres Lua et possibilités de personnalisation) sont stockées dans l'objet interne `pandoc_options` (compilé dans `R/sysdata.rda` à partir de `data-raw/pandoc_options.xlsx`). Lors de chaque appel, `guri_convert()` injecte également `--metadata=config_path:<inst/files-pkg/filters>` et `--metadata=GURI_VERSION:<version>`, puis ajoute à la suite des filtres natifs tout filtre personnalisé placé dans `_config/` respectant le motif `<etape>_<ordre>_<nom>.lua` (voir [Personnalisation](customization.qmd#sec-custom-lua)).
+
+# Étapes de conversion et ordre d'exécution {#sec-stages}
+
+| Étape | Conversion (`from` → `to`) | Personnalisation dans `_config/` | Filtres Lua natifs (dans l'ordre) |
+|---|---|---|---|
+| `md_lang` | `artXXX_LL.docx` → `artXXX_LL.md`<br>*(`docx+citations` → `markdown`)* | Filtres `md_lang_*` uniquement | 1. `unhighlight`, 2. `zotero-translate`, 3. `cross-references`, 4. `include-float-marks` |
+| `md` | `artXXX.docx` → `artXXX.md`<br>*(`docx+citations` → `markdown`)* | Fichier `.csl` unique et filtres `md_*` | 1. `article-metadata`, 2. `language-elements`, 3. `doi-builder`, 4. `continuous-publication`, 5. `add-credit`, 6. `author-to-canonical`, 7. `country-codes`, 8. `metadata-div-before-bib`, 9. `include-files`, 10. `unhighlight`, 11. `zotero-translate`, 12. `cross-references`, 13. `include-float-marks`, 14. `valid-doi`, 15. `embed-translations` |
+| `jats` | `artXXX.md` → `artXXX.xml`<br>*(`markdown` → `jats_publishing+element_citations`)* | Gabarit interne (`template.jats_publishing`) ; filtres `jats_*` | 1. `include-float-in-format`, 2. `metadata-format-in-text`, 3. `book-info` |
+| `html` | `artXXX.md` → `artXXX[_LL].html`<br>*(`markdown` → `html`)* | **Oui** : `template.html`, `styles.html`, `index_metadata.html`, `html_metadata.yaml` et filtres `html_*` | 1. `select-language`, 2. `include-float-in-format` |
+| `tex` | `artXXX.md` → `artXXX[_LL].tex`<br>*(`markdown` → `latex` / `lualatex`)* | **Oui** : `template.latex`, `custom_journal.sty`, `latex_metadata.yaml` et filtres `tex_*` | 1. `select-language`, 2. `include-float-in-format`, 3. `metadata-format-in-text`, 4. `babel-lang` |
+| `AST` | `artXXX.md` → `artXXX_AST.native`<br>*(`markdown` → `native`)* | Filtres `AST_*` | *(aucun ; export de diagnostic de l'AST)* |
+| `crossref` | `artXXX.md` → `artXXX_crossref.xml`<br>*(`markdown` → `jats_publishing`)* | Gabarit interne (`template.crossref`) ; filtres `crossref_*` | 1. `crossref-register-prepare`, 2. `crossref-autaff`, 3. `crossref-resource-builder`, 4. `crossref-citation` |
+| `scielo` | `_temp/artXXX.md` → `_temp/artXXX_scielo.xml`<br>*(`markdown` → `jats_publishing`)* | Gabarit interne (`template.scielo`) ; filtres `scielo_*` | 1. `include-float-in-format`, 2. `metadata-format-in-text`, 3. `book-info`, 4. `scielo_date`, 5. `scielo_lang` |
+
+: {tbl-colwidths="[10, 24, 22, 44]"}
+
+Outre ces étapes définies dans `pandoc_options`, `guri_article()` exécute :
+
+- `CREDIT_to_CSV()` : convertit `artXXX_credit.xlsx` en `artXXX_credit.csv` avant l'étape `md`.
+- `guri_appendix()` : préconvertit chaque `artXXX_appN.docx` en `.md` afin que `include-files.lua` les insère lors de l'étape `md`.
+- `guri_compile_pdf()` : compile `artXXX.tex` et chaque `artXXX_LL.tex` avec `tinytex::lualatex()` lorsque `pdf = TRUE`.
+- `guri_biblio()` : extrait `artXXX_biblio.json` directement depuis le `.docx` (`docx+citations` -> `csljson`).
+
+# Catalogue des filtres Lua natifs {#sec-lua-filters}
+
+Tous les filtres résident dans `inst/files-pkg/filters/` au sein de l'installation du paquet. Le tableau ci-dessous détaille le comportement exact de chaque filtre, regroupé selon son rôle dans le pipeline.
+
+## Phase 1 : Métadonnées, structure et normalisation (`md` et `md_lang`)
+
+| Filtre | Étapes (ordre) | Fonction technique |
+|--------|----------------|-----------------|
+| `article-metadata.lua` | `md` (1) | Promeut `metadata.{title, subtitle, abstract, keyword}` à la racine de `meta` et supprime `meta.metadata`. Si le DOCX contenait un titre, le conserve dans `title_word` et émet un avertissement s'il diffère de `metadata.title`. Convertit `abstract`, `metadata_lang[].abstract` et `statements.ack` en blocs de paragraphe (`MetaBlocks`). |
+| `language-elements.lua` | `md` (2) | Charge `lang-dic.lua`. Enregistre la langue globale dans `journal.lang` et applique `customized.artic-lang` si la langue de l'article diffère de celle de la revue (`lang_journal = true`). Renseigne les libellés localisés du corps et des flottants selon la langue de l'article (`abstract-title`, `keyword-title`, `references-title`, `floats.*`), ainsi que les paratextes et dates (`credit-title`, `statements.*-title`, `history[].type-title`) selon la langue de la revue, tout en respectant les surcharges définies dans `customized.*`. Complète `abstract_title` et `keyword_title` dans chaque entrée `metadata_lang[]`. |
+| `doi-builder.lua` | `md` (3) | Construit `article.doi` à partir de `journal.doi_prefix` : ignore l'opération si le préfixe est absent ; supprime le champ si `article.doi == "none"` ; préfixe le suffixe si un suffixe manuel est fourni ; ou développe `doi_register.doi_suffix_constructor` (`%v`, `%i`, `%Y`, `%a`, `%p`, `%e`, `%x`), en interrompant le traitement si une métadonnée requise par le motif manque. |
+| `continuous-publication.lua` | `md` (4) | Vérifie la présence de `date` pour la publication du numéro et gère la dérivation depuis `history` (`type: epub`) dans les dispositifs de publication continue. |
+| `add-credit.lua` | `md` (5) | Détecte `artXXX_credit.csv` (issu du fichier `.xlsx`), lit la matrice à l'aide de `CSV.lua`, vérifie que le nombre de colonnes d'auteurs correspond à `meta.author`, et associe les 14 rôles normalisés CRediT (terme anglais + URI officielle `credit.niso.org` + libellé traduit de la première colonne) dans `author[i].credit`, tout en activant `meta.credit = true`. |
+| `author-to-canonical.lua` | `md` (6) | Normalise `author` et `affiliation` selon le schéma canonique compatible avec `scholarly-metadata` : vérifie l'unicité de `affiliation[].id`, crée `meta.institute` numéroté, compose `author[i].name` (`given-names` + `surname`) et résout chaque référence `author[i].affiliation` en indices numériques dans `author[i].institute` (avec avertissement si un identifiant manque). |
+| `country-codes.lua` | `md` (7) | Charge `paises.csv` via `CSV.lua`, choisit la langue des noms de pays selon `journal.lang` (`es`, `en`, `fr`, avec repli vers l'anglais) et traduit chaque `affiliation[i].country-code` (ISO 3166-1 alpha-2) en son nom dans `affiliation[i].country`, en interrompant le traitement si le code n'existe pas. |
+| `metadata-div-before-bib.lua` | `md` (8) | Construit les blocs `Div.Paratext` pour `#Credit`, `#Funding`, `#Data`, `#COI` et `#Ack`, ainsi que `#apps` contenant des blocs `CodeBlock.include` pour les annexes. Calcule `meta.n_refs`. Détecte si le dernier bloc du DOCX est l'intertitre de la bibliographie (l'absorbe dans `references-title` si `n_refs > 0` ; interrompt si `n_refs == 0`) et insère dans l'ordre : paratextes, intertitre des références + `::: {#refs}`, et annexes. |
+| `include-files.lua` | `md` (9) | Filtre standard de transclusion (`tarleb/lua-filters`, licence MIT) : insère le contenu des fichiers Markdown d'annexes référencés dans `CodeBlock.include`, en ajustant les chemins relatifs des images. |
+| `unhighlight.lua` | `md` (10), `md_lang` (1) | Supprime les surlignages de couleur issus de Word en déballant tout `Span` portant la classe `mark`. |
+| `zotero-translate.lua` | `md` (11), `md_lang` (2) | Traduit les localisateurs en anglais contenus dans les suffixes des citations `Cite` provenant de Zotero (`page`, `pages`, `chapter`, `paragraph`) vers la langue du document (`es`, `pt`, `fr`, `it`, `de`, `zh`), en ignorant `en` et `la`. |
+| `cross-references.lua` | `md` (12), `md_lang` (3) | Remplace les balises textuelles `<!FIG_NN>` et `<!TAB_NN>` par des liens internes (`pandoc.Link`) pointant vers `#FIG_NN` ou `#TAB_NN`, avec un libellé localisé sans zéros non significatifs (par exemple *Figure 1*, *Tableau 2*). Dans `md_lang`, consulte directement `lang-dic.lua`. |
+| `include-float-marks.lua` | `md` (13), `md_lang` (4) | Repère les paragraphes commençant par `~!include=FIG_NN` ou `~!include=TAB_NN` (en tolérant les espaces après `=` et en nettoyant les espaces aux extrémités), sérialise les citations internes vers `meta.nocite` et convertit chaque marqueur en un `CodeBlock` structuré (`FIG` ou `TAB`) contenant ses métadonnées (`title`, `source`, `note`, numérotation et chemin). Vérifie l'existence du fichier de base dans `float/` (`FIG_NN.<ext>` ou `TAB_NN.tex` + `TAB_NN.html`) ; dans `md_lang`, recherche la variante `<LABEL>_<LL>` et, si elle fait défaut, se rabat sur le fichier de base en émettant un unique avertissement consolidé. Met à jour `n_figs` et `n_tabs`. |
+| `valid-doi.lua` | `md` (14) | Parcourt `meta.references`, supprime les préfixes d'URL (`https://doi.org/`, `http://www.doi.org/`, etc.) dans `ref.DOI`, valide le format `^10.%d+/.+` (en interrompant si le DOI est invalide) et affiche un avertissement lorsqu'un DOI est normalisé. |
+| `embed-translations.lua` | `md` (15) | Lit chaque fichier Markdown traduit (`artXXX_LL.md`), exige une correspondance avec une entrée de `metadata_lang` (dotée d'un `title`) et exécute `check_citation_symmetry()` pour garantir exactement le même ensemble d'identifiants cités entre le manuscrit principal et chaque traduction (interrompant avec un rapport détaillé en cas de divergence). Préfixe avec `<ll>-` les identifiants et liens internes (`#...`), étiquette chaque `CodeBlock` de flottant avec `lang` et `file`, enregistre le corps dans `metadata_lang[i].body` et supprime `meta.translations`. |
+
+## Phase 2 : Génération des épreuves (`html`, `tex`, `jats`)
+
+| Filtre | Étapes (ordre) | Fonction technique |
+|--------|----------------|-----------------|
+| `select-language.lua` | `html` (1), `tex` (1) | Pour les sorties par langue : exécuté sans `render_lang` (version principale), supprime `metadata_lang[].body` afin que les notes de bas de page des traductions n'altèrent pas la numérotation du texte principal. Lorsque `render_lang` est défini, permute les métadonnées principales et traduites, met à jour les libellés localisés à partir de `lang-dic.lua` et reconstruit `doc.blocks` avec le corps traduit suivi des paratextes, des références et des annexes. |
+| `include-float-in-format.lua` | `jats` (1), `html` (2), `tex` (2), `scielo` (1) | Transforme chaque `CodeBlock` `FIG`/`TAB` en blocs natifs (`RawBlock`) pour le format cible (`latex`, `html` ou `jats`), en développant les citations sérialisées dans le titre, la source ou la note et en appliquant les libellés selon la langue du flottant (`cb.attributes.lang`, indispensable pour `<sub-article>`). Pour les tableaux, lit `float/<base>[_<LL>].tex` ou `.html` (avec repli vers le fichier de base) ; en LaTeX, prend en charge `table`, `longtable`, `longtblr` et `landscape` tout en injectant les packages nécessaires dans `meta.to_header` ; en JATS, normalise les balises HTML (`<br>`, `<b>`, `<i>`, `&nbsp;`) au sein de `<table-wrap>`. |
+| `metadata-format-in-text.lua` | `jats` (2), `tex` (3), `scielo` (2) | En LaTeX, enveloppe chaque `Div.Paratext` dans `\begin{<id>}...\end{<id>}` et chaque `Div.app` dans `\begin{app}...\end{app}`. En JATS et SciELO, retire les `Div.Paratext` du corps (ils sont rendus dans `<back>` par le gabarit) et extrait les annexes vers `meta.app`. |
+| `book-info.lua` | `jats` (3), `scielo` (3) | Déballe `meta.book_info.text` de `Blocks` vers `Inlines`, car l'élément JATS `<product>` n'admet pas de paragraphes `<p>` internes. |
+| `babel-lang.lua` | `tex` (4) | Traduit les codes ISO 639-1/639-2 en noms de langues LaTeX `babel` (83 langues) pour `journal.lang-babel` et `metadata_lang[].lang-babel`, tout en évitant le chargement en double d'une même langue dans `babel`. |
+
+## Phase 3 : Dépôt Crossref et lots SciELO (`crossref`, `scielo`)
+
+| Filtre | Étapes (ordre) | Fonction technique |
+|--------|----------------|-----------------|
+| `crossref-register-prepare.lua` | `crossref` (1) | Exige `doi_register`, génère l'horodatage UNIX (`unix_epoch`), normalise `journal.abbrev-title-doibatch` (espaces -> `_`), aplatit les résumés en texte brut sans `<p>` et nettoie le sous-code régional de `lang`. |
+| `crossref-autaff.lua` | `crossref` (2) | Marque le premier auteur avec `sequence = "first"` et les suivants avec `"additional"`, et copie les enregistrements complets de chaque affiliation référencée dans `author[i].institution`. |
+| `crossref-resource-builder.lua` | `crossref` (3) | Construit `doi_register.resource_url`, les URL d'épreuves (`gallery_resources`) à l'aide des motifs `%v`, `%i`, `%Y`, `%a`, `%p`, `%e`, `%x`, `%D`, `%d`, `%R`, `%g`, `%t`, ainsi que les entrées `text_mining` munies de leurs types MIME (`application/pdf`, `text/html`, `application/xml`, `application/epub+zip`). |
+| `crossref-citation.lua` | `crossref` (4) | Exécute `pandoc.utils.citeproc()` en interne afin d'obtenir le texte mis en forme de chaque référence et construit `meta.refs4crossref` en combinant des champs structurés (`<journal_title>`, `<author>`, `<volume>`, `<issue>`, `<first_page>`, `<cYear>`, `<doi>`, `<article_title>`/`<volume_title>`) avec `<unstructured_citation>`. |
+| `scielo_date.lua` | `scielo` (4) | Extrait la date `epub` depuis `history` (ou se rabat sur `date` du numéro), exige un jour, un mois et une année complets, et expose `scielo-publication-date` ainsi que `scielo-collection-date`. |
+| `scielo_lang.lua` | `scielo` (5) | Supprime le sous-code régional (`-.*`) dans `lang` et `journal.lang` afin de respecter le format ISO 639-1 strict de SciELO SPS 1.9. |
+
+# Bibliothèques auxiliaires et données internes {#sec-helpers}
+
+Outre les 26 filtres exécutables, `inst/files-pkg/filters/` contient deux modules Lua chargés dynamiquement via `dofile()` à partir de `meta.config_path` ainsi qu'une table de données :
+
+- **`CSV.lua` :** lecteur/scripteur CSV utilisé par `add-credit.lua` et `country-codes.lua`.
+- **`lang-dic.lua` :** dictionnaire tridimensionnel (`elements`, `paratext`, `date`) couvrant les 8 langues prises en charge (`en`, `es`, `pt`, `fr`, `it`, `de`, `zh`, `la`), utilisé par `language-elements.lua`, `cross-references.lua`, `select-language.lua` et `include-float-in-format.lua`.
+- **`paises.csv` :** table des codes ISO 3166-1 alpha-2 et des noms de pays en espagnol, en anglais et en français utilisée par `country-codes.lua`.
+
+# Post-traitement XML en R (SciELO et Redalyc) {#sec-postprocessing}
+
+Pour les envois vers les index régionaux, `{guri}` complète la sortie de Pandoc par des transformations XML réalisées en R (avec `{xml2}`) :
+
+- **SciELO (`.guri_scielo_xml()`) :** ajoute `fn-type="other"` aux notes de bas de page, sépare et renumérote les blocs `<fn-group>` par `<sub-article>` (`.guri_scielo_split_footnotes()`), réécrit `elocation-id` (`artXXX` -> `eXXX`), préfixe les attributs `xlink:href` des figures selon la convention du lot, fusionne `<element-citation>` depuis le JATS éditorial en traduisant `@publication-type` vers le vocabulaire SPS 1.9, convertit `<product product-type="thesis">` en `"other"`, et regroupe les lignes `<tr>` isolées dans `<thead>` et `<tbody>`. Ensuite, `guri_batch_scielo()` empaquette le XML, le PDF principal, les PDF traduits (`<prefixe>-<ll>.pdf`) et les figures dans `scielo-batch/`.
+- **Redalyc (`guri_redalyc()`) :** part du JATS éditorial (`_output/artXXX.xml`), exécute une passe Pandoc avec `citeproc` afin de générer les nœuds `<mixed-citation>`, les insère appariés par `@id` aux côtés de `<element-citation>`, met à jour les attributs `xlink:href` des figures avec le préfixe numérique Redalyc et empaquette pour chaque article le PDF (`*_org.pdf`) ainsi que l'archive ZIP interne (XML + figures) dans `redalyc-batch/`.

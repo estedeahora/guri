@@ -1,0 +1,101 @@
+---
+title: 'Multilingual articles'
+---
+
+Starting in version `1.1.0`, `~!gurí_` supports producing articles in two or more languages from a primary manuscript, one or more translated manuscripts, and a single shared metadata file.
+
+# File preparation
+
+Place the primary manuscript, each translation, and the shared YAML metadata file together inside the article folder:
+
+``` text
+art301_free-kick/
+├── art301.docx       # primary manuscript (e.g., in Spanish)
+├── art301_EN.docx    # English translation
+├── art301.yaml       # shared metadata for all language versions
+└── float/            # figures and tables (base and per-language variants)
+```
+
+The primary manuscript uses the article identifier without a suffix (`art301.docx`), regardless of its language. Each translation is named by appending an underscore and an uppercase two-letter language code before `.docx`. `{guri}` 1.1.0 recognizes `EN`, `ES`, `PT`, `FR`, `IT`, `DE`, `ZH`, and `LA`. Any two-letter uppercase suffix outside this list halts processing with an error; auxiliary files that do not follow this pattern (such as `art301_orig.docx`) are ignored.
+
+All Word documents (primary and translations) must be prepared according to the same guidelines in [File preparation](proofreading.qmd).
+
+# Shared metadata in `artXXX.yaml`
+
+In the `metadata` block, fill in the fields for the article's primary language. In `metadata_lang`, add one entry per additional language using the lowercase language code (`lang`), translated title (`title`), and—where applicable—`subtitle`, `abstract`, and `keyword`. If the article's primary language differs from the journal's global language defined in `_journal.yaml`, declare it in `customized.artic-lang`.
+
+The excerpt below illustrates the multilingual blocks of a bilingual article (which coexist with `article`, `author`, `affiliation`, and `history` in the same YAML file):
+
+``` yaml
+metadata:
+  title: Ejecución de tiros libres en fútbol
+  subtitle: Un análisis científico
+  abstract: |
+    Este artículo analiza los factores que inciden en la ejecución de tiros libres.
+  keyword:
+    - Fútbol
+    - Tiros libres
+metadata_lang:
+  - lang: en
+    title: Free Kicks in Football
+    subtitle: A Scientific Analysis
+    abstract: |
+      This article analyzes the factors involved in executing free kicks.
+    keyword:
+      - Football
+      - Free kicks
+    # heading: Research Article   # Optional: translated section name for SciELO
+customized:
+  artic-lang: es
+```
+
+- If an entry in `metadata_lang` uses a language other than `es`, `en`, or `pt`, also include `abstract_title` and `keyword_title`.
+- You may include an entry in `metadata_lang` containing only translated metadata (without an `artXXX_LL.docx` file); in that case, the translated metadata is included in the outputs without generating translated galleys or a translated body for that language.
+- The optional `heading` field inside each `metadata_lang` entry specifies the translated section name in the `<sub-article>` of SciELO batches.
+
+# Citations and bibliographic references
+
+Insert citations in both the primary manuscript and every translation using Zotero linked to the same bibliographic entries. `~!gurí_` enforces exact symmetry in the set of cited identifiers between the primary text and each translation. Order of appearance and locators (such as page numbers) may vary freely according to each language's phrasing. If a reference appears in only one version or comes from a different Zotero entry, generation stops and reports which identifiers are missing from each document.
+
+# Per-language figures and tables {#sec-multilingual-floats}
+
+Across all manuscripts (primary and translations), always use the **base label** without a language suffix: for example, `~!include=FIG_01` and `<!FIG_01>` in the text. Write `~!title=`, `~!source=`, and `~!note=` in the language of each Word document.
+
+Inside `float/`, save the primary-language files without a suffix and add an uppercase language suffix to any translated variants:
+
+| Element | Base file (required) | Translated variant (English example) |
+|---------|----------------------|--------------------------------------|
+| Figure | `FIG_01.png` | `FIG_01_EN.png` |
+| Table for HTML and XML | `TAB_01.html` | `TAB_01_EN.html` |
+| Table for TeX and PDF | `TAB_01.tex` | `TAB_01_EN.tex` |
+
+- The base file is always required, even when every translation has its own variant.
+- If a language-suffixed file is missing for a given translation and format, `~!gurí_` automatically reuses the base file and emits a single consolidated warning listing which elements fell back to the base version. Review these warnings before publication, especially when figures or tables contain translatable text.
+
+# Generation and verification
+
+The example journal includes the bilingual article `art301_free-kick` (Spanish and English). After creating the example journal (see [Quick start](get_started.qmd)), you can test it by running:
+
+``` r
+library(guri)
+result <- guri_outputs(
+  art_id = "art301",
+  issue = "vol10num1",
+  journal = "example",
+  pdf = FALSE
+)
+result
+```
+
+To generate PDFs as well, re-run with `pdf = TRUE` (requires TinyTeX). The outputs created in `_output/` and subsequent editorial batches behave as follows:
+
+| Output | Behavior for multilingual articles |
+|--------|------------------------------------|
+| HTML | One file per language (`art301.html`, `art301_EN.html`). |
+| PDF | One file per language when `pdf = TRUE` (`art301.pdf`, `art301_EN.pdf`). |
+| Editorial XML-JATS | A single `art301.xml` file containing the primary body and each translation inside a `<sub-article>` block. |
+| Crossref batch (DOI) | Keeps a single deposit record and a single DOI per article. |
+| SciELO batch (SPS 1.9) | Includes the XML with `<sub-article>` (with separated footnotes and `xml:lang` on `<kwd-group>`), the primary PDF, translated PDFs (`<prefix>-<ll>.pdf`), and figures. |
+| Redalyc batch | Includes the XML with the translation and `<mixed-citation>`, the primary PDF, and figures. |
+
+Before publishing, review every HTML and PDF file to confirm that titles, headings, citations, footnotes, and floating elements match their respective languages, and verify that each `<sub-article>` block in the XML accurately reflects its translation.

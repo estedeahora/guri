@@ -1,0 +1,117 @@
+---
+title: 'Lotes editoriais: Crossref (DOI), SciELO e Redalyc'
+---
+
+Depois de gerados e revisados os documentos finais dos artigos mediante `guri_outputs()` (com `clean_files = TRUE`), é possível montar os lotes para depósito de DOI na **Crossref** e para envio à **SciELO** e ao **Redalyc** com a função `guri_batch()`.
+
+``` r
+guri_batch(
+  art_id = "all",
+  issue = "vol10num1",
+  journal = "example",
+  batch = c("doi", "redalyc", "scielo")
+)
+```
+
+O parâmetro `batch` aceita um ou vários destinos (`"doi"`, `"scielo"`, `"redalyc"`). Caso seja omitido, `guri_batch()` tenta gerar os três lotes. Os arquivos são gravados localmente na pasta do número para validação antes do envio. Os lotes da **SciELO** e do **Redalyc** requerem que os arquivos PDF dos artigos tenham sido compilados previamente (`pdf = TRUE`).
+
+# Depósito de DOI na Crossref (`batch = "doi"`)
+
+Ao executar `guri_batch(..., batch = "doi")`, `{guri}` reúne os XML individuais gerados em `_temp/<id>_crossref.xml` (esquema Crossref `5.3.0`, com suporte a múltiplas afiliações por autor) em um único arquivo de depósito e um resumo em texto simples dentro da pasta `doi_register/` do número.
+
+``` r
+guri_batch(
+  art_id = "all",
+  issue = "vol10num1",
+  journal = "example",
+  batch = "doi"
+)
+```
+
+- Se algum artigo não dispuser de XML da Crossref (por exemplo, por conter `article.doi: none`), o sistema informa e omite o artigo do lote.
+- Se nenhum artigo possuir XML da Crossref, nenhum lote é gerado.
+- Caso sejam detectados DOI duplicados no lote, o processo é interrompido com erro para evitar envios inconsistentes.
+- Em artigos multilíngues, mantém-se um único registro e um único DOI por artigo.
+
+## Configuração de DOI e URLs em `_journal.yaml`
+
+Para habilitar o depósito na Crossref, preencha `journal.doi_prefix` e o bloco `doi_register` em `_journal.yaml`:
+
+``` yaml
+journal:
+  doi_prefix: "10.1234"
+doi_register:
+  doi_suffix_constructor: "revista.i%i_%e"
+  doi_depositor:
+    name: Equipe editorial da revista
+    mail: edicao@example.org
+  registrant: Universidade de exemplo
+  resource_url_constructor: "https://revista.example.org/article/view/%a"
+  gallery_url_constructor: "https://revista.example.org/article/download/%a/%g"
+  gallery_resources:
+    - type: pdf
+      text_mining: true
+```
+
+Os construtores (`doi_suffix_constructor`, `resource_url_constructor` e `gallery_url_constructor`) aceitam os seguintes marcadores de substituição:
+
+| Marcador | Valor substituído |
+|----------|-------------------|
+| `%v` | Volume (`volume` em `_issue.yaml`) |
+| `%i` | Número (`issue` em `_issue.yaml`) |
+| `%Y` | Ano de publicação (`date.year`) |
+| `%a` | Identificador no OJS (`article.ojs_id`) |
+| `%g` | Identificador de composição final no OJS (`article.resources.<tipo>.gallery-id`) |
+| `%p` | Intervalo de páginas (`article.fpage`-`article.lpage`) |
+| `%e` | Identificador eletrônico (`article.elocation-id`) |
+| `%x` | Identificador da editora (`article.publisher-id`) |
+| `%D` | Prefixo DOI (`journal.doi_prefix`) |
+| `%d` | Sufixo DOI do artigo |
+| `%t` | Tipo de recurso em `gallery_resources` (`pdf`, `html`, `xml`, `epub`) |
+| `%R` | URL principal do recurso |
+
+Caso precise definir um sufixo manual para um artigo específico, informe-o em `article.doi` (apenas o sufixo, sem o prefixo). Para excluir determinado artigo do depósito DOI, utilize `article.doi: none`. Se a revista não atribui DOI, comente `journal.doi_prefix` em `_journal.yaml`.
+
+# Envio à SciELO (`batch = "scielo"`)
+
+Para gerar pacotes compatíveis com o **SciELO Publishing Schema (SPS 1.9)**:
+
+1. Preencha `journal.scielo` e o ISSN eletrônico `journal.eissn` em `_journal.yaml`.
+2. Verifique se o volume ou número estão definidos em `_issue.yaml` e se há uma data completa de publicação (dia, mês e ano, seja em `history` com `type: epub` em cada artigo ou em `date` dentro de `_issue.yaml`).
+3. Gere os artigos com `pdf = TRUE` mediante `guri_outputs()`.
+
+``` r
+guri_batch(
+  art_id = "all",
+  issue = "vol10num1",
+  journal = "example",
+  batch = "scielo"
+)
+```
+
+O arquivo compactado numerado (`*_lote1.zip`, `*_lote2.zip`, etc.) é salvo na pasta `scielo-batch/` dentro do número e inclui:
+
+- O XML adaptado ao SPS 1.9 por artigo (com `<sub-article>`, `<fn-group>` separado por idioma e atributo `xml:lang` em `<kwd-group>` quando o artigo é multilíngue). Caso tenha definido `metadata_lang[].heading`, esse valor é utilizado como seção traduzida do `<sub-article>`.
+- O PDF principal e, em artigos multilíngues, os PDF traduzidos nomeados `<prefixo>-<ll>.pdf`.
+- As figuras vinculadas ao artigo (base e traduzidas conforme aplicável).
+
+Valide sempre o pacote com o validador oficial da SciELO (StyleChecker / PackTools) antes do envio.
+
+# Envio ao Redalyc (`batch = "redalyc"`)
+
+Para montar pacotes para o **Redalyc**:
+
+1. Preencha `journal.redalyc` com o código atribuído pelo Redalyc em `_journal.yaml`.
+2. Verifique se os valores de `volume` e/ou `issue` presentes em `_issue.yaml` estão compreendidos entre `1` e `999`.
+3. Gere os artigos com `pdf = TRUE` mediante `guri_outputs()`.
+
+``` r
+guri_batch(
+  art_id = "all",
+  issue = "num26",
+  journal = "mi_revista",
+  batch = "redalyc"
+)
+```
+
+O pacote numerado é salvo em `redalyc-batch/` dentro da pasta do número. Contém uma subpasta por artigo com o PDF principal (`*_org.pdf`) e um arquivo ZIP interno que agrupa o XML JATS adaptado (preservando `<element-citation>` e acrescentando `<mixed-citation>`) juntamente com as figuras locais vinculadas. Revise as referências a figuras e confirme a convenção de nomenclatura com a equipe do Redalyc no primeiro envio da revista.

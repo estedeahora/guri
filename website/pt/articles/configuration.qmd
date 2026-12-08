@@ -1,0 +1,107 @@
+---
+title: 'Instalação e configuração'
+---
+
+# Instalação de programas e dependências
+
+Para utilizar `~!gurí_`, é necessário ter previamente instalado o [R](https://cran.r-project.org/) (versão 4.1.0 ou superior; recomenda-se 4.3 ou superior). Além disso, convém dispor do ambiente de desenvolvimento [RStudio](https://posit.co/products/open-source/rstudio/), que facilita o trabalho cotidiano com R.
+
+O pacote `{guri}` ainda não está disponível no *CRAN*, razão pela qual deve ser instalado diretamente do repositório no *GitHub*. Para isso, pode-se utilizar o pacote `{pak}`:[^1]
+
+``` r
+if (!require("pak")) install.packages("pak")
+
+pak::pkg_install("estedeahora/guri")
+```
+
+Em seguida, carregue o pacote na sessão de trabalho executando:
+
+``` r
+library(guri)
+```
+
+Se for a primeira vez que utiliza `~!gurí_`, após instalar e carregar `{guri}` deverá instalar as dependências externas necessárias: [*Pandoc*](https://pandoc.org/), a distribuição [*TinyTeX*](https://yihui.org/tinytex/) de LaTeX e os pacotes LaTeX empregados pelos modelos.[^2] A duração desta etapa depende dos programas já instalados, sendo recomendável contar com uma conexão estável à internet. Para instalar essas dependências, execute no console do R:
+
+``` r
+guri_install(pandoc = TRUE, tinytex = TRUE)
+```
+
+`{guri}` 1.1.0 utiliza o Pandoc `3.5` como versão exata. `guri_install()` instala e ativa a versão exigida pela cópia do pacote carregada no R. Caso precise reinstalar apenas uma das dependências, utilize `pandoc = FALSE` ou `tinytex = FALSE`, bem como `force = TRUE` para forçar a reinstalação.
+
+Concluída esta etapa, o ambiente estará pronto para trabalhar com `~!gurí_`. Para comprovar que a instalação funciona corretamente, experimente a revista de exemplo incorporada ao pacote (ver [Início rápido](get_started.qmd)).
+
+# Criação de uma nova revista
+
+Para começar a trabalhar com `~!gurí_`, convém criar um novo *projeto* R no qual serão armazenados os arquivos da revista ou do repositório de revistas. Como `~!gurí_` é um fluxo de trabalho estreitamente vinculado à estrutura de diretórios, trabalhar dentro de um projeto dedicado evita conflitos de caminhos (mais informações sobre [Projetos em R](https://r4ds.had.co.nz/workflow-projects.html)). Para criar um novo projeto no RStudio, acesse `File > New Project...`, escolha `New Directory` e depois `New Project`, selecionando a pasta de destino. Ao finalizar, o RStudio abrirá uma sessão vinculada a esse diretório (como se observa no canto superior direito da imagem).
+
+![](../figures/project.png)
+
+Com o projeto aberto, carregue o pacote `{guri}` na sessão:
+
+``` r
+library(guri)
+```
+
+`~!gurí_` permite trabalhar sob dois modelos organizacionais: **revista única** ou **repositório de revistas** (um conjunto de revistas gerenciadas no mesmo projeto). O modelo deve ser escolhido ao criar a primeira revista:
+
+- No modelo de **revista única** (`repository = FALSE`), toda a estrutura de arquivos fica diretamente no diretório raiz do projeto, podendo ser gerenciada apenas uma revista por projeto.
+- No modelo de **repositório de revistas** (`repository = TRUE`), cada revista possui sua própria subpasta dentro do diretório raiz, com configurações e modelos independentes. Esse modelo é recomendado quando uma mesma editora ou instituição administra diversos periódicos.
+
+Para criar a estrutura inicial em qualquer um dos dois modelos, utilize a função `guri_make_journal()`, cujos parâmetros são:
+
+- `journal`: nome abreviado da revista (obrigatório apenas quando `repository = TRUE`; para revista única deve permanecer `NULL`). Deve começar por uma letra e conter apenas letras, números ou sublinhados (`_`). O nome `example` é reservado para a revista de exemplo.
+- `repository`: valor lógico (`TRUE` ou `FALSE`, por padrão `FALSE`) que indica se o projeto segue o modelo de repositório de revistas ou de revista única. Se já existir uma revista no projeto, é necessário respeitar o modelo escolhido inicialmente.
+- `config_options`: controla se os arquivos de personalização são copiados para `_config/`. Por padrão é `FALSE`, de modo que `_config/` é criada vazia e utilizam-se os modelos internos do pacote. Se indicar `TRUE` ou `"default"`, copiam-se os modelos e arquivos de metadados padrão para edição; também é possível passar uma lista nomeada com argumentos de `guri_config_journal()` (ver [Personalização](customization.qmd)).
+- `example`: valor lógico (por padrão `FALSE`). Se definido como `TRUE`, cria a revista de exemplo com arquivos completos para testes.
+- `force`: valor lógico (por padrão `FALSE`). Se for `TRUE`, permite recriar a revista mesmo que ela já exista no projeto, ignorando o arquivo `.guri`.
+
+O exemplo a seguir cria uma revista chamada `NEW_JOURNAL` sob o modelo de repositório de revistas:
+
+``` r
+guri_make_journal("NEW_JOURNAL", repository = TRUE)
+```
+
+Durante a execução, o console informará cada passo realizado e, ao concluir, abrirá o arquivo `./NEW_JOURNAL/_journal.yaml` para o preenchimento dos dados globais da revista (detalhados na [próxima seção](#journal-yaml)). Na pasta criada encontrará:
+
+- `_config/`: inicialmente vazia (a menos que tenha especificado `config_options = TRUE`), destinada a modelos, estilos e filtros personalizados.
+- `_default-files/`: arquivos-modelo (`_issue.yaml`, `article.yaml`, `default.docx`, modelo CRediT) para a produção de cada número.
+- `_journal.yaml`: arquivo de metadados globais da revista.
+
+Além disso, no diretório raiz do projeto é criado um arquivo oculto `.guri` que registra a configuração do ambiente de trabalho; não modifique esse arquivo manualmente.
+
+Um resumo dessa estrutura pode ser observado na imagem a seguir:
+
+![](../figures/make_journal.png)
+
+# Configurações globais da revista: `_journal.yaml` {#journal-yaml}
+
+As características globais da revista são definidas no arquivo `_journal.yaml`, localizado na pasta principal da revista. Trata-se de um arquivo de texto simples que reúne os metadados institucionais e editoriais utilizados para gerar todas as saídas finais, razão pela qual convém preenchê-lo cuidadosamente antes de iniciar a produção.[^3] Embora possa ser atualizado a qualquer momento, caso já existam números publicados anteriormente, recomenda-se conservar uma cópia de segurança antes de modificá-lo para poder reproduzir fielmente edições anteriores.
+
+A seguir apresenta-se um trecho ilustrativo do bloco `journal` dentro de `_journal.yaml`:
+
+``` yaml
+journal:
+  title: Título da revista
+  abbrev-title: Tít. rev.
+  eissn: 0123-4567          # ISSN eletrônico
+  # scielo: 0123-4567       # Código obrigatório para exportar lotes SciELO
+  # redalyc: 1234           # Código obrigatório para exportar lotes Redalyc
+  publisher-name: Nome da editora
+  publisher-loc:
+    country: País da instituição editora
+    email: editorial@universidade.edu
+    institution: Instituição
+```
+
+O arquivo `_journal.yaml` organiza-se em quatro blocos principais:
+
+- `lang`: idioma padrão da revista segundo o código ISO 639-1 (por exemplo, `pt`, `pt-BR`, `pt-PT`, `es`, `en`, `fr`). É obrigatório.
+- `journal`: metadados da revista (título, título abreviado, ISSN impresso e eletrônico, prefixo DOI, identificadores em indexadores como `scielo`, `redalyc` ou `publisher-id`, editora e instituição). O título e o ISSN são fundamentais; se comentar `doi_prefix`, `~!gurí_` não atribuirá DOI nem gerará registros para a Crossref.
+- `license`: licença de publicação dos artigos (`text`, `link` e `free_to_read: true`). Nos modelos padrão, a sua definição é obrigatória (embora possa ser adaptada mediante modelos personalizados).
+- `doi_register`: configuração opcional para a construção de sufixos DOI, URLs de recursos e depósito na Crossref (ver detalhes em [Lotes editoriais](doi_batch.qmd)).
+
+Uma vez concluído `_journal.yaml`, já é possível produzir os números da revista com o desenho padrão (ver [Uso do gurí](editing.qmd)) ou personalizar primeiro a aparência das saídas em [Personalização](customization.qmd).
+
+[^1]: Alternativamente, pode-se instalar o pacote a partir do *GitHub* com `{remotes}`, executando `remotes::install_github("estedeahora/guri")`.
+[^2]: Por padrão, `guri_install()` verifica e instala no TinyTeX os seguintes pacotes `LaTeX`: [`amsmath`](https://ctan.org/pkg/amsmath), [`amsfonts`](https://ctan.org/pkg/amsfonts), [`lm`](https://ctan.org/pkg/lm), [`unicode-math`](https://ctan.org/pkg/unicode-math), [`iftex`](https://ctan.org/pkg/iftex), [`fancyvrb`](https://ctan.org/pkg/fancyvrb), [`booktabs`](https://ctan.org/pkg/booktabs), [`hyperref`](https://ctan.org/pkg/hyperref), [`xcolor`](https://ctan.org/pkg/xcolor), [`geometry`](https://ctan.org/pkg/geometry), [`babel`](https://ctan.org/pkg/babel), [`fontspec`](https://ctan.org/pkg/fontspec), [`selnolig`](https://ctan.org/pkg/selnolig), [`etoolbox`](https://ctan.org/pkg/etoolbox), [`bibtex`](https://ctan.org/pkg/bibtex), [`natbib`](https://ctan.org/pkg/natbib), [`bookmark`](https://ctan.org/pkg/bookmark), [`upquote`](https://ctan.org/pkg/upquote), [`microtype`](https://ctan.org/pkg/microtype), [`csquotes`](https://ctan.org/pkg/csquotes), [`xurl`](https://ctan.org/pkg/xurl), [`parskip`](https://ctan.org/pkg/parskip), [`luacolor`](https://ctan.org/pkg/luacolor), [`lua-ul`](https://ctan.org/pkg/lua-ul), [`svg`](https://ctan.org/pkg/svg), [`multirow`](https://ctan.org/pkg/multirow), [`adjustbox`](https://ctan.org/pkg/adjustbox), [`caption`](https://ctan.org/pkg/caption), [`fontawesome5`](https://ctan.org/pkg/fontawesome5), [`ccicons`](https://ctan.org/pkg/ccicons), [`rorlink`](https://ctan.org/pkg/rorlink), [`koma-script`](https://ctan.org/pkg/koma-script), [`truncate`](https://ctan.org/pkg/truncate), [`lastpage`](https://ctan.org/pkg/lastpage), [`relsize`](https://ctan.org/pkg/relsize), [`listings`](https://ctan.org/pkg/listings), [`soul`](https://ctan.org/pkg/soul), [`setspace`](https://ctan.org/pkg/setspace), [`mathspec`](https://ctan.org/pkg/mathspec) e [`biblatex`](https://ctan.org/pkg/biblatex).
+[^3]: [YAML](https://pt.wikipedia.org/wiki/YAML) é um formato de definição de dados legível por humanos. Organiza a informação em pares chave-valor separados por dois-pontos e um espaço (`: `), utilizando quebras de linha e indentação para expressar a hierarquia. As listas escrevem-se com um hífen e um espaço (`- `) no início de cada item, e os comentários começam com o símbolo `#` (o texto subsequente é ignorado). Mais detalhes podem ser consultados nesta [introdução ao YAML](https://www.redhat.com/en/topics/automation/what-is-yaml).

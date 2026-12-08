@@ -1,0 +1,156 @@
+---
+title: 'Criação de documentos finais com ~!gurí_'
+---
+
+# A criação de documentos finais e o papel do coordenador de produção no `~!gurí_`
+
+`~!gurí_` permite às equipes editoriais de revistas científicas de acesso aberto diamante automatizar e facilitar a etapa de produção, gerando múltiplos formatos de saída a partir de um manuscrito em formato `.docx`. Essa automatização apoia-se em um fluxo de trabalho baseado na separação semântica dos três blocos principais de um artigo científico (segundo o padrão XML-JATS): **metadados** (*front*), **corpo principal** (*body*, incluindo os elementos flutuantes) e **material complementar** (*back*, referências bibliográficas e anexos).
+
+![Esquema da etapa de produção editorial com `~!gurí_`](../figures/scheme.png){#fig-esquema fig-align="center"}
+
+De modo esquemático, o fluxo de trabalho diferencia dois papéis — o *Coordenador de produção* (ou *Editor de produção*) e o *Revisor de provas* —, que não precisam necessariamente recair sobre pessoas distintas. Nesta seção descrevem-se as tarefas do *Coordenador de produção* (consulte [Preparação de arquivos](proofreading.qmd) para as tarefas do *Revisor de provas*):
+
+(a) Coordenar o processo geral de revisão de provas e garantir a correta organização das pastas e dos arquivos (ver [Organização de pastas de trabalho](#sec-folders)).
+(b) Preencher os metadados do volume/número, do artigo, dos autores e, quando aplicável, da taxonomia CRediT (ver [Metadados](#sec-metadata)).
+(c) Centralizar os manuscritos revisados e as tabelas diagramadas (ver [Preparação de arquivos](proofreading.qmd) e [Figuras e tabelas](floats.qmd)).
+(d) Gerar os documentos finais com `{guri}` e, após a validação, montar os lotes para Crossref, SciELO ou Redalyc (ver [Lotes editoriais](doi_batch.qmd)).
+
+| Coordenador de produção | Revisor de provas |
+|--------------------------------------|---------------------------------|
+| Coordenar o processo geral de revisão de provas e garantir a correta organização dos arquivos | Marcar e diferenciar os blocos de conteúdo (títulos, parágrafos, citações etc.) sobre o modelo |
+| Preencher os metadados dos autores, do artigo e do volume/número | Realizar uma leitura geral do artigo, corrigindo redação, gramática e ortografia |
+| Centralizar as modificações e preparar as tabelas finais para os formatos de saída | Verificar e identificar figuras, tabelas e referências cruzadas |
+| Gerar os documentos finais e os lotes editoriais com `{guri}` | Identificar e vincular as referências bibliográficas com o Zotero |
+| | Aplicar o modelo, revisar ou preparar os anexos quando aplicável |
+
+: Tarefas específicas do *Coordenador de produção* e do *Revisor de provas* no processo de produção com `~!gurí_`. {#tbl-roles tbl-colwidths="[50,50]"}
+
+# Organização de pastas de trabalho {#sec-folders}
+
+Para iniciar a produção de um número, é necessário ter instalado o `{guri}` com suas dependências e ter criado previamente a revista (ver [Configuração](configuration.qmd)).
+
+Dentro da pasta da revista, deve-se criar uma subpasta para cada número, localizada diretamente no nível principal da revista (sem aninhar subpastas). Recomenda-se utilizar uma convenção que ordene naturalmente os números, por exemplo `vol02num03` ou `issue14`.
+
+Dentro de cada pasta de número devem constar:
+
+- Um arquivo `_issue.yaml` com os metadados do número (utilize como base o modelo localizado em `_default-files/`).
+- Uma subpasta independente para cada artigo. O nome de cada pasta deve começar com o prefixo `art` seguido de três dígitos que identificam o artigo (pode-se acrescentar opcionalmente um sublinhado e um texto breve de referência, como `art302_meu-artigo`). Uma prática habitual é usar o primeiro dígito para a seção e os dois seguintes para a ordem sequencial dentro dessa seção; se a revista não possuir seções, basta uma numeração sequencial de três dígitos.
+
+::: callout-note
+## Exemplo de nomes de pastas para um artigo
+
+Se a revista tivesse as seguintes seções:
+
+1. Editorial
+2. Artigos do dossiê
+3. Artigos de seção livre
+
+Para o segundo artigo (`02`) da seção livre (`3`), a pasta levaria o prefixo `art302` (por exemplo, `art302` ou `art302_tema-breve`).
+:::
+
+Dentro da pasta de cada artigo são **obrigatórios** os seguintes arquivos:
+
+- `artXXX.yaml` (exemplo: `art302.yaml`): contém os metadados do artigo (identificadores, título, resumo, autores, afiliações, histórico etc.).
+- `artXXX.docx` (exemplo: `art302.docx`): contém o manuscrito principal revisado e formatado no modelo, com suas citações gerenciadas no Zotero (se houver).
+
+Além disso, podem ser incluídos um ou mais dos seguintes arquivos **opcionais**:
+
+- `artXXX_LL.docx` (exemplo: `art302_EN.docx`): versões traduzidas do manuscrito para [artigos multilíngues](multilingual.qmd).
+- `artXXX_credit.xlsx` (exemplo: `art302_credit.xlsx`): tabela com a atribuição de autoria segundo a taxonomia CRediT.
+- `artXXX_appN.docx` (exemplo: `art302_app1.docx`, `art302_app2.docx`): anexos do artigo (um por arquivo).
+- `artXXX_notes.md` (exemplo: `art302_notes.md`): arquivo de texto simples em [Markdown](https://pt.wikipedia.org/wiki/Markdown) para registrar observações internas durante a revisão de provas.
+- Pasta `float/`: contém as figuras e tabelas associadas ao artigo (ver [Figuras e tabelas](floats.qmd) e [Elementos flutuantes](proofreading.qmd#sec-float)).
+
+Para ilustrar essa organização, a @fig-folder apresenta a estrutura esperada para o artigo `art302` dentro de um número da revista.
+
+![Estrutura de pastas e arquivos.](../figures/tree.png){#fig-folder}
+
+# Metadados {#sec-metadata}
+
+Para preencher os metadados do número e de cada artigo, copie os modelos `_issue.yaml` e `article.yaml` da pasta `_default-files/` da revista. Caso algum campo opcional não se aplique à publicação, mantenha-o comentado com `#`.
+
+## Informações do volume/número: o arquivo `_issue.yaml`
+
+O arquivo `_issue.yaml` reúne os dados comuns a todos os artigos do número:
+
+``` yaml
+volume: 10
+issue: 1
+# issue-title: Título do dossiê ou número especial
+date:
+  type: pub
+  # day: 15       # Obrigatório para exportação SciELO se não houver data epub por artigo
+  month: 6
+  # season:       # Não combinar season com month/day
+  year: 2026
+```
+
+- `volume` e `issue`: número do volume e do fascículo/número (comente o campo que não utilizar). Para lotes do Redalyc, os valores presentes devem estar entre `1` e `999`.
+- `issue-title`: título do número ou dossiê (opcional).
+- `date`: data de publicação do número (`year` e, opcionalmente, `month` e `day`, ou então `season` sem `month`/`day`). Se a revista opera em publicação contínua sem data fixa de fechamento do número, informe a data de publicação eletrônica de cada artigo no bloco `history` (`type: epub`) de `artXXX.yaml`.
+
+## Informações do artigo: o arquivo `artXXX.yaml`
+
+O arquivo `artXXX.yaml` (copiado a partir de `_default-files/article.yaml`) concentra os metadados de um artigo individual. Seus blocos principais são:
+
+- `article`: identificadores e classificação do artigo (`heading` para o nome da seção, `type` segundo os tipos JATS como `research-article`, `editorial` ou `book-review`, `elocation-id` ou `fpage`/`lpage`, `ojs_id`, `publisher-id` e, apenas caso deseje sobrescrever o padrão global, `doi`, `resource_url` ou `resources`).
+- `metadata`: `title`, `subtitle` (opcional), `abstract` e `keyword` no idioma principal do artigo.
+- `metadata_lang`: lista opcional com traduções de metadados (`lang`, `title`, `subtitle`, `abstract`, `keyword`, além de `abstract_title`/`keyword_title` quando o idioma não for `es`, `en` ou `pt`, e `heading` opcional para a SciELO). É obrigatória para cada idioma que disponha de um arquivo traduzido `artXXX_LL.docx` (ver [Artigos multilíngues](multilingual.qmd)).
+- `author`: lista de autores com `given-names`, `surname`, `email`, `orcid`, `cor-id: yes` (para o autor correspondente) e a lista `affiliation` que referencia os identificadores definidos no bloco seguinte (`aff1`, `aff2`, etc.).
+- `affiliation`: lista de instituições (`id`, `organization`, `ror`, `country-code` em ISO-3166-1 e, opcionalmente, `department`, `group`, `city`).
+- `history`: datas editoriais (`received`, `accepted` e, opcionalmente, `epub`, com `day`, `month` e `year`).
+- `statements` (opcional): declarações de agradecimentos (`ack`), financiamento (`funding.text`), disponibilidade de dados (`data.text`, `url`, `doi`) e conflito de interesses (`coi`).
+- `book_info` (opcional): informações bibliográficas da obra resenhada para resenhas de livros (`text` e `type`).
+- `customized` (opcional): permite definir `artic-lang` quando o idioma principal do artigo difere do idioma global da revista em `_journal.yaml`, bem como personalizar rótulos (`abstract_title`, `keyword_title`, `table_title`, `figure_title`, `reference_title`, `ack_title`, `credit_title`, `funding_title`, `data_title`, `coi_title`).
+
+## Taxonomia CRediT
+
+Se a revista utiliza a [taxonomia CRediT](https://credit.niso.org/) para declarar a contribuição dos autores, deve-se incluir um arquivo `artXXX_credit.xlsx` na pasta do artigo (utilizando o modelo de `_default-files/`). A primeira coluna (`CREDIT`) deve conter os catorze papéis na ordem padronizada,[^1] seguidos de uma coluna para cada autor. Para marcar a participação de um autor em um papel, escreva um `x` minúsculo na célula correspondente. Remova qualquer coluna excedente do modelo que não corresponda a um autor real.
+
+[^1]: Respeite a seguinte ordem de linhas para os papéis CRediT:
+
+    > (1) Conceptualization; (2) Data curation; (3) Formal Analysis; (4) Funding acquisition; (5) Investigation; (6) Methodology; (7) Project administration; (8) Resources; (9) Software; (10) Supervision; (11) Validation; (12) Visualization; (13) Writing -- original draft; (14) Writing -- review & editing.
+
+    É possível traduzir os textos visíveis da coluna `CREDIT` para o idioma da revista; esse texto será utilizado nos documentos de saída.
+
+# Geração de documentos finais
+
+Concluídas a organização de pastas, o preenchimento dos metadados e a revisão dos manuscritos (ver [Preparação de arquivos](proofreading.qmd)), os documentos finais podem ser gerados a partir do R mediante `guri_outputs()`. Seus parâmetros são:
+
+- `art_id`: vetor de caracteres com os identificadores dos artigos (por exemplo, `c("art101", "art201")`) ou `"all"` para processar todos os artigos do número.
+- `issue`: nome da pasta do número (cadeia de texto).
+- `journal`: nome da pasta da revista (obrigatório no modelo de repositório; `NULL` ao trabalhar com revista única).
+- `verbose`: lógico (por padrão `TRUE`). Exibe mensagens de progresso no console e grava arquivos de registro em `_log/`.
+- `clean_files`: lógico (por padrão `TRUE`). Organiza os arquivos gerados nas subpastas `_output/`, `_temp/` e `_log/`. Desativá-lo é útil para depurar problemas de conversão.
+- `pdf`: lógico (por padrão `TRUE`). Indica se o arquivo `.tex` deve ser compilado para PDF. Com `pdf = FALSE`, geram-se normalmente HTML e XML-JATS sem exigir o TinyTeX.
+
+A função retorna de forma invisível um vetor lógico nomeado que indica quais artigos foram processados com êxito.
+
+Por exemplo, para gerar todos os artigos do número `issue14` em uma revista `NEW_JOURNAL` (sob o modelo de repositório):
+
+``` r
+library(guri)
+guri_outputs(
+  art_id = "all",
+  issue = "issue14",
+  journal = "NEW_JOURNAL"
+)
+```
+
+Para processar apenas artigos selecionados:
+
+``` r
+guri_outputs(
+  art_id = c("art101", "art201", "art302"),
+  issue = "issue14",
+  journal = "NEW_JOURNAL"
+)
+```
+
+Ao finalizar (com `clean_files = TRUE`), dentro de cada pasta de artigo estarão disponíveis:
+
+- `_output/`: os arquivos finais `artXXX.pdf` (se `pdf = TRUE`), `artXXX.html` e `artXXX.xml` (JATS 1.3). Em artigos multilíngues, incluem-se ainda `artXXX_LL.html` e `artXXX_LL.pdf` para cada idioma traduzido.
+- `_temp/`: arquivos intermediários e auxiliares (`artXXX.md`, `artXXX.tex`, `artXXX_crossref.xml`, `artXXX_biblio.json`, `artXXX_AST.native`).
+- `_log/`: registros do processo de conversão (quando `verbose = TRUE`).
+
+Depois de revisadas e aprovadas as saídas dos artigos, podem ser montados os lotes para Crossref, SciELO ou Redalyc mediante `guri_batch()` (ver [Lotes editoriais](doi_batch.qmd)).

@@ -1,0 +1,38 @@
+---
+title: 'Figuras y tablas'
+---
+
+Los elementos flotantes (figuras y tablas) se almacenan en la subcarpeta `float/` dentro de la carpeta de cada artículo. Utilice numeración correlativa de dos dígitos y mantenga exactamente la misma etiqueta base en el manuscrito `.docx` y en los nombres de archivo.
+
+| Elemento | Archivo en `float/` | Uso en las salidas |
+|----------|---------------------|--------------------|
+| Figura | `FIG_01.png`, `FIG_01.jpg` o `FIG_01.jpeg` | Se reutiliza la misma imagen en PDF, HTML y XML-JATS (así como en lotes SciELO y Redalyc). Conserve una sola extensión por etiqueta. |
+| Tabla para PDF | `TAB_01.tex` | Código LaTeX insertado en la compilación del PDF. |
+| Tabla para HTML y XML | `TAB_01.html` | Código HTML utilizado en la galerada HTML y convertido automáticamente a tabla JATS en los archivos XML. |
+
+# Preparación de tablas
+
+Aunque durante la corrección de pruebas las tablas suelen entregarse en planillas de cálculo (por ejemplo, Excel), para generar los documentos finales con `~!gurí_` es necesario proporcionar las dos representaciones en `float/`:
+
+- **Versión LaTeX (`TAB_XX.tex`):** puede generarse con herramientas externas y ajustarse manualmente. Se admiten los entornos estándar `tabular`, `table`, `longtable` y `longtblr` (del paquete `tabularray`), así como orientación apaisada (`landscape`) cuando la tabla requiere mayor ancho. Para tablas que superan una página utilice `longtable` o `longtblr`.[^1]
+- **Versión HTML (`TAB_XX.html`):** utilice una estructura HTML estándar con `<table>`, filas (`<tr>`) y celdas de encabezado y datos (`<th>`, `<td>`). Esta tabla se integra directamente en el HTML y sirve además de fuente para generar la tabla estructurada en XML-JATS, SciELO y Redalyc.
+
+Verifique que ambas versiones (`TAB_XX.tex` y `TAB_XX.html`) representen exactamente los mismos datos y notas internas.
+
+[^1]: Si emplea el entorno `longtblr`, asegúrese de tener instalado el paquete `tabularray` en TinyTeX (puede instalarlo ejecutando `tinytex::tlmgr_install("tabularray")`).
+
+# Marcación y referencias en el manuscrito
+
+En el manuscrito `.docx`, inserte la marca de inclusión en un párrafo propio (sin repetir los rótulos "Figura 1" ni "Tabla 1" dentro del título):
+
+``` text
+~!include=TAB_01 ~!title=Distribución por año. ~!source=Elaboración propia. ~!note=
+```
+
+Dentro del cuerpo del texto, haga referencia a los elementos mediante `<!TAB_01>` y `<!FIG_01>`. Consulte la sección [Elementos flotantes](proofreading.qmd#sec-float) para ver reglas detalladas y consejos de automatización en Word.
+
+# Figuras y tablas en artículos multilingües
+
+Cuando un artículo dispone de traducciones (`artXXX_LL.docx`), las etiquetas en todos los manuscritos conservan el nombre base (`FIG_01`, `TAB_01`), mientras que las variantes traducidas se guardan en `float/` con sufijo de idioma (`FIG_01_EN.png`, `TAB_01_EN.tex`, `TAB_01_EN.html`). Si falta una variante traducida, `~!gurí_` reutiliza el archivo base y emite un aviso consolidado. Consulte todos los detalles en [Artículos multilingües](multilingual.qmd#sec-multilingual-floats).
+
+Para observar un ejemplo funcional completo de figuras y tablas en PDF, HTML y JATS, genere el artículo `art101` de la revista de ejemplo (ver [Inicio rápido](get_started.qmd)).

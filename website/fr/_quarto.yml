@@ -1,0 +1,67 @@
+project:
+  type: website
+
+website:
+  page-navigation: false
+  title: "~!gurí_"
+  site-url: https://estedeahora.github.io/guri/fr/
+  favicon: "figures/guri_logo.png"
+  navbar:
+    left:
+      - text: Présentation
+        href: index.qmd
+      - text: Démarrage rapide
+        href: articles/get_started.qmd
+      - text: Documentation
+        menu:
+          - text: Configuration
+            href: articles/configuration.qmd
+          - text: Utilisation de gurí
+            href: articles/editing.qmd
+          - text: Préparation des fichiers
+            href: articles/proofreading.qmd
+          - text: Figures et tableaux
+            href: articles/floats.qmd
+          - text: Articles multilingues
+            href: articles/multilingual.qmd
+          - text: Lots (DOI, SciELO et Redalyc)
+            href: articles/doi_batch.qmd
+          - text: Personnalisation
+            href: articles/customization.qmd
+      - text: Référence
+        menu:
+          - text: Fonctions du paquet
+            href: articles/reference.qmd
+          - text: Architecture et filtres Lua
+            href: articles/architecture.qmd
+          - text: Nouveautés (NEWS)
+            href: articles/news.qmd
+      - text: À propos
+        href: about.qmd
+    right:
+      - text: "FR"
+        icon: globe
+        menu:
+          - text: "Español"
+            href: "#lang-es"
+          - text: "English"
+            href: "#lang-en"
+          - text: "Português"
+            href: "#lang-pt"
+          - text: "Français"
+            href: "#lang-fr"
+      - icon: github
+        aria-label: GitHub
+        href: https://github.com/estedeahora/guri
+  sidebar:
+    logo: "figures/guri_logo.png"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-location: right
+    include-after-body: ../lang-switcher.html
+
+lang: fr

@@ -4,7 +4,10 @@
 .Ruserdata
 *.Rproj
 release/*
-docs/.quarto/
+**/.quarto/
+website/*/figures/
+website/*/styles.css
+website/*/.gitignore
 /.github/**/*.html
 docs/*.yml
 !docs/_quarto.yml

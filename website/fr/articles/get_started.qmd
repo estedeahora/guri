@@ -1,0 +1,73 @@
+---
+title: 'Démarrage rapide'
+---
+
+Pour effectuer un premier essai rapide de `~!gurí_`, vous pouvez utiliser la revue d'exemple fournie avec le package. Elle contient tous les fichiers nécessaires à la production du « Volume 10 - Numéro 1 » d'une revue fictive, y compris un article bilingue (`art301_free-kick`).
+
+Comme `~!gurí_` constitue, au-delà d'un package R, un flux de travail interagissant directement avec l'arborescence de vos répertoires, il est vivement recommandé de réaliser cet essai dans un nouveau projet R (vous pouvez consulter davantage d'informations sur les [projets R](https://r4ds.had.co.nz/workflow-projects.html)). Le dossier choisi pour votre projet hébergera les revues que vous administrez.
+
+Le package `{guri}` n'étant pas encore disponible sur le *CRAN*, vous devez l'installer directement depuis *GitHub*. Vous pouvez pour cela utiliser `{pak}` (ou, à défaut, `{remotes}`) :
+
+``` r
+if (!require("pak")) install.packages("pak")
+
+pak::pkg_install("estedeahora/guri")
+```
+
+Si vous utilisez `~!gurí_` pour la première fois, après avoir installé et chargé le package, vous devrez installer les dépendances externes : *Pandoc* (version `3.5`), la distribution LaTeX *TinyTeX* ainsi que les packages LaTeX requis. Cette étape peut prendre plusieurs minutes selon les outils déjà présents sur votre poste ; veillez donc à disposer d'une connexion Internet stable :
+
+``` r
+library(guri)
+
+guri_install(pandoc = TRUE, tinytex = TRUE)
+```
+
+Une fois l'environnement configuré, vous pouvez créer la revue d'exemple en exécutant :
+
+``` r
+guri_make_journal(example = TRUE, repository = TRUE)
+```
+
+La console affiche la progression de la création des fichiers. Un dossier nommé `example` apparaît alors dans votre répertoire de travail ; il contient :
+
+- `_config/` : fichiers de configuration et gabarits personnalisés.
+- `_default-files/` : fichiers modèles destinés au flux de travail éditorial.
+- `_journal.yaml` : métadonnées globales de la revue.
+- `vol10num1/` : un numéro fictif contenant un sous-dossier par article (chacun commençant par `art` suivi de trois chiffres et d'un libellé de référence, tels que `art101_lorem-ipsum`, `art201_ref-doc-es` et `art301_free-kick`).
+
+Nous vous recommandons de parcourir ces fichiers sans les modifier afin de vous familiariser avec la structure attendue par `~!gurí_`.
+
+Enfin, pour générer les documents finaux (épreuves) de l'ensemble du numéro d'exemple, exécutez :
+
+``` r
+guri_outputs(
+  art_id = "all",
+  issue = "vol10num1",
+  journal = "example"
+)
+```
+
+::: callout-tip
+Si vous souhaitez effectuer un premier test rapide sans compiler les PDF (par exemple avant l'installation de TinyTeX), passez `pdf = FALSE` à `guri_outputs()`. Les sorties HTML et XML-JATS seront tout de même générées.
+:::
+
+Dans chaque dossier d'article (`example/vol10num1/art*_nom/`), vous trouverez :
+
+- `_output/` : les fichiers finaux (`artXXX.html`, `artXXX.pdf` si `pdf = TRUE`, et `artXXX.xml`). Pour l'article bilingue `art301_free-kick`, les versions traduites (`art301_EN.html` et `art301_EN.pdf`) sont également générées, ainsi qu'un unique fichier `art301.xml` intégrant le corps traduit dans `<sub-article>`.
+- `_temp/` : les fichiers intermédiaires et auxiliaires employés lors de la conversion (notamment `artXXX.md`, `artXXX.tex` et `artXXX_crossref.xml`).
+- `_log/` : les journaux détaillés du processus de conversion (lorsque `verbose = TRUE`).
+
+Si tous les articles ont été traités correctement, vous pouvez assembler les lots éditoriaux à l'aide de `guri_batch()`. Par exemple, pour produire le lot de dépôt DOI auprès de Crossref :
+
+``` r
+guri_batch(
+  art_id = "all",
+  issue = "vol10num1",
+  journal = "example",
+  batch = "doi"
+)
+```
+
+Les fichiers du lot sont enregistrés dans le dossier `doi_register/` à l'intérieur du numéro (de manière analogue, `batch = "scielo"` enregistre dans `scielo-batch/` et `batch = "redalyc"` dans `redalyc-batch/`).
+
+Pour approfondir chaque étape, consultez les sections [Configuration](configuration.qmd), [Utilisation de `~!gurí_`](editing.qmd), [Articles multilingues](multilingual.qmd) et [Lots éditoriaux](doi_batch.qmd).

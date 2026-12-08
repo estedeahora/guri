@@ -1,0 +1,72 @@
+---
+title: '\~!gurí\_: Unified Format Manager for Research Journals'
+---
+
+[![](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg){fig-alt="CC BY-NC-SA 4.0"}](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+# Overview
+
+`~!gurí_` streamlines the editorial production stage of academic journals by generating final publication outputs from peer-reviewed manuscripts in `docx` format. It relies on the R package `{guri}`, which coordinates consistent multi-format document generation.
+
+This initiative addresses the challenges faced by many diamond open access academic journals when producing galleys across multiple formats without duplicating editorial work or increasing production costs—recognizing that most scholarly journals routinely work with `docx` manuscripts.
+
+`~!gurí_` structures and separates the main components of a scientific article. Each article requires a primary `docx` file (prepared using a predefined template with citations managed in Zotero) and a `yaml` metadata file. Optionally, articles may include translated manuscript versions (`artXXX_LL.docx`), a [CRediT taxonomy](https://credit.niso.org/) contribution file, floating elements (figures and tables), and appendices. From these inputs, `~!gurí_` generates an intermediate `markdown` document from which the final `pdf`, `html`, and `xml` (JATS) outputs are built. In addition, the package assembles editorial batches for Crossref DOI registration and submissions to SciELO and Redalyc. Thanks to its modular architecture, `~!gurí_` provides extensive customization options to match the design and technical requirements of each journal.
+
+![General workflow overview](figures/scheme_gral.png)
+
+In short, `~!gurí_` combines two coordinated dimensions: an editorial workflow and a set of programmatic tools. On the one hand, it defines a *workflow* with a specific folder and file structure, together with manuscript templating rules. On the other hand, it relies on *software tools* to handle format conversion: [Pandoc](https://pandoc.org/) performs markup transformations through *Lua* filters and *templates* tailored for scholarly publishing, [*LaTeX*](https://www.latex-project.org/) compiles `pdf` files, and the *R* language orchestrates and encapsulates the entire process via the `{guri}` package.
+
+## Software dependencies
+
+To use `~!gurí_`, you must have [R](https://cran.r-project.org/) installed (version 4.1.0 or higher; 4.3 or higher is recommended). We also recommend using [RStudio](https://posit.co/products/open-source/rstudio/) or another development environment suited for working with R. All remaining external dependencies are installed directly from the package via `guri_install()`: [Pandoc](https://pandoc.org/) (exact version `3.5`) and the [TinyTeX](https://yihui.org/tinytex/) *LaTeX* distribution, along with the LaTeX packages required to compile PDFs.[^1]
+
+[^1]: By default, `guri_install()` verifies and installs the following `LaTeX` packages in TinyTeX: [`amsmath`](https://ctan.org/pkg/amsmath), [`amsfonts`](https://ctan.org/pkg/amsfonts), [`lm`](https://ctan.org/pkg/lm), [`unicode-math`](https://ctan.org/pkg/unicode-math), [`iftex`](https://ctan.org/pkg/iftex), [`fancyvrb`](https://ctan.org/pkg/fancyvrb), [`booktabs`](https://ctan.org/pkg/booktabs), [`hyperref`](https://ctan.org/pkg/hyperref), [`xcolor`](https://ctan.org/pkg/xcolor), [`geometry`](https://ctan.org/pkg/geometry), [`babel`](https://ctan.org/pkg/babel), [`fontspec`](https://ctan.org/pkg/fontspec), [`selnolig`](https://ctan.org/pkg/selnolig), [`etoolbox`](https://ctan.org/pkg/etoolbox), [`bibtex`](https://ctan.org/pkg/bibtex), [`natbib`](https://ctan.org/pkg/natbib), [`bookmark`](https://ctan.org/pkg/bookmark), [`upquote`](https://ctan.org/pkg/upquote), [`microtype`](https://ctan.org/pkg/microtype), [`csquotes`](https://ctan.org/pkg/csquotes), [`xurl`](https://ctan.org/pkg/xurl), [`parskip`](https://ctan.org/pkg/parskip), [`luacolor`](https://ctan.org/pkg/luacolor), [`lua-ul`](https://ctan.org/pkg/lua-ul), [`svg`](https://ctan.org/pkg/svg), [`multirow`](https://ctan.org/pkg/multirow), [`adjustbox`](https://ctan.org/pkg/adjustbox), [`caption`](https://ctan.org/pkg/caption), [`fontawesome5`](https://ctan.org/pkg/fontawesome5), [`ccicons`](https://ctan.org/pkg/ccicons), [`rorlink`](https://ctan.org/pkg/rorlink), [`koma-script`](https://ctan.org/pkg/koma-script), [`truncate`](https://ctan.org/pkg/truncate), [`lastpage`](https://ctan.org/pkg/lastpage), [`relsize`](https://ctan.org/pkg/relsize), [`listings`](https://ctan.org/pkg/listings), [`soul`](https://ctan.org/pkg/soul), [`setspace`](https://ctan.org/pkg/setspace), [`mathspec`](https://ctan.org/pkg/mathspec), and [`biblatex`](https://ctan.org/pkg/biblatex).
+
+## Installation
+
+You can install `{guri}` from GitHub using `{pak}` or `{remotes}`, according to your preference:
+
+``` r
+# install.packages("pak")
+pak::pkg_install("estedeahora/guri")
+
+# install.packages("remotes")
+remotes::install_github("estedeahora/guri")
+```
+
+Once `{guri}` is installed, load the package and install its external dependencies (Pandoc `3.5` and TinyTeX). This step may take several minutes and requires a stable internet connection:
+
+``` r
+library(guri)
+guri_install()
+```
+
+## Documentation
+
+For a hands-on introduction that builds a complete issue of a sample journal, start with the [Quick start](articles/get_started.qmd) guide. Detailed instructions for installing dependencies and creating journals are available in [Configuration](articles/configuration.qmd), folder organization, metadata, and output generation in [Using guri](articles/editing.qmd), and manuscript preparation guidelines in [File preparation](articles/proofreading.qmd). You can also consult the dedicated guides on [Figures and tables](articles/floats.qmd), [Multilingual articles](articles/multilingual.qmd), [Editorial batches for Crossref, SciELO, and Redalyc](articles/doi_batch.qmd), and [Customization](articles/customization.qmd).
+
+In the **Reference** section you will find documentation for the [exported package functions](articles/reference.qmd), a technical overview of the [architecture and built-in Lua filters](articles/architecture.qmd), and the [release changelog (NEWS)](articles/news.qmd).
+
+## License
+
+*`~!gurí_`* may be used in the editorial production workflow of [*diamond open access journals*](https://en.wikipedia.org/wiki/Diamond_open_access) (journals with no article processing charges and no paywalls). Beyond this condition, the only requirement is authorship attribution. If your journal uses this tool in its editorial workflow, please include the following statement on your journal website (typically under *Editorial Policy*) in the languages published by the journal:
+
+> *Español:*\
+> Los documentos finales de esta revista fueron generados utilizando [\~!gurí\_](https://github.com/estedeahora/guri).
+>
+> *English:*\
+> The final documents of this journal were generated using [\~!gurí\_](https://github.com/estedeahora/guri).
+>
+> *Português:*\
+> Os documentos finais desta revista foram gerados usando [\~!gurí\_](https://github.com/estedeahora/guri).
+>
+> *Français:*\
+> Les documents finaux de cette revue ont été générés à l'aide de [\~!gurí\_](https://github.com/estedeahora/guri).
+
+This tool is distributed under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/) and is provided without warranty of any kind.
+
+[![](https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png){fig-alt="CC BY-NC-SA 4.0"}](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+## Contributing
+
+Pull requests, bug reports, and feature proposals are welcome. Please use [issues](https://github.com/estedeahora/guri/issues) to report bugs or request new features, and [discussions](https://github.com/estedeahora/guri/discussions) to ask questions or share ideas about the project.

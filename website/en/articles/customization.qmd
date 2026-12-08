@@ -1,0 +1,132 @@
+---
+title: 'Customizing templates and filters'
+---
+
+`~!gurí_` works out of the box with its built-in templates and styles, while allowing deep customization to match each journal's visual identity and editorial rules. All customization lives inside the journal's `_config/` folder and spans three independent, composable levels:
+
+1. **Templates, stylesheets, and format metadata** (for PDF/LaTeX and HTML).
+2. **Bibliographic citation style** via a `.csl` file.
+3. **Custom per-stage Lua filters**, applicable to any of the eight pipeline stages (`md_lang`, `md`, `jats`, `html`, `tex`, `AST`, `crossref`, and `scielo`).
+
+# Initializing base files in `_config/` {#sec-init-config}
+
+By default, `guri_make_journal()` creates an empty `_config/` folder and `{guri}` uses the package's built-in files. To copy an editable set of base files into `_config/`, pass `config_options = TRUE` when creating the journal or run `guri_config_journal()` at any time:
+
+``` r
+# In a single-journal project (from the project root):
+guri_config_journal()
+
+# In a journal repository:
+guri_config_journal(journal_folder = "NEW_JOURNAL")
+```
+
+Every file inside `_config/` is optional: if you delete or leave any file unchanged, `{guri}` automatically falls back to its built-in counterpart in the package.
+
+# Customizing per-format templates and metadata {#sec-templates}
+
+Direct customization of templates and `*_metadata.yaml` files applies to the visual formats **`tex` (PDF)** and **`html`**. Standardized exchange formats (`jats`, `crossref`, and `scielo`) always use the package's internal templates to ensure XML schema compliance, though they still support adjustments through [custom Lua filters](#sec-custom-lua).
+
+`guri_config_journal()` copies seven files into `_config/`:
+
+| File in `_config/` | Stage / format | Role and what you can customize |
+|--------------------|----------------|---------------------------------|
+| `latex_metadata.yaml` | `tex` (PDF) | Pandoc variables for LaTeX: font family, font size, margins, line spacing, document class, colors, or metadata-driven headers. |
+| `template.latex` | `tex` (PDF) | Main Pandoc template that builds `artXXX.tex`. Includes the journal style package via the `${custom_journal.sty()}` partial. |
+| `custom_journal.sty` | `tex` (PDF) | Journal-specific LaTeX style package: title-page design, running headers and footers, color palette, heading and table styling, and custom macros. |
+| `html_metadata.yaml` | `html` | Pandoc variables for generating the HTML galley. |
+| `template.html` | `html` | Main HTML structure of the article. Includes the `${ index_metadata.html() }` and `$styles.html()$` partials. |
+| `styles.html` | `html` | CSS stylesheet (`<style>` block or stylesheet links) governing typography, colors, responsive layout, and block presentation in HTML. |
+| `index_metadata.html` | `html` | `<meta>` tags for scholarly indexing and web sharing (Highwire Press / Google Scholar, Dublin Core, Open Graph, and Twitter Cards). |
+
+::: callout-important
+## Pandoc partial resolution (`custom_journal.sty`, `styles.html`, `index_metadata.html`)
+
+Pandoc looks for partials in the **same directory as the main template**. Therefore:
+
+- For `~!gurí_` to use your custom `custom_journal.sty` in `_config/`, you must also keep `template.latex` in `_config/`.
+- For it to use your custom `styles.html` or `index_metadata.html` in `_config/`, you must also keep `template.html` in `_config/`.
+
+Running `guri_config_journal()` copies all of these files together automatically, so partials resolve without extra configuration.
+:::
+
+To learn more about Pandoc variables, conditionals, and loops (`$if(...)$`, `$for(...)$`, `${partial()}`), consult the [official Pandoc templates documentation](https://pandoc.org/MANUAL.html#templates).
+
+# Citation style (`.csl`) {#sec-csl}
+
+If you place a `.csl` ([Citation Style Language](https://citationstyles.org/)) file in `_config/`, `~!gurí_` applies it during the `md` conversion so that bibliographic formatting remains consistent across all outputs (PDF, HTML, XML-JATS, and formatted citations). Validated styles can be downloaded from the [Zotero Style Repository](https://www.zotero.org/styles).
+
+::: callout-important
+Place at most **one** `.csl` file inside `_config/`. If two or more `.csl` files are present, `guri_convert()` halts conversion with an error. If none is provided, Pandoc's default citation style is used.
+:::
+
+# Custom Lua filters per output stage {#sec-custom-lua}
+
+When templates or YAML metadata are not enough—for instance, to transform content blocks, add HTML attributes, normalize journal-specific conventions, or adjust metadata before rendering a particular format—you can write **Lua** filters operating on Pandoc's Abstract Syntax Tree (*AST*).
+
+## Naming convention and execution order
+
+Save your `.lua` files directly inside `_config/` following the exact pattern:
+
+``` text
+<stage>_<order>_<name>.lua
+```
+
+- `<stage>`: exact identifier of the conversion stage that should execute the filter (see table below).
+- `<order>`: **one- or two-digit** number (`0` to `99`) determining relative execution order among your custom filters. Because `{guri}` sorts filenames lexicographically, use zero-padded two-digit numbers (`01`, `02`, ..., `10`) if you expect to use more than nine filters in a single stage.
+- `<name>`: descriptive name without spaces (for example, `md_01_normalize-quotes.lua` or `html_01_external-links.lua`).
+
+In every stage, `guri_convert()` runs all built-in `{guri}` Lua filters first and, **immediately afterward**, applies any custom filters found in `_config/` for that stage. To see the exact AST and metadata state left by the built-in filters before your filter runs, see [Architecture and built-in Lua filters](architecture.qmd#sec-stages).
+
+## Available stages for custom filters
+
+| `<stage>` prefix | Process where it runs | Input received by your filter | Common use cases |
+|------------------|-----------------------|-------------------------------|------------------|
+| `md_lang` | Conversion of each translation `artXXX_LL.docx` -> `artXXX_LL.md` | Translation AST after stripping highlights, localizing citations, resolving cross-references, and marking floats | Language- or typography-specific adjustments to translations before embedding them in `artXXX.md`. |
+| `md` | Primary conversion `artXXX.docx` -> `artXXX.md` | Unified AST and metadata after all 15 built-in `md` filters (including appendices, CRediT, DOI, floats, and embedded translations) | Cross-cutting rules that must take effect across **all** final formats (HTML, PDF, JATS, SciELO, Crossref). |
+| `html` | Generation of `artXXX.html` (and `artXXX_LL.html`) | AST already filtered for the active language, with figures and tables converted to HTML | Adding CSS classes, `target="_blank"` attributes, semantic wrappers, or visual tweaks specific to the web edition. |
+| `tex` | Generation of `artXXX.tex` (and `artXXX_LL.tex`) | Active-language AST with LaTeX floats, `Paratext`/`app` environments, and `babel` mapping | Injecting custom LaTeX commands, adjusting spacing, or modifying environments prior to LuaLaTeX compilation. |
+| `jats` | Generation of `artXXX.xml` (editorial JATS 1.3) | Complete AST (including translations in `metadata_lang[].body`) after converting floats and appendices for JATS | Fine-grained metadata or XML block adjustments before applying `template.jats_publishing`. |
+| `crossref` | Generation of `artXXX_crossref.xml` | Metadata prepared by the 4 Crossref filters (`doi_register`, affiliations, resources, citations) | Modifying DOI deposit fields or applying institutional rules before rendering Crossref XML. |
+| `scielo` | Generation of `_temp/artXXX_scielo.xml` (via `guri_batch()`) | AST and metadata prepared by the 5 built-in SciELO filters | Country-specific SciELO node adaptations prior to R XML post-processing. |
+| `AST` | Generation of `_temp/artXXX_AST.native` | Native Pandoc representation of `artXXX.md` | Inspecting or testing AST filters in isolation without altering final outputs. |
+
+## Practical examples
+
+### Example 1: Open external links in a new tab in HTML only
+
+Save `_config/html_01_external-links.lua`:
+
+``` lua
+-- _config/html_01_external-links.lua
+function Link(el)
+  if el.target:match("^https?://") then
+    el.attributes["target"] = "_blank"
+    el.attributes["rel"] = "noopener noreferrer"
+  end
+  return el
+end
+```
+
+### Example 2: Add institutional metadata in the `md` stage (available in all outputs)
+
+Save `_config/md_01_editorial-note.lua`:
+
+``` lua
+-- _config/md_01_editorial-note.lua
+function Meta(meta)
+  if not meta["editorial-seal"] then
+    meta["editorial-seal"] = pandoc.MetaString("Diamond Open Access")
+  end
+  return meta
+end
+```
+
+## Debugging custom templates and filters
+
+To verify that `{guri}` detected your files in `_config/` and diagnose errors in Lua filters or templates:
+
+1. Run `guri_outputs(..., verbose = TRUE, clean_files = FALSE, pdf = FALSE)` on a single test article.
+2. Check the console output for the messages `Customized lua filters used:` and `Customised template is used`.
+3. Inspect `_temp/artXXX_AST.native` (or `artXXX_AST.native` in the article root when using `clean_files = FALSE`) to examine the exact Pandoc AST nodes received by your filter, and check `log-<stage>.log` for Pandoc warnings and traces.
+
+For the complete Pandoc Lua AST and metadata API, consult the [official Pandoc Lua filters documentation](https://pandoc.org/lua-filters.html).
