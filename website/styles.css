@@ -1,6 +1,20 @@
 /* Custom styles for ~!guri_ documentation */
 
+/* Subtle active state in navbar dropdowns (matches Cosmo's clean nav style) */
 .navbar .dropdown-item.active,
 .navbar .dropdown-item:active {
+  background-color: transparent;
+  color: var(--bs-primary, #2780e3);
   font-weight: 600;
+}
+
+.navbar .dropdown-item.active:hover,
+.navbar .dropdown-item.active:focus {
+  background-color: var(--bs-dropdown-link-hover-bg, #f8f9fa);
+  color: var(--bs-primary, #2780e3);
+}
+
+/* Compact language switcher dropdown aligned cleanly to the right */
+.navbar .dropdown-menu-end {
+  min-width: 8.5rem;
 }

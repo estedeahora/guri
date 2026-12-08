@@ -5,7 +5,7 @@ website:
   page-navigation: false
   title: "~!gurí_"
   site-url: https://estedeahora.github.io/guri/
-  favicon: "figures/guri_logo.png"
+  favicon: "figures/favicon.png"
   navbar:
     left:
       - text: Descripción
