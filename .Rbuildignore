@@ -2,7 +2,9 @@
 ^\.Rproj\.user$
 ^data-raw$
 ^\.github$
-^README.en.md$
+^README\.en\.md$
+^README\.pt\.md$
+^website$
 ^figures$
 ^docs$
 codemeta.json

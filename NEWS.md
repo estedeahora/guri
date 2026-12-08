@@ -1,3 +1,11 @@
+# guri 1.1.0
+
+* Genera HTML y PDF por idioma a partir de un DOCX principal y versiones con sufijo de idioma, como `art201_ES.docx`, ignorando archivos `_orig`. El JATS 1.3 editorial y el XML de SciELO reúnen las versiones en un mismo artículo mediante `<sub-article>`. Cada traducción requiere su entrada en `metadata_lang` y los mismos IDs de citas que el principal.
+* Soporta figuras y tablas en artículos multilingües: las marcas en Word declaran siempre el identificador base (`~!include=FIG_01`, `~!include=TAB_01`), y las traducciones resuelven `<LABEL>_<LL>.<ext>` en `float/` con respaldo al archivo base obligatorio y un único aviso acotado por idioma. Las marcas de floats admiten espacios tras `=` y recortan espacios en los extremos.
+* Incorpora lotes de SciELO (SPS 1.9, incluido `<sub-article>`, notas al pie separadas por traducción y PDFs traducidos `<prefix>-<ll>.pdf`), Redalyc (`<mixed-citation>` junto a referencias estructuradas) y Crossref con `guri_batch()`. Crossref conserva un DOI por artículo, rechaza DOI duplicados y preserva las afiliaciones por autor.
+* Selecciona Pandoc 3.5 para la generación editorial y los lotes. `guri_outputs(pdf = FALSE)` permite generar los demás productos sin compilar el PDF.
+* Incorpora metadatos de indexación en HTML (`index_metadata.html`, incluido también en `guri_config_journal()`), normaliza DOI en las referencias con aviso y mejora el tratamiento de tablas (`longtable`, `longtblr` y `landscape`) y metadatos JATS.
+
 # guri 1.0.0
 
 Versión utilizada en producción desde el número 21 de Quid 16, según el mantenedor. El release público identifica el commit de origen de su instalación: b4c3e24b27b646aa041f47c0f784a2d17c719a49. Las numeraciones 0.1.x de los metadatos anteriores estaban desactualizadas.
