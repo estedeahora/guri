@@ -101,7 +101,15 @@ local function prefix_ids(blocks, prefix)
     Header = add_prefix,
     Div = add_prefix,
     Span = add_prefix,
-    CodeBlock = add_prefix,
+    CodeBlock = function(el)
+      if el.classes:includes('FIG') or el.classes:includes('TAB') then
+        if el.classes:includes('TAB') and not el.attributes.file and el.identifier ~= '' then
+          el.attributes.file = el.identifier
+        end
+        el.attributes.lang = prefix
+      end
+      return add_prefix(el)
+    end,
     Link = function(el)
       if el.target:match('^#') then
         el.target = '#' .. prefix .. '-' .. el.target:sub(2)

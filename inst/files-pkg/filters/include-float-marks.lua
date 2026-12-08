@@ -148,6 +148,15 @@ local function meta_float(marcador)
   return {title = title, source = source, note = note}
 end
 
+local function find_file(archivos, pattern)
+  for _, name in ipairs(archivos) do
+    if name:match(pattern) then
+      return name
+    end
+  end
+  return nil
+end
+
 -- Pandoc(p) ----------------------------------------------------------------------
 -- Description: [en] Walk through the Blocks looking for floating element markers, to replace
 --                     these markers by 'pandoc.CodeBlock' type blocks with the elements that
@@ -167,6 +176,10 @@ end
 
 function Pandoc(p)
   
+  local is_trans = (p.meta.floats == nil) and (p.meta.lang ~= nil)
+  local lang_suffix = is_trans and text.upper(stringify(p.meta.lang):match('^..')) or nil
+  local fallback_floats = {}
+
   -- If floats exist in float './float/', then map blocks. See 'exists(path)' definition above.
   if exists(root) then
     
@@ -213,16 +226,21 @@ function Pandoc(p)
           
           blocks[i].attributes.fignum = contador_fig
 
-          -- Identifies "path" to the figure
-          local path_fig = ''
-          for i = 1, #archivos, 1 do
-            local float_file = archivos[i]:match("^" .. label .. "%.[a-z]+$")
-            if float_file then
-              path_fig = root .. float_file
+          -- Identifies "path" to the figure (base required; in translations overrides with <LABEL>_<LL>.<ext>)
+          local chosen = find_file(archivos, "^" .. label .. "%.[a-zA-Z0-9]+$")
+          if not chosen then
+            error("ERROR: Missing base figure file in ./float/ for '" .. label .. "'.\n")
+          end
+          if is_trans then
+            local trans = find_file(archivos, "^" .. label .. "_" .. lang_suffix .. "%.[a-zA-Z0-9]+$")
+            if trans then
+              chosen = trans
+            else
+              table.insert(fallback_floats, label)
             end
           end
 
-          blocks[i].attributes.path = path_fig
+          blocks[i].attributes.path = root .. chosen
 
 
         elseif bloque_float == "TAB" then       -- Modify blocks with tables
@@ -230,10 +248,32 @@ function Pandoc(p)
           contador_tab = contador_tab + 1
 
           blocks[i].attributes.tabnum = contador_tab
+
+          local has_base_tex  = find_file(archivos, "^" .. label .. "%.tex$")
+          local has_base_html = find_file(archivos, "^" .. label .. "%.html$")
+          if not has_base_tex or not has_base_html then
+            error("ERROR: Missing base table file(s) in ./float/ for '" .. label .. "' (expected .tex and .html).\n")
+          end
+          if is_trans then
+            local has_lang_tex  = find_file(archivos, "^" .. label .. "_" .. lang_suffix .. "%.tex$")
+            local has_lang_html = find_file(archivos, "^" .. label .. "_" .. lang_suffix .. "%.html$")
+            if not has_lang_tex and not has_lang_html then
+              table.insert(fallback_floats, label)
+            elseif not has_lang_tex then
+              table.insert(fallback_floats, label .. " (.tex)")
+            elseif not has_lang_html then
+              table.insert(fallback_floats, label .. " (.html)")
+            end
+          end
           
         end
       end
     end
+  end
+
+  if #fallback_floats > 0 then
+    warn("WARNING: [" .. lang_suffix .. "] Using base float file(s) from ./float/ (no '_" ..
+         lang_suffix .. "' version): " .. concat(fallback_floats, ", ") .. ".\n")
   end
 
   p.meta.n_figs = contador_fig

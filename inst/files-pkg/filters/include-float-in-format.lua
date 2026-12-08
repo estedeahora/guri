@@ -14,10 +14,34 @@ local root = "./float/"
 local mark_citation = '%[{.-}{@.-}{.-}]{.-}'
 local to_header = ''
 local dic_float
+local main_lang = nil
+local config_path = nil
+local lang_dic_cache = nil
 
 local stringify = pandoc.utils.stringify
 local RawBlock = pandoc.RawBlock 
 local open = io.open
+
+local function get_dic_float(lang_code)
+  if not lang_code or lang_code == '' or lang_code == main_lang or not config_path then
+    return dic_float
+  end
+  if not lang_dic_cache then
+    local dic = pandoc.system.with_working_directory(
+      config_path,
+      function() return dofile('lang-dic.lua') end
+    )
+    lang_dic_cache = dic and dic.elements or {}
+  end
+  local el = lang_dic_cache[lang_code]
+  if not el then return dic_float end
+  return {
+    TAB = el.TAB or dic_float.TAB,
+    FIG = el.FIG or dic_float.FIG,
+    SRC = el.source or dic_float.SRC,
+    NTE = el.note or dic_float.NTE
+  }
+end
 
 -- citation_elements(cita) --------------------------------------------------
 -- Description: [en] Takes a text with a citation flag (in the form: "[{prefix}{@id}{suffix}]{textual citation}") 
@@ -109,6 +133,9 @@ end
 local function fig_latex(label, float_attr)
 
   local title, source, note, fignum = float_attr.title, float_attr.source, float_attr.note, float_attr.fignum
+  local img_path = (float_attr.path and float_attr.path ~= "")
+    and float_attr.path:gsub('%.[^./]+$', '')
+    or (root .. label)
 
   -- add citation toma el str y devuelve str modificado reemplazando marca de cita con formato adecuado de cita (según FORMAT)
   if source ~= "" then source = '\\source{' ..  add_citation(source) .. '}\n' end
@@ -116,7 +143,7 @@ local function fig_latex(label, float_attr)
 
   local raw_elem = '\\begin{figure}\n' ..
                     '\\centering\n' .. 
-                    '\\pandocbounded{' .. '\\includegraphics[width=0.95\\textwidth,keepaspectratio]{' .. root .. label .. '}' .. '}\n' ..
+                    '\\pandocbounded{' .. '\\includegraphics[width=0.95\\textwidth,keepaspectratio]{' .. img_path .. '}' .. '}\n' ..
                     '\\caption{' .. title .. '}\n' ..
                     source .. note ..
                     '\\label{' .. label .. '}\n' ..
@@ -134,6 +161,7 @@ end
 
 local function fig_html(label, float_attr)
 
+  local dic_float = get_dic_float(float_attr.lang)
   local title, source, note, fignum, path = float_attr.title, float_attr.source, float_attr.note, float_attr.fignum, float_attr.path
   path = path:gsub('^%' .. root, "")
 
@@ -159,6 +187,7 @@ end
 
 local function fig_jats(label, float_attr)
 
+  local dic_float = get_dic_float(float_attr.lang)
   local title, source, note, fignum, path = float_attr.title, float_attr.source, float_attr.note, float_attr.fignum, float_attr.path
   path = path:gsub('^%' .. root, "")
 
@@ -189,6 +218,7 @@ end
 
 local function tab_float(label, float_attr)
   
+  local dic_float = get_dic_float(float_attr.lang)
   local title, source, note, tabnum = float_attr.title, float_attr.source, float_attr.note, float_attr.tabnum
 
   local format_out = ''
@@ -223,11 +253,21 @@ local function tab_float(label, float_attr)
       if note ~= "" then note = '<table-wrap-foot><p>' .. dic_float.NTE .. ': ' ..  add_citation(note) .. '</p></table-wrap-foot>\n' end
   end
     
-  -- Abrir conexión con archivo
-  local fh = open(root .. label .. format_ext)
+  -- Abrir conexión con archivo (en traducciones: <base>_<LL><ext> con respaldo a <base><ext>)
+  local base_file = (float_attr.file and float_attr.file ~= "") and float_attr.file or label
+  local file_path = root .. base_file .. format_ext
+  local fh = nil
+  if float_attr.lang and float_attr.lang ~= "" then
+    local lang_path = root .. base_file .. "_" .. pandoc.text.upper(float_attr.lang) .. format_ext
+    fh = open(lang_path)
+    if fh then file_path = lang_path end
+  end
+  if not fh then
+    fh = open(file_path)
+  end
 
   if not fh then
-      io.stderr:write('Cannot open file ' .. fh .. ' | Skipping includes\n')
+      error("ERROR: Cannot open table file '" .. file_path .. "'.\n")
   else
 
     -- TODO Es posible unificar este código para los formatos de salida. Posiblemente generando una tabla  común a todos 
@@ -394,6 +434,8 @@ function lang_dic(meta)
   --              SRC = 'Fuente',
   --              NTE = 'Nota'}
   
+  main_lang = meta.lang and pandoc.text.lower(stringify(meta.lang):match('^..')) or nil
+  config_path = meta.config_path and stringify(meta.config_path) or nil
   dic_float = {TAB = stringify(meta.floats['table-title']),
                FIG = stringify(meta.floats['figure-title']),
                SRC = stringify(meta.floats['source-title']),
