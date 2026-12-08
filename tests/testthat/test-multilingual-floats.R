@@ -359,3 +359,57 @@ test_that("guri_outputs and SciELO/Redalyc batches handle bilingual floats end t
   redalyc_files <- fs::path_file(utils::unzip(inner_zip, list = TRUE)$Name)
   expect_true(all(paste0("999010001401-", c("FIG_01.png", "FIG_02.jpg", "FIG_02_EN.png")) %in% redalyc_files))
 })
+
+test_that("include-float-marks tolerates spaces after '=' and trims float metadata safely", {
+  skip_on_cran()
+  pandoc_dir <- Sys.getenv("GURI_TEST_PANDOC")
+  skip_if_not(nzchar(pandoc_dir), "Indicar GURI_TEST_PANDOC para probar marcas de floats.")
+
+  bin <- file.path(pandoc_dir, if (.Platform$OS.type == "windows") "pandoc.exe" else "pandoc")
+  filter_marks <- fs::path(pkg_file("filters", mustWork = TRUE), "include-float-marks.lua")
+
+  dir <- withr::local_tempdir()
+  withr::local_dir(dir)
+  fs::dir_create("float")
+  writeBin(as.raw(c(0x89, 0x50, 0x4e, 0x47)), "float/FIG_01.png")
+  writeBin(as.raw(c(0x89, 0x50, 0x4e, 0x47)), "float/FIG_02.png")
+  writeLines("\\begin{table}\n\\end{table}", "float/TAB_01.tex")
+  writeLines("<table><tr><td>A</td></tr></table>", "float/TAB_01.html")
+
+  writeLines(c(
+    "---", "lang: es", "floats:", "  figure-title: Figura", "  table-title: Tabla",
+    "  source-title: Fuente", "  note-title: Nota", "---", "",
+    "~!include= FIG_01 ~!title=  Título con espacios  ~!source=  Ver https://a.com/?x=1 y ~!guri_  ~!note=  Nota con a=b  ", "",
+    "  ~!include= TAB_01  ~!title=  Tabla sin fuente  ~!note=  Solo nota  ", "",
+    "~!include=FIG_02 ~!title=Sin espacios ~!source=  ~!note= ", "",
+    "Texto normal que menciona ~!include=FIG_01 ~!title=No es bloque.", "",
+    "~!include =FIG_01 ~!title=Espacio antes de igual no es válido", "",
+    "~!include=FIG_010 ~!title=Tres dígitos no debe truncarse"
+  ), "spaces.md")
+
+  out <- suppressWarnings(system2(
+    bin,
+    c("-f", "markdown", "-t", "markdown", "-s", "--wrap=none",
+      "--lua-filter", shQuote(filter_marks), "spaces.md", "-o", "spaces_out.md"),
+    stdout = TRUE, stderr = TRUE
+  ))
+  expect_null(attr(out, "status"))
+
+  res <- paste(readLines("spaces_out.md", encoding = "UTF-8", warn = FALSE), collapse = "\n")
+  expect_match(res, '#FIG_01 .FIG', fixed = TRUE)
+  expect_match(res, 'title="Título con espacios"', fixed = TRUE)
+  expect_match(res, 'source="Ver https://a.com/?x=1 y ~!guri_"', fixed = TRUE)
+  expect_match(res, 'note="Nota con a=b"', fixed = TRUE)
+  expect_match(res, '#TAB_01 .TAB', fixed = TRUE)
+  expect_match(res, 'title="Tabla sin fuente"', fixed = TRUE)
+  expect_match(res, 'source=""', fixed = TRUE)
+  expect_match(res, 'note="Solo nota"', fixed = TRUE)
+  expect_match(res, '#FIG_02 .FIG', fixed = TRUE)
+  expect_match(res, 'title="Sin espacios"', fixed = TRUE)
+  expect_match(res, "n_figs: 2", fixed = TRUE)
+  expect_match(res, "n_tabs: 1", fixed = TRUE)
+  # Non-float paragraph, space before '=', and malformed 3-digit ID remain untouched
+  expect_match(res, "Texto normal que menciona", fixed = TRUE)
+  expect_match(res, "Espacio antes de igual no es válido", fixed = TRUE)
+  expect_match(res, "Tres dígitos no debe truncarse", fixed = TRUE)
+})

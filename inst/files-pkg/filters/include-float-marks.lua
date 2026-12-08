@@ -39,24 +39,18 @@ local function exists(path)
   return ok, err
 end
 
+local function trim(s)
+  return (s:gsub('^%s+', ''):gsub('%s+$', ''))
+end
+
 -- is_float_element(el) -------------------------------------------------
 -- Description: [en] Detects floating element markers in blocks ("^~!include=FIG..." | "^~!include=TAB...")
 --              [es] Detecta marcadores de elementos flotantes en bloques ("^~!include=FIG..." | "^~!include=TAB...")
--- Return: 'FIG' / 'TAB' / nill
+-- Return: 'FIG' / 'TAB' / nil
 
 local function is_float_element(el)
-
-  local res = ''
-
-  if el:match('^~!include=' .. 'FIG' .. '_[0-9][0-9].*') then
-      res = 'FIG'
-  elseif el:match('^~!include=' .. 'TAB' .. '_[0-9][0-9].*') then
-      res = 'TAB'
-  else
-      res = nil
-  end
-
-  return res
+  return el:match('^%s*~!include=%s*(FIG)_[0-9][0-9]%f[^%w_]')
+    or el:match('^%s*~!include=%s*(TAB)_[0-9][0-9]%f[^%w_]')
 end
 
 -- mark_cite(inline) -----------------------------------------------------------------
@@ -118,16 +112,12 @@ end
 --    post_detect:  'post_detect'
 --    --> Este es el título
 
-local function detect_meta(marcador, detect, detect_post)
+local function detect_meta(marcador, detect)
   local res = marcador:match('~!' .. detect .. '=.*')
-
-  if res == nil then 
-    res = ""
-  else
-    res = res:gsub('~!' .. detect .. '=', ''):gsub('~!' .. detect_post .. '=.*', ''):gsub('%s*$', '')
-  end
-
-  return res
+  if not res then return "" end
+  res = res:gsub('^~!' .. detect .. '=', '', 1)
+           :gsub('~![a-z]+=.*', '')
+  return trim(res)
 end
 
 -- meta_float(marcador) ---------------------------------------------
@@ -141,9 +131,9 @@ end
 
 local function meta_float(marcador)
 
-  local title = detect_meta(marcador, "title", "source")
-  local source = detect_meta(marcador, "source", "note")
-  local note = detect_meta(marcador, "note", "")
+  local title = detect_meta(marcador, "title")
+  local source = detect_meta(marcador, "source")
+  local note = detect_meta(marcador, "note")
 
   return {title = title, source = source, note = note}
 end
@@ -202,7 +192,7 @@ function Pandoc(p)
       if bloque_float then    
 
         -- Define 'label' (e.g. FIG_01) 
-        local label = contenido:match('^~!include=' .. bloque_float .. '_[0-9][0-9]'):gsub("^~!include=", "")
+        local label = contenido:match('^%s*~!include=%s*(' .. bloque_float .. '_[0-9][0-9])%f[^%w_]')
 
         -- [en] Modifies content of blocks to change citation elements (.t == Cite) to citation in the form marckdown ("[@key]")
         -- [es] Modifica contenido de los bloques para cambiar los elementos de citas (.t == Cite) por citas en la forma marckdown ("[@clave]")
